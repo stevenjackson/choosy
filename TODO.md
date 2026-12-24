@@ -1,12 +1,9 @@
-1. SvelteKit page behind Access, on two phones, showing your name. I can scaffold the code here. You'd need a Cloudflare account, plus the Access and Google login setup in their dashboard.
-
 ## Sharing
 
 Build a demo version of choosy with session access
 
 ## Build order
 
-1. **Prove login and install.** A one-page SvelteKit app behind Access, installed on two phones, showing your name. A `workers.dev` address is enough. Include the alias adapter for local development.
 2. **Get the games in.** Import script, then the rating screen.
 3. **Build the core.** Algorithm, tests and simulations, using our real games.
 4. **Cards.** Setup and card screens, with votes saved to D1.

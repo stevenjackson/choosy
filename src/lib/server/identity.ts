@@ -6,5 +6,4 @@ import { aliasIdentity } from '#lib/adapters/alias/identity';
 
 // Pick identity adapter based on env
 export const selectIdentity = (): Identity =>
-  accessIdentity({ teamDomain: ACCESS_TEAM_DOMAIN, aud: ACCESS_AUD });
-
+  dev ? aliasIdentity() : accessIdentity({ teamDomain: ACCESS_TEAM_DOMAIN, aud: ACCESS_AUD });
