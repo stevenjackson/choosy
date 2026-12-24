@@ -136,41 +136,7 @@ migrations/
 
 ## Algorithm
 
-Two pure functions in `core`:
-
-- `nextCard(person, votes, games, session)` returns a game, its three facts and the "why" line.
-- `rankGames(votes, games, session)` returns the leaders.
-
-### Picking cards
-
-Other people's votes steer your cards but don't filter them. If they did, whoever voted first would decide what everyone else gets to see.
-
-| Your cards | Chosen by                                                               |
-| ---------- | ----------------------------------------------------------------------- |
-| 1 to 3     | You only. Varied games, to learn quickly.                               |
-| 4 to 7     | Your fit, minus a penalty for games someone else would probably dislike |
-| 8 onward   | Mostly top group games you haven't reacted to                           |
-
-- **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
-- **Before card 8, only dislikes carry over.** Sharing likes too early would push everyone toward the first Yes.
-- **The penalty grows with evidence.** One tap is a hint. Several in the same direction are a real limit.
-- **"Please no" removes the game** from everyone's cards.
-- **Cards never say who influenced them.**
-
-### Ranking
-
-- Player count and time are hard limits.
-- Each person's scores are put on the same scale, so more votes don't mean more say.
-- The result blends average fit with the least happy person's fit.
-- People who haven't voted are left out, which treats them as fine with anything.
-- If the group is split on something, Leaders should say so.
-
-### Tuning
-
-- All the numbers above are starting guesses.
-- Test them by simulating groups that disagree, such as one person who wants light games and one who wants heavy.
-- Compare no steering, soft steering and strict filtering.
-- Measure how happy the least happy person is, and whether voting order changes the winner.
+Two pure functions in `core` pick cards and rank games. The full algorithm, including time estimates, lives in [ALGORITHM.md](ALGORITHM.md).
 
 ## Family and demo copies
 

@@ -96,7 +96,7 @@ Tapping a fact swaps the row for its answers.
 - **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
 - **"Please no" removes a game** from everyone's cards.
 - **Cards never say who influenced them.**
-- The prototype doesn't do group steering yet. It uses only your own votes. Details are in [ARCHITECTURE.md](ARCHITECTURE.md#algorithm).
+- The prototype doesn't do group steering yet. It uses only your own votes. Details are in [ALGORITHM.md](ALGORITHM.md#cards-and-ranking).
 - **Ranges are inferred, not shown.** "Nicer than Root" and "Meaner than Wingspan" together make a range.
 - **Contradictions widen the range** instead of trusting only the latest answer.
 
