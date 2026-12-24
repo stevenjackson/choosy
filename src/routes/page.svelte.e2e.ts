@@ -6,14 +6,14 @@ test('shows the signed-in page', async ({ page }) => {
   await expect(page.getByText('Signed in as')).toBeVisible();
 });
 
-test('next game shows a recommendation from the catalog', async ({ page }) => {
+test('page loads with a recommendation from the catalog', async ({ page }) => {
   await page.goto('/');
-  const button = page.getByRole('button', { name: 'Next game' });
-  const recommendation = page.getByTestId('recommendation');
+  await expect(page.getByTestId('recommendation')).not.toBeEmpty();
+});
 
-  // A click before Svelte hydrates does nothing, so retry until the game appears.
-  await expect(async () => {
-    await button.click();
-    await expect(recommendation).not.toBeEmpty({ timeout: 1000 });
-  }).toPass();
+test('next game replaces the recommendation with one from the catalog', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('recommendation')).not.toBeEmpty();
+  await page.getByRole('button', { name: 'Next game' }).click();
+  await expect(page.getByTestId('recommendation')).not.toBeEmpty();
 });

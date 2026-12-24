@@ -1,31 +1,24 @@
 <script lang="ts">
-  import type { GameSummary } from '#lib/ports/games';
+  import { enhance } from '$app/forms';
   import type { PageProps } from './$types';
 
-  let { data }: PageProps = $props();
+  let { data, form }: PageProps = $props();
 
-  let game = $state<GameSummary | null>(null);
-  let error = $state('');
-
-  async function nextRecommendation() {
-    error = '';
-    const res = await fetch('/api/recommendation');
-    if (!res.ok) {
-      error = `Could not get a game (${res.status})`;
-      return;
-    }
-    game = ((await res.json()) as { game: GameSummary }).game;
-  }
+  // After a click, the action's result is the current game. Before that, the one picked on load.
+  const game = $derived(form ? form.game : data.game);
 </script>
 
 <h1>choosy</h1>
 <p>Signed in as <strong>{data.person.name}</strong></p>
 
-<button type="button" onclick={nextRecommendation}>Next game</button>
-
 {#if game}
   <p data-testid="recommendation">{game.name}</p>
 {/if}
-{#if error}
-  <p role="alert">{error}</p>
+
+<form method="POST" {@attach enhance()}>
+  <button type="submit">Next game</button>
+</form>
+
+{#if form?.error}
+  <p role="alert">{form.error}</p>
 {/if}
