@@ -8,6 +8,5 @@ export type GameSummary = {
 };
 
 export interface GameCatalog {
-  /** A random game from the catalog, or null when the catalog is empty. */
-  randomGame(): Promise<GameSummary | null>;
+  listGames(): Promise<GameSummary[]>;
 }

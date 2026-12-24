@@ -11,23 +11,21 @@ type GameRow = {
 
 // D1 is the real catalog. Local dev and e2e use the same adapter against the local D1 copy.
 export const d1GameCatalog = (db: D1Database): GameCatalog => ({
-  async randomGame() {
-    const row = await db
+  async listGames() {
+    const { results } = await db
       .prepare(
         `SELECT id, name, min_players, max_players, min_minutes, max_minutes
-         FROM games ORDER BY RANDOM() LIMIT 1`
+         FROM games ORDER BY name`
       )
-      .first<GameRow>();
-    if (!row) return null;
+      .all<GameRow>();
 
-    const game: GameSummary = {
+    return results.map((row): GameSummary => ({
       id: row.id,
       name: row.name,
       minPlayers: row.min_players,
       maxPlayers: row.max_players,
       minMinutes: row.min_minutes,
       maxMinutes: row.max_minutes
-    };
-    return game;
+    }));
   }
 });
