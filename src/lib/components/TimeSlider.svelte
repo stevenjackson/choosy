@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { timeLabel } from '#lib/core/setup';
   const {
     value,
     options,
@@ -16,14 +17,6 @@
     void value;
     dragIndex = null;
   });
-
-  const timeLabel = (minutes: number) => {
-    if (minutes === 240) return '4+ hours';
-    if (minutes < 60) return `${minutes} min`;
-    const hours = minutes / 60;
-    const text = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
-    return hours === 1 ? '1 hour' : `${text} hours`;
-  };
 
   const shownIndex = $derived(dragIndex ?? options.indexOf(value));
   const shownLabel = $derived(timeLabel(options[shownIndex]));

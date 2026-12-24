@@ -12,13 +12,6 @@
     `?${new URLSearchParams({ players: String(players), time: String(minutes) })}`;
 </script>
 
-<svelte:head>
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap"
-  />
-</svelte:head>
-
 <main class="screen">
   <h1>What are we<br />playing?</h1>
 
@@ -43,20 +36,17 @@
     />
   </div>
 
-  <!-- Starting a session comes next: there is no session to create yet. -->
-  <button type="button" class="start" disabled>
-    Start with {data.fitCount} games
-  </button>
+  <!-- The setup travels in the URL, so the first pick starts from the same numbers. -->
+  {#if data.fitCount > 0}
+    <a class="start" href={`/pick${setupHref(data.setup.players, data.setup.minutes)}`}>
+      Start with {data.fitCount} games
+    </a>
+  {:else}
+    <button type="button" class="start" disabled>No games fit</button>
+  {/if}
 </main>
 
 <style>
-  :global(body) {
-    margin: 0;
-    background: #ffc531;
-    color: #1d1a2b;
-    font-family: 'Rubik', system-ui, sans-serif;
-  }
-
   .screen {
     box-sizing: border-box;
     min-height: 100dvh;
@@ -96,8 +86,12 @@
   }
   .start {
     box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     min-height: 56px;
+    text-decoration: none;
     margin-top: auto;
     border: 0;
     border-radius: 999px;

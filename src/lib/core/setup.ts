@@ -46,3 +46,12 @@ export function fitsSetup(game: GameSummary, setup: Setup): boolean {
 export function countFitting(games: GameSummary[], setup: Setup): number {
   return games.filter((game) => fitsSetup(game, setup)).length;
 }
+
+// Reads a time the way people say it: "45 min", "1.5 hours", "4+ hours".
+export function timeLabel(minutes: number): string {
+  if (minutes >= OPEN_ENDED_MINUTES) return '4+ hours';
+  if (minutes < 60) return `${minutes} min`;
+  const hours = minutes / 60;
+  const text = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+  return hours === 1 ? '1 hour' : `${text} hours`;
+}

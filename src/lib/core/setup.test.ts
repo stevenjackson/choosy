@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { countFitting, estimatedMinutes, fitsSetup, parseSetup } from './setup';
+import {
+  countFitting,
+  estimatedMinutes,
+  fitsSetup,
+  parseSetup,
+  timeLabel
+} from './setup';
 import type { GameSummary } from './game';
 
 const game = (overrides: Partial<GameSummary>): GameSummary => ({
@@ -61,5 +67,15 @@ describe('countFitting', () => {
       game({ id: 3, maxMinutes: 180 })
     ];
     expect(countFitting(games, { players: 3, minutes: 60 })).toBe(1);
+  });
+});
+
+describe('timeLabel', () => {
+  it('reads times the way people say them', () => {
+    expect(timeLabel(45)).toBe('45 min');
+    expect(timeLabel(60)).toBe('1 hour');
+    expect(timeLabel(90)).toBe('1.5 hours');
+    expect(timeLabel(120)).toBe('2 hours');
+    expect(timeLabel(240)).toBe('4+ hours');
   });
 });
