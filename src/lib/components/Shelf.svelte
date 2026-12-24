@@ -2,7 +2,7 @@
   // A shelf of game spines, eight to a row. Games that don't fit the setup fade out.
   type ShelfGame = { name: string; color: string; ink: string; fits: boolean };
 
-  let { games }: { games: ShelfGame[] } = $props();
+  const { games }: { games: ShelfGame[] } = $props();
 
   const ROW_SIZE = 8;
   const rows = $derived(

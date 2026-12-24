@@ -1,23 +1,15 @@
 <script lang="ts">
   import { PLAYER_MAX, PLAYER_MIN, TIME_OPTIONS } from '#lib/core/setup';
   import Shelf from '#lib/components/Shelf.svelte';
+  import Stepper from '#lib/components/Stepper.svelte';
+  import TimeSlider from '#lib/components/TimeSlider.svelte';
   import type { PageProps } from './$types';
 
-  let { data }: PageProps = $props();
+  const { data }: PageProps = $props();
 
-  const PLAYER_CHOICES = Array.from(
-    { length: PLAYER_MAX - PLAYER_MIN + 1 },
-    (_, i) => PLAYER_MIN + i
-  );
-
-  const timeLabel = (minutes: number) => {
-    if (minutes === 240) return '4+ hours';
-    if (minutes < 60) return `${minutes} min`;
-    const hours = Math.floor(minutes / 60);
-    const rest = minutes % 60;
-    if (rest === 0) return hours === 1 ? '1 hour' : `${hours} hours`;
-    return `${hours} hr ${rest} min`;
-  };
+  // The setup lives in the query string, so each control links to the page with its own value changed.
+  const setupHref = (players: number, minutes: number) =>
+    `?${new URLSearchParams({ players: String(players), time: String(minutes) })}`;
 
   // Stand-in until the server sends the shelf. Spine color and ink are placeholders for real covers.
   const SAMPLE_SHELF: { name: string; color: string; ink: string; fits: boolean }[] = [
@@ -56,44 +48,24 @@
 
   <Shelf games={shelf} />
 
-  <!-- Each control is a radio in one GET form, so every change submits both values and the URL is the setup. -->
-  <form method="GET" class="panel" onchange={(event) => event.currentTarget.requestSubmit()}>
-    <fieldset>
-      <legend>Players</legend>
-      <div class="choices">
-        {#each PLAYER_CHOICES as players (players)}
-          <label class="choice">
-            <input
-              type="radio"
-              name="players"
-              value={players}
-              checked={players === data.setup.players}
-            />
-            <span>{players}</span>
-          </label>
-        {/each}
-      </div>
-    </fieldset>
+  <div class="panel">
+    <div class="row">
+      <span class="label">Players</span>
+      <Stepper
+        name="players"
+        value={data.setup.players}
+        min={PLAYER_MIN}
+        max={PLAYER_MAX}
+        hrefFor={(players) => setupHref(players, data.setup.minutes)}
+      />
+    </div>
 
-    <fieldset>
-      <legend>Time we have</legend>
-      <div class="choices">
-        {#each TIME_OPTIONS as minutes (minutes)}
-          <label class="choice">
-            <input
-              type="radio"
-              name="time"
-              value={minutes}
-              checked={minutes === data.setup.minutes}
-            />
-            <span>{timeLabel(minutes)}</span>
-          </label>
-        {/each}
-      </div>
-    </fieldset>
-
-    <noscript><button type="submit">Update</button></noscript>
-  </form>
+    <TimeSlider
+      value={data.setup.minutes}
+      options={TIME_OPTIONS}
+      hrefFor={(minutes) => setupHref(data.setup.players, minutes)}
+    />
+  </div>
 
   <!-- Starting a session comes next: there is no session to create yet. -->
   <button type="button" class="start" disabled>
@@ -137,51 +109,15 @@
     flex-direction: column;
     gap: 1rem;
   }
-  fieldset {
-    border: 0;
-    margin: 0;
-    padding: 0;
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  legend {
+  .label {
     font-size: 1rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
   }
-  .choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .choice {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 1rem;
-    border-radius: 999px;
-    background: #eceaf2;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .choice input {
-    position: absolute;
-    opacity: 0;
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-  }
-  .choice:has(input:checked) {
-    background: #1d1a2b;
-    color: #ffffff;
-  }
-  .choice:has(input:focus-visible) {
-    outline: 3px solid #1d1a2b;
-    outline-offset: 2px;
-  }
-
   .start {
     box-sizing: border-box;
     width: 100%;
