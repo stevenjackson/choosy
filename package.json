@@ -18,9 +18,10 @@
     "format": "prettier --write .",
     "test:unit": "vitest",
     "test": "pnpm run test:unit --run && pnpm run test:e2e",
-    "test:e2e": "playwright install && playwright test",
+    "test:e2e": "pnpm db:migrate && pnpm db:seed:local && playwright install && playwright test",
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local",
     "db:migrate:prod": ". ./.env.deploy && cf d1 migrations apply $CHOOSY_D1_ID",
+    "db:seed:local": "node scripts/seed-games.ts --local",
     "db:seed:prod": ". ./.env.deploy && node scripts/seed-games.ts",
     "deploy": ". ./.env.deploy && cf deploy"
   },
