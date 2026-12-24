@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { parseExport } from './parseExport';
-import oneGameExport from './fixtures/one-game-export.json';
+import { parseBgStatsExport } from './parseBgStatsExport';
+import bgStatsOneGameExport from './fixtures/bgstats-one-game-export.json';
 
-describe('parseExport', () => {
+describe('parseBgStatsExport', () => {
 	it('throws when the export has no games', () => {
 		const exportFile = { games: [] };
 
-		expect(() => parseExport(exportFile)).toThrow(/no games/i);
+		expect(() => parseBgStatsExport(exportFile)).toThrow(/no games/i);
 	});
 
 	it('only selects owned games', () => {
@@ -37,7 +37,7 @@ describe('parseExport', () => {
 			]
 		};
 
-		expect(parseExport(exportFile).map((game) => game.name)).toEqual(['Owned']);
+		expect(parseBgStatsExport(exportFile).map((game) => game.name)).toEqual(['Owned']);
 	});
 
 	it('only selects base games', () => {
@@ -70,11 +70,11 @@ describe('parseExport', () => {
 			]
 		};
 
-		expect(parseExport(exportFile).map((game) => game.name)).toEqual(['Base']);
+		expect(parseBgStatsExport(exportFile).map((game) => game.name)).toEqual(['Base']);
 	});
 
 	it('parses a file with one game into one game', () => {
-		expect(parseExport(oneGameExport)).toEqual([
+		expect(parseBgStatsExport(bgStatsOneGameExport)).toEqual([
 			{
 				bggId: 173346,
 				name: '7 Wonders Duel',

@@ -1,0 +1,1235 @@
+[
+  {
+    "bggId": 173346,
+    "name": "7 Wonders Duel",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 267814,
+    "name": "Adventure Games: Monochrome Inc.",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 75,
+    "maxMinutes": 75,
+    "minAge": 16
+  },
+  {
+    "bggId": 264647,
+    "name": "Age of Civilization",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 390151,
+    "name": "Anarchy Pancakes",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 5,
+    "maxMinutes": 5,
+    "minAge": 7
+  },
+  {
+    "bggId": 342942,
+    "name": "Ark Nova",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 90,
+    "maxMinutes": 150,
+    "minAge": 14
+  },
+  {
+    "bggId": 217353,
+    "name": "Assembly",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 10,
+    "maxMinutes": 20,
+    "minAge": 8
+  },
+  {
+    "bggId": 61692,
+    "name": "Axis & Allies Europe 1940",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 360,
+    "maxMinutes": 360,
+    "minAge": 12
+  },
+  {
+    "bggId": 230802,
+    "name": "Azul",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 317985,
+    "name": "Beyond the Sun",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "minAge": 14
+  },
+  {
+    "bggId": 224517,
+    "name": "Brass: Birmingham",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "minAge": 14
+  },
+  {
+    "bggId": 406498,
+    "name": "Café Baras",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 260605,
+    "name": "Camel Up (Second Edition)",
+    "minPlayers": 3,
+    "maxPlayers": 8,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 822,
+    "name": "Carcassonne",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 7
+  },
+  {
+    "bggId": 50381,
+    "name": "Cards Against Humanity",
+    "minPlayers": 4,
+    "maxPlayers": 30,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 17
+  },
+  {
+    "bggId": 43443,
+    "name": "Castle Panic",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 13,
+    "name": "Catan",
+    "minPlayers": 3,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "minAge": 10
+  },
+  {
+    "bggId": 347137,
+    "name": "Chronicles of Avel",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 131682,
+    "name": "City of Gears",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 131357,
+    "name": "Coup",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 13
+  },
+  {
+    "bggId": 344338,
+    "name": "Cuphead: Fast Rolling Dice Game",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 12
+  },
+  {
+    "bggId": 422898,
+    "name": "DCeased: Gotham City Outbreak",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 380887,
+    "name": "Deduckto",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 8
+  },
+  {
+    "bggId": 223321,
+    "name": "Detective: A Modern Crime Board Game",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 120,
+    "maxMinutes": 180,
+    "minAge": 16
+  },
+  {
+    "bggId": 293531,
+    "name": "Detective: A Modern Crime Board Game – Season One",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 90,
+    "maxMinutes": 120,
+    "minAge": 12
+  },
+  {
+    "bggId": 218121,
+    "name": "Dice Hospital",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "minAge": 10
+  },
+  {
+    "bggId": 382229,
+    "name": "Disney Animated",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 40,
+    "maxMinutes": 80,
+    "minAge": 10
+  },
+  {
+    "bggId": 256382,
+    "name": "Disney Villainous",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 45,
+    "maxMinutes": 120,
+    "minAge": 10
+  },
+  {
+    "bggId": 235365,
+    "name": "Doctor Who Fluxx",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 5,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 269001,
+    "name": "Don't Get Stabbed!",
+    "minPlayers": 3,
+    "maxPlayers": 5,
+    "minMinutes": 15,
+    "maxMinutes": 30,
+    "minAge": 18
+  },
+  {
+    "bggId": 253786,
+    "name": "Don't Mess with Cthulhu Deluxe",
+    "minPlayers": 4,
+    "maxPlayers": 8,
+    "minMinutes": 1,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 260300,
+    "name": "Dungeon Mayhem",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 10,
+    "maxMinutes": 10,
+    "minAge": 8
+  },
+  {
+    "bggId": 279911,
+    "name": "Escape Room in a Box: Flashback",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "minMinutes": 30,
+    "maxMinutes": 90,
+    "minAge": 13
+  },
+  {
+    "bggId": 199792,
+    "name": "Everdell",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 40,
+    "maxMinutes": 80,
+    "minAge": 10
+  },
+  {
+    "bggId": 201825,
+    "name": "Ex Libris",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 10
+  },
+  {
+    "bggId": 172225,
+    "name": "Exploding Kittens",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 7
+  },
+  {
+    "bggId": 3945,
+    "name": "Forbidden Bridge",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 10,
+    "maxMinutes": 10,
+    "minAge": 7
+  },
+  {
+    "bggId": 136063,
+    "name": "Forbidden Desert",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 10
+  },
+  {
+    "bggId": 65244,
+    "name": "Forbidden Island",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 245271,
+    "name": "Forbidden Sky",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 292031,
+    "name": "Funkoverse Strategy Game: Harry Potter 101",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 20,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 291457,
+    "name": "Gloomhaven: Jaws of the Lion",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 120,
+    "minAge": 14
+  },
+  {
+    "bggId": 325414,
+    "name": "Happy Little Dinosaurs",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 414317,
+    "name": "Harmonies",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 10
+  },
+  {
+    "bggId": 283211,
+    "name": "Harry Potter: Death Eaters Rising",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "minAge": 11
+  },
+  {
+    "bggId": 199042,
+    "name": "Harry Potter: Hogwarts Battle",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 11
+  },
+  {
+    "bggId": 254192,
+    "name": "Harry Potter: Hogwarts Battle – Defence Against the Dark Arts",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 11
+  },
+  {
+    "bggId": 302520,
+    "name": "Hues and Cues",
+    "minPlayers": 3,
+    "maxPlayers": 10,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 315954,
+    "name": "Hunt A Killer: Death at the Dive Bar",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 30,
+    "maxMinutes": 180,
+    "minAge": 14
+  },
+  {
+    "bggId": 177524,
+    "name": "ICECOOL",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 6
+  },
+  {
+    "bggId": 324914,
+    "name": "Inside Job",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 20,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 54043,
+    "name": "Jaipur",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 198447,
+    "name": "Jim Henson's Labyrinth: The Board Game",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "minAge": 6
+  },
+  {
+    "bggId": 325698,
+    "name": "Juicy Fruits",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 50,
+    "minAge": 8
+  },
+  {
+    "bggId": 422484,
+    "name": "King of Tokyo: Duel",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 8
+  },
+  {
+    "bggId": 200785,
+    "name": "Legendary Inventors",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 40,
+    "minAge": 10
+  },
+  {
+    "bggId": 211940,
+    "name": "Level 10",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 16,
+    "maxMinutes": 32,
+    "minAge": 6
+  },
+  {
+    "bggId": 251198,
+    "name": "Lost Ones",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 90,
+    "minAge": 14
+  },
+  {
+    "bggId": 129622,
+    "name": "Love Letter",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 10
+  },
+  {
+    "bggId": 205494,
+    "name": "Machi Koro: Bright Lights, Big City",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 209778,
+    "name": "Magic Maze",
+    "minPlayers": 1,
+    "maxPlayers": 8,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 8
+  },
+  {
+    "bggId": 298047,
+    "name": "Marvel United",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 40,
+    "maxMinutes": 40,
+    "minAge": 14
+  },
+  {
+    "bggId": 318977,
+    "name": "MicroMacro: Crime City",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 45,
+    "minAge": 12
+  },
+  {
+    "bggId": 295486,
+    "name": "My City",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 301767,
+    "name": "Mysterium Park",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 10
+  },
+  {
+    "bggId": 208895,
+    "name": "New York Slice",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 204431,
+    "name": "One Night Ultimate Alien",
+    "minPlayers": 4,
+    "maxPlayers": 10,
+    "minMinutes": 10,
+    "maxMinutes": 10,
+    "minAge": 8
+  },
+  {
+    "bggId": 303057,
+    "name": "Pan Am",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 12
+  },
+  {
+    "bggId": 30549,
+    "name": "Pandemic",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 314040,
+    "name": "Pandemic Legacy: Season 0",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 161936,
+    "name": "Pandemic Legacy: Season 1",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 13
+  },
+  {
+    "bggId": 221107,
+    "name": "Pandemic Legacy: Season 2",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 260428,
+    "name": "Pandemic: Fall of Rome",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 301919,
+    "name": "Pandemic: Hot Zone – North America",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 198928,
+    "name": "Pandemic: Iberia",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 280789,
+    "name": "Pandemic: Rapid Response",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 8
+  },
+  {
+    "bggId": 319754,
+    "name": "Peek-a-Mouse",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 5
+  },
+  {
+    "bggId": 1258,
+    "name": "Phase 10",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 313536,
+    "name": "Pop-Tarts Game",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 13
+  },
+  {
+    "bggId": 411404,
+    "name": "Power Hungry Pets",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 7
+  },
+  {
+    "bggId": 329465,
+    "name": "Red Rising",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 181,
+    "name": "Risk",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 120,
+    "maxMinutes": 120,
+    "minAge": 10
+  },
+  {
+    "bggId": 4324,
+    "name": "Risk: The Lord of the Rings",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 120,
+    "maxMinutes": 120,
+    "minAge": 9
+  },
+  {
+    "bggId": 284217,
+    "name": "Rush M.D.",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 14
+  },
+  {
+    "bggId": 168215,
+    "name": "Saboteur: The Duel",
+    "minPlayers": 1,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 148261,
+    "name": "SeaFall",
+    "minPlayers": 3,
+    "maxPlayers": 5,
+    "minMinutes": 120,
+    "maxMinutes": 180,
+    "minAge": 14
+  },
+  {
+    "bggId": 204305,
+    "name": "Sherlock Holmes Consulting Detective: Jack the Ripper & West End Adventures",
+    "minPlayers": 1,
+    "maxPlayers": 8,
+    "minMinutes": 90,
+    "maxMinutes": 90,
+    "minAge": 12
+  },
+  {
+    "bggId": 270673,
+    "name": "Silver & Gold",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 8
+  },
+  {
+    "bggId": 271785,
+    "name": "Slide Quest",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 45,
+    "minAge": 7
+  },
+  {
+    "bggId": 122522,
+    "name": "Smash Up",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 12
+  },
+  {
+    "bggId": 313539,
+    "name": "Something Wild! Villains",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 6
+  },
+  {
+    "bggId": 249689,
+    "name": "Sovereign Skies",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 38453,
+    "name": "Space Alert",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 12
+  },
+  {
+    "bggId": 162886,
+    "name": "Spirit Island",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 90,
+    "maxMinutes": 120,
+    "minAge": 13
+  },
+  {
+    "bggId": 148228,
+    "name": "Splendor",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 193737,
+    "name": "Star Trek Panic",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 90,
+    "maxMinutes": 90,
+    "minAge": 13
+  },
+  {
+    "bggId": 422541,
+    "name": "Star Trek: Captain's Chair",
+    "minPlayers": 1,
+    "maxPlayers": 2,
+    "minMinutes": 60,
+    "maxMinutes": 120,
+    "minAge": 14
+  },
+  {
+    "bggId": 426512,
+    "name": "Star Trek: Lower Decks – Buffer Time: The Card Game",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 20,
+    "maxMinutes": 40,
+    "minAge": 14
+  },
+  {
+    "bggId": 271896,
+    "name": "Star Wars: Outer Rim",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 120,
+    "maxMinutes": 180,
+    "minAge": 14
+  },
+  {
+    "bggId": 370913,
+    "name": "Star Wars: The Clone Wars",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 374173,
+    "name": "Star Wars: The Deckbuilding Game",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 90,
+    "minAge": 12
+  },
+  {
+    "bggId": 133473,
+    "name": "Sushi Go!",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 8
+  },
+  {
+    "bggId": 146508,
+    "name": "T.I.M.E Stories",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 90,
+    "maxMinutes": 90,
+    "minAge": 12
+  },
+  {
+    "bggId": 253664,
+    "name": "Taco Cat Goat Cheese Pizza",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "minMinutes": 10,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 249816,
+    "name": "Taco vs. Burrito",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 45,
+    "minAge": 7
+  },
+  {
+    "bggId": 440540,
+    "name": "Take Time",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 70919,
+    "name": "Takenoko",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 8
+  },
+  {
+    "bggId": 167791,
+    "name": "Terraforming Mars",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 120,
+    "maxMinutes": 120,
+    "minAge": 12
+  },
+  {
+    "bggId": 159503,
+    "name": "The Captain Is Dead",
+    "minPlayers": 2,
+    "maxPlayers": 7,
+    "minMinutes": 60,
+    "maxMinutes": 90,
+    "minAge": 14
+  },
+  {
+    "bggId": 324856,
+    "name": "The Crew: Mission Deep Sea",
+    "minPlayers": 3,
+    "maxPlayers": 5,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 10
+  },
+  {
+    "bggId": 284083,
+    "name": "The Crew: The Quest for Planet Nine",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 10
+  },
+  {
+    "bggId": 221965,
+    "name": "The Fox in the Forest",
+    "minPlayers": 2,
+    "maxPlayers": 2,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 10
+  },
+  {
+    "bggId": 281259,
+    "name": "The Isle of Cats",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 90,
+    "minAge": 8
+  },
+  {
+    "bggId": 379005,
+    "name": "The Lord of the Rings Adventure Book Game",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 160,
+    "minAge": 10
+  },
+  {
+    "bggId": 429293,
+    "name": "The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 10
+  },
+  {
+    "bggId": 448271,
+    "name": "The Lord of the Rings: The Two Towers – Trick-Taking Game",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 10
+  },
+  {
+    "bggId": 364451,
+    "name": "The Magical World of Disney Trivia",
+    "minPlayers": 2,
+    "maxPlayers": 99,
+    "minMinutes": 0,
+    "maxMinutes": 0,
+    "minAge": 6
+  },
+  {
+    "bggId": 244992,
+    "name": "The Mind",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 20,
+    "minAge": 8
+  },
+  {
+    "bggId": 205322,
+    "name": "The Oregon Trail Card Game",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 12
+  },
+  {
+    "bggId": 244521,
+    "name": "The Quacks of Quedlinburg",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 45,
+    "maxMinutes": 45,
+    "minAge": 10
+  },
+  {
+    "bggId": 128882,
+    "name": "The Resistance: Avalon",
+    "minPlayers": 5,
+    "maxPlayers": 10,
+    "minMinutes": 30,
+    "maxMinutes": 30,
+    "minAge": 13
+  },
+  {
+    "bggId": 279537,
+    "name": "The Search for Planet X",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 60,
+    "maxMinutes": 75,
+    "minAge": 13
+  },
+  {
+    "bggId": 9209,
+    "name": "Ticket to Ride",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 14996,
+    "name": "Ticket to Ride: Europe",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 265736,
+    "name": "Tiny Towns",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 14
+  },
+  {
+    "bggId": 300442,
+    "name": "Trekking the World",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 353288,
+    "name": "Trekking Through History",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 306735,
+    "name": "Under Falling Skies",
+    "minPlayers": 1,
+    "maxPlayers": 1,
+    "minMinutes": 20,
+    "maxMinutes": 40,
+    "minAge": 12
+  },
+  {
+    "bggId": 266121,
+    "name": "Unlock!: Heroic Adventures",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "minMinutes": 60,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 415945,
+    "name": "Unmatched: Slings and Arrows",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 20,
+    "maxMinutes": 40,
+    "minAge": 9
+  },
+  {
+    "bggId": 234190,
+    "name": "Unstable Unicorns",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "minMinutes": 30,
+    "maxMinutes": 60,
+    "minAge": 8
+  },
+  {
+    "bggId": 327897,
+    "name": "Weird but True!: The Game",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 10,
+    "maxMinutes": 30,
+    "minAge": 8
+  },
+  {
+    "bggId": 233867,
+    "name": "Welcome To...",
+    "minPlayers": 1,
+    "maxPlayers": 100,
+    "minMinutes": 25,
+    "maxMinutes": 25,
+    "minAge": 10
+  },
+  {
+    "bggId": 232944,
+    "name": "Where in the World is Carmen Sandiego? Card Game",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 25,
+    "maxMinutes": 50,
+    "minAge": 8
+  },
+  {
+    "bggId": 33643,
+    "name": "Whoowasit?",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 30,
+    "maxMinutes": 45,
+    "minAge": 6
+  },
+  {
+    "bggId": 266192,
+    "name": "Wingspan",
+    "minPlayers": 1,
+    "maxPlayers": 5,
+    "minMinutes": 40,
+    "maxMinutes": 70,
+    "minAge": 10
+  },
+  {
+    "bggId": 302193,
+    "name": "Wonder Woman: Challenge of the Amazons",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "minMinutes": 45,
+    "maxMinutes": 60,
+    "minAge": 10
+  },
+  {
+    "bggId": 256952,
+    "name": "Zombie Kidz Evolution",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "minMinutes": 15,
+    "maxMinutes": 15,
+    "minAge": 7
+  }
+]

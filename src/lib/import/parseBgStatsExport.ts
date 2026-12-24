@@ -32,7 +32,7 @@ export function parseGame(raw: RawGame): Game {
 	};
 }
 
-export function parseExport(exportFile: { games?: RawGame[] }): Game[] {
+export function parseBgStatsExport(exportFile: { games?: RawGame[] }): Game[] {
 	const games = (exportFile.games ?? []).filter(
 		(game) => game.isBaseGame === 1 && game.copies.some((copy) => copy.statusOwned)
 	);
