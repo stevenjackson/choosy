@@ -4,12 +4,17 @@ SvelteKit app running on a Cloudflare Worker. Login is handled by Cloudflare Acc
 
 ## Setup
 
-Install dependencies with `pnpm install`. Then set these two variables in `cloudflare.config.ts` (under `worker.env`), replacing the `REPLACE-ME` placeholders:
+Install dependencies with `pnpm install`. Then add these two in the Cloudflare dashboard (your Worker → Settings → Variables and Secrets), with type **Secret**:
 
 - `ACCESS_TEAM_DOMAIN`: your team domain, e.g. `yourteam.cloudflareaccess.com`
 - `ACCESS_AUD`: the Application Audience (AUD) tag from the Access application
 
-The app won't start without them. They're declared in `src/env.ts`.
+Local dev and builds don't need them. They're declared in `src/env.ts`.
+
+To look the values up again:
+
+- AUD tag: Zero Trust → Access controls → Applications → Configure → Additional settings.
+- Team domain: your Zero Trust settings, or the URL of the Access login page.
 
 ## Developing
 
