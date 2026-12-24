@@ -38,9 +38,9 @@
 
   <!-- The setup travels in the URL, so the first pick starts from the same numbers. -->
   {#if data.fitCount > 0}
-    <a class="start" href={`/pick${setupHref(data.setup.players, data.setup.minutes)}`}>
-      Start with {data.fitCount} games
-    </a>
+    <form method="POST" class="start-form">
+      <button type="submit" class="start">Start with {data.fitCount} games</button>
+    </form>
   {:else}
     <button type="button" class="start" disabled>No games fit</button>
   {/if}
@@ -83,6 +83,9 @@
   .label {
     font-size: 1rem;
     font-weight: 700;
+  }
+  .start-form {
+    margin-top: auto;
   }
   .start {
     box-sizing: border-box;

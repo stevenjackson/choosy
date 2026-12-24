@@ -1,0 +1,30 @@
+import type { Setup } from '#lib/core/setup';
+import type { SessionStore } from '#lib/ports/sessions';
+
+type SessionRow = { players: number; minutes: number };
+
+// Sessions stay current for this long after they're created. SQLite compares this text with CURRENT_TIMESTAMP's UTC format.
+const CURRENT_WINDOW = "datetime('now', '-3 hours')";
+
+// Ids are UUIDs made here, so session links can't be guessed. created_at fills in by default.
+export const d1SessionStore = (db: D1Database): SessionStore => ({
+  async create(setup: Setup) {
+    const id = crypto.randomUUID();
+    await db
+      .prepare('INSERT INTO sessions (id, players, minutes) VALUES (?, ?, ?)')
+      .bind(id, setup.players, setup.minutes)
+      .run();
+    return id;
+  },
+
+  async current() {
+    const row = await db
+      .prepare(
+        `SELECT players, minutes FROM sessions
+         WHERE created_at >= ${CURRENT_WINDOW}
+         ORDER BY created_at DESC, id DESC LIMIT 1`
+      )
+      .first<SessionRow>();
+    return row ? { players: row.players, minutes: row.minutes } : null;
+  }
+});
