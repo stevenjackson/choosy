@@ -1,5 +1,5 @@
-import type { Person } from '#lib/ports/identity';
-import type { GameSummary } from '#lib/ports/games';
+import type { Person } from './person';
+import type { GameSummary } from './game';
 
 // Next game to suggest for this person. For now the pick is random. Later it will use
 // everyone's votes, which is why the person is passed in already.

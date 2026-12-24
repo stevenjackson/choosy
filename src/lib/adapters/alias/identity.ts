@@ -1,4 +1,5 @@
-import type { Identity, Person } from '#lib/ports/identity';
+import type { Person } from '#lib/core/person';
+import type { Identity } from '#lib/ports/identity';
 import { randomAliasName } from './names';
 
 export const COOKIE = 'choosy_alias';

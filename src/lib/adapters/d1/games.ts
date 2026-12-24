@@ -1,4 +1,5 @@
-import type { GameCatalog, GameSummary } from '#lib/ports/games';
+import type { GameSummary } from '#lib/core/game';
+import type { GameCatalog } from '#lib/ports/games';
 
 type GameRow = {
   id: number;

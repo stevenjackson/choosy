@@ -1,10 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-
-export type Person = {
-  id: string;
-  name: string;
-  email?: string;
-};
+import type { Person } from '#lib/core/person';
 
 export interface Identity {
   whoIs(event: RequestEvent): Promise<Person>;

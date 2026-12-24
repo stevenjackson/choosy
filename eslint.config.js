@@ -37,6 +37,25 @@ export default defineConfig(
     }
   },
   {
+    // Only wiring picks adapters. Everything else asks it for a port.
+    files: ['src/**'],
+    ignores: ['src/lib/wiring.server.ts', 'src/lib/adapters/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/adapters/**'],
+              message:
+                "Import from '#lib/wiring.server' instead, e.g. gameCatalog(). New adapter? Add a function for it there that returns its port."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
     rules: {}

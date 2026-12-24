@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetAccessKeyCache, verifyAccessJwt } from './access';
+import { resetAccessKeyCache, verifyAccessJwt } from './jwt';
 
 const TEAM = 'testteam.cloudflareaccess.com';
 const AUD = 'test-aud-tag';

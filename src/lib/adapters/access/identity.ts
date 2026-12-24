@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { Identity } from '#lib/ports/identity';
-import { verifyAccessJwt, type AccessConfig } from '#lib/server/access';
+import { verifyAccessJwt, type AccessConfig } from './jwt';
 
 // Family identity from Cloudflare Access.
 export const accessIdentity = (config: AccessConfig): Identity => ({

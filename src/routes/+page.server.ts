@@ -1,6 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import { selectIdentity } from '#lib/server/identity';
-import { gameCatalog } from '#lib/server/catalog';
+import { gameCatalog, selectIdentity } from '#lib/wiring.server';
 import { makeRecommendation } from '#lib/core/recommend';
 import type { Actions, PageServerLoad } from './$types';
 

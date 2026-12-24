@@ -39,6 +39,5 @@ pnpm test:unit
 pnpm build
 ```
 
-The access verifier (`src/lib/server/access.ts`) has unit tests in `src/lib/server/access.test.ts`.
 
 See `docs/ARCHITECTURE.md` for the design.

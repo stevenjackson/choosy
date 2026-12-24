@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeRecommendation } from './recommend';
-import type { GameSummary } from '#lib/ports/games';
+import type { GameSummary } from './game';
 
 const person = { id: 'p1', name: 'Mo' };
 const game = (id: number): GameSummary => ({
