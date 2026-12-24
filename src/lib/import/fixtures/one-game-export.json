@@ -1,0 +1,17 @@
+{
+  "games": [
+    {
+      "id": 70,
+      "name": "7 Wonders Duel",
+      "bggId": 173346,
+      "isExpansion": 0,
+      "isBaseGame": 1,
+      "minPlayerCount": 2,
+      "maxPlayerCount": 2,
+      "minPlayTime": 30,
+      "maxPlayTime": 30,
+      "minAge": 10,
+      "copies": [{ "statusOwned": true }]
+    }
+  ]
+}
