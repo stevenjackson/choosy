@@ -1,0 +1,3 @@
+# allow no crawling: the app sits behind Cloudflare Access
+User-agent: *
+Disallow: /
