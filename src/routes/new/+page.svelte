@@ -10,30 +10,6 @@
   // The setup lives in the query string, so each control links to the page with its own value changed.
   const setupHref = (players: number, minutes: number) =>
     `?${new URLSearchParams({ players: String(players), time: String(minutes) })}`;
-
-  // Stand-in until the server sends the shelf. Spine color and ink are placeholders for real covers.
-  const SAMPLE_SHELF: { name: string; color: string; ink: string; fits: boolean }[] = [
-    { name: 'Ticket to Ride', color: '#C8402F', ink: '#FFFFFF', fits: true },
-    { name: 'Pandemic', color: '#1D3557', ink: '#FFFFFF', fits: true },
-    { name: 'Dominion', color: '#6A4C9C', ink: '#FFFFFF', fits: true },
-    { name: 'The Crew', color: '#14213D', ink: '#FFFFFF', fits: true },
-    { name: 'Azul', color: '#EAF2F8', ink: '#1D1A2B', fits: true },
-    { name: 'Codenames', color: '#EADBC0', ink: '#1D1A2B', fits: true },
-    { name: 'Root', color: '#E07A3A', ink: '#1D1A2B', fits: true },
-    { name: 'Wingspan', color: '#BFE0EA', ink: '#1D1A2B', fits: true },
-    { name: 'Sushi Go!', color: '#F4A7A0', ink: '#1D1A2B', fits: true },
-    { name: 'Clank!', color: '#2E2456', ink: '#FFFFFF', fits: true },
-    { name: 'King of Tokyo', color: '#F6C02B', ink: '#1D1A2B', fits: true },
-    { name: "Aeon's End", color: '#3B1A34', ink: '#FFFFFF', fits: true },
-    { name: 'Decrypto', color: '#D9E4D0', ink: '#1D1A2B', fits: true },
-    { name: 'Catan', color: '#F0A830', ink: '#1D1A2B', fits: true },
-    { name: 'Just One', color: '#FF7F6B', ink: '#1D1A2B', fits: true },
-    { name: 'Cosmic Encounter', color: '#2B2767', ink: '#FFFFFF', fits: true },
-    { name: 'Spirit Island', color: '#F2E3A0', ink: '#1D1A2B', fits: false }
-  ];
-
-  // First pass: the first 16 games, in two rows of eight.
-  const shelf = SAMPLE_SHELF.slice(0, 16);
 </script>
 
 <svelte:head>
@@ -46,7 +22,7 @@
 <main class="screen">
   <h1>What are we<br />playing?</h1>
 
-  <Shelf games={shelf} />
+  <Shelf games={data.shelf} />
 
   <div class="panel">
     <div class="row">

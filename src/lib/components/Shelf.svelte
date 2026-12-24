@@ -1,13 +1,34 @@
 <script lang="ts">
   // A shelf of game spines, eight to a row. Games that don't fit the setup fade out.
-  type ShelfGame = { name: string; color: string; ink: string; fits: boolean };
+  // Spine colors are placeholders until real covers: a fixed palette by position, so they don't change between visits.
+  type ShelfGame = { name: string; fits: boolean };
+
+  const PALETTE: { color: string; ink: string }[] = [
+    { color: '#C8402F', ink: '#FFFFFF' },
+    { color: '#1D3557', ink: '#FFFFFF' },
+    { color: '#6A4C9C', ink: '#FFFFFF' },
+    { color: '#14213D', ink: '#FFFFFF' },
+    { color: '#EAF2F8', ink: '#1D1A2B' },
+    { color: '#EADBC0', ink: '#1D1A2B' },
+    { color: '#E07A3A', ink: '#1D1A2B' },
+    { color: '#BFE0EA', ink: '#1D1A2B' },
+    { color: '#F4A7A0', ink: '#1D1A2B' },
+    { color: '#2E2456', ink: '#FFFFFF' },
+    { color: '#F6C02B', ink: '#1D1A2B' },
+    { color: '#3B1A34', ink: '#FFFFFF' },
+    { color: '#D9E4D0', ink: '#1D1A2B' },
+    { color: '#F0A830', ink: '#1D1A2B' },
+    { color: '#FF7F6B', ink: '#1D1A2B' },
+    { color: '#2B2767', ink: '#FFFFFF' }
+  ];
 
   const { games }: { games: ShelfGame[] } = $props();
 
   const ROW_SIZE = 8;
+  const spines = $derived(games.map((game, i) => ({ ...game, ...PALETTE[i % PALETTE.length] })));
   const rows = $derived(
-    Array.from({ length: Math.ceil(games.length / ROW_SIZE) }, (_, i) =>
-      games.slice(i * ROW_SIZE, (i + 1) * ROW_SIZE)
+    Array.from({ length: Math.ceil(spines.length / ROW_SIZE) }, (_, i) =>
+      spines.slice(i * ROW_SIZE, (i + 1) * ROW_SIZE)
     )
   );
 </script>
