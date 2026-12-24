@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PLAYER_MAX, PLAYER_MIN, TIME_OPTIONS } from '#lib/core/setup';
+  import Shelf from '#lib/components/Shelf.svelte';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -41,7 +42,6 @@
 
   // First pass: the first 16 games, in two rows of eight.
   const shelf = SAMPLE_SHELF.slice(0, 16);
-  const shelfRows = [shelf.slice(0, 8), shelf.slice(8, 16)];
 </script>
 
 <svelte:head>
@@ -54,21 +54,7 @@
 <main class="screen">
   <h1>What are we<br />playing?</h1>
 
-  <div class="shelf" aria-hidden="true">
-    {#each shelfRows as row, rowIndex (rowIndex)}
-      <div class="row">
-        {#each row as game (game.name)}
-          <div
-            class={['spine', !game.fits && 'spine-out']}
-            style:background={game.color}
-            style:color={game.ink}
-          >
-            <span>{game.name}</span>
-          </div>
-        {/each}
-      </div>
-    {/each}
-  </div>
+  <Shelf games={shelf} />
 
   <!-- Each control is a radio in one GET form, so every change submits both values and the URL is the setup. -->
   <form method="GET" class="panel" onchange={(event) => event.currentTarget.requestSubmit()}>
@@ -140,36 +126,6 @@
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.01em;
-  }
-
-  .shelf {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .row {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 4px;
-    height: 160px;
-  }
-  .spine {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px 6px 0 0;
-    overflow: hidden;
-    transition: opacity 250ms ease;
-  }
-  .spine span {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-size: 0.8125rem;
-    font-weight: 900;
-    white-space: nowrap;
-  }
-  .spine-out {
-    opacity: 0.25;
   }
 
   .panel {
