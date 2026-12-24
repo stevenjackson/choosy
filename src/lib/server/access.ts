@@ -7,12 +7,11 @@ type Jwk = JsonWebKey & { kid?: string };
 export type AccessIdentity = {
   email: string;
   sub: string;
+  name?: string;
 };
 
 export type AccessConfig = {
-  /** Team domain, e.g. `myteam.cloudflareaccess.com` (no scheme). */
   teamDomain: string;
-  /** Application Audience (AUD) tag from the Access application. */
   aud: string;
 };
 
@@ -45,6 +44,25 @@ async function fetchKeys(teamDomain: string): Promise<Jwk[]> {
   const body: { keys: Jwk[] } = await res.json();
   keyCache.set(teamDomain, { at: Date.now(), keys: body.keys });
   return body.keys;
+}
+
+// The built-in Google provider leaves the name out of the JWT, so ask Access.
+// A missing name must not block sign-in.
+async function fetchName(token: string, teamDomain: string): Promise<string | undefined> {
+  try {
+    const res = await fetch(`https://${teamDomain}/cdn-cgi/access/get-identity`, {
+      headers: { cookie: `CF_Authorization=${token}` }
+    });
+    if (!res.ok) {
+      console.warn(`Could not load Access identity: ${res.status}`);
+      return undefined;
+    }
+    const identity: { name?: string } = await res.json();
+    return identity.name;
+  } catch (cause) {
+    console.warn('Could not load Access identity', cause);
+    return undefined;
+  }
 }
 
 export async function verifyAccessJwt(
@@ -84,6 +102,7 @@ export async function verifyAccessJwt(
     exp?: number;
     email?: string;
     sub?: string;
+    custom?: { name?: string };
   }>(payloadSeg);
 
   if (claims.iss !== `https://${config.teamDomain}`)
@@ -99,5 +118,7 @@ export async function verifyAccessJwt(
   if (typeof claims.email !== 'string' || !claims.email)
     throw new Error('Access token has no email');
 
-  return { email: claims.email, sub: claims.sub ?? '' };
+  const name = claims.custom?.name ?? (await fetchName(token, config.teamDomain));
+
+  return { email: claims.email, sub: claims.sub ?? '', name };
 }

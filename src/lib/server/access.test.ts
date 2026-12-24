@@ -80,6 +80,22 @@ describe('verifyAccessJwt', () => {
     });
   });
 
+  it('takes the name from a custom claim', async () => {
+    const token = await signToken(privateKey, 'key-1', validClaims({ custom: { name: 'Sam' } }));
+    await expect(verifyAccessJwt(token, config)).resolves.toMatchObject({ name: 'Sam' });
+  });
+
+  it('falls back to get-identity for the name', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        Promise.resolve(Response.json(url.endsWith('/certs') ? { keys: [jwk] } : { name: 'Sam' }))
+      )
+    );
+    const token = await signToken(privateKey, 'key-1', validClaims());
+    await expect(verifyAccessJwt(token, config)).resolves.toMatchObject({ name: 'Sam' });
+  });
+
   it('accepts a string audience', async () => {
     const token = await signToken(privateKey, 'key-1', validClaims({ aud: AUD }));
     await expect(verifyAccessJwt(token, config)).resolves.toMatchObject({
