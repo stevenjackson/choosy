@@ -56,6 +56,25 @@ export default defineConfig(
     }
   },
   {
+    // Core is plain logic: no framework, database or ports. Replaces the rule above for these files.
+    files: ['src/lib/core/**'],
+    ignores: ['**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(?!\\./(?!\\.\\.)|#lib/core/)',
+              message:
+                'Core may only import from core. Take the data as an argument and let the route load it, like makeRecommendation(person, games).'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
     rules: {}

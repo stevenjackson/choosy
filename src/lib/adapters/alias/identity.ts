@@ -11,7 +11,7 @@ const COOKIE_OPTIONS = {
   httpOnly: true,
   sameSite: 'lax',
   maxAge: ONE_DAY * 30
-};
+} as const;
 
 const parseAlias = (raw: string | undefined): Person | null => {
   if (!raw) return null;

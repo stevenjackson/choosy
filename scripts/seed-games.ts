@@ -89,7 +89,7 @@ const local = args.includes('--local');
 const dryRun = args.includes('--dry-run');
 const inputPath = args.find((arg) => !arg.startsWith('--')) ?? DEFAULT_INPUT;
 
-const games: Game[] = JSON.parse(await readFile(inputPath, 'utf8'));
+const games = JSON.parse(await readFile(inputPath, 'utf8')) as Game[];
 if (!Array.isArray(games) || games.length === 0) {
   throw new Error(`${inputPath} has no games`);
 }
