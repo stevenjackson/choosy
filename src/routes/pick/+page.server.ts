@@ -4,9 +4,8 @@ import { makeRecommendation } from '#lib/core/recommend';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-  const sessionId = event.cookies.get('session');
-  const setup = sessionId ? await sessionStore().get(sessionId) : null;
-  if (!setup) redirect(303, '/new');
+  const setup = await sessionStore().current();
+  if (!setup) redirect(303, '/');
 
   const person = await selectIdentity().whoIs(event);
   const games = await gameCatalog().listGames();
