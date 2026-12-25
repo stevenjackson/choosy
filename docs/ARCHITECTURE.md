@@ -97,12 +97,25 @@ migrations/
 | ------------- | -------------------------------------------------------------------------------- |
 | `people`      | id, name, email                                                                  |
 | `sessions`    | id, player count, minutes available, who started it, started, ended, chosen game |
-| `votes`       | id, session, person, game, kind, fact, value, time, undone                       |
+| `votes`       | id, session, person, game, fact, value, time, undone                             |
 | `cards_shown` | session, person, game, time                                                      |
 | `played`      | person, game, has played it                                                      |
 
 - **Store what people did, not scores.** For example: Mo, Root, meanness, "nicer". Scores are always computed, so we can change the algorithm and replay old sessions.
 - **Undo marks a vote as undone** instead of deleting it.
+- **A vote is about a whole game or one fact about it.** `fact` is empty for a whole-game vote, and `value` holds the answer either way. In code, `Vote` is a union, so a mismatched fact and value won't compile:
+
+  ```ts
+  type Vote = { session: string; person: string; game: number } & (
+    | { fact: null; value: 'yes' | 'no' | 'please no' }
+    | { fact: 'length'; value: 'shorter' | 'longer' | 'just right' }
+    | { fact: 'complexity'; value: 'simpler' | 'deeper' | 'just right' }
+    | { fact: 'meanness'; value: 'nicer' | 'meaner' | 'just right' }
+    | { fact: 'format'; value: 'work together' | 'in teams' | 'free-for-all' | 'just right' }
+    | { fact: 'deck building'; value: 'yes' | 'no' | 'just right' }
+  );
+  ```
+
 - **People have their own id.** Email is only how we look them up, so a person can use several devices.
 - **`played` outlives sessions.** Nobody should have to answer it twice.
 

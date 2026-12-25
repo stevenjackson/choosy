@@ -26,7 +26,7 @@ export const actions: Actions = {
       session: session.id,
       person: event.cookies.get(PERSON_COOKIE) as string,
       game: Number(form.get('game')),
-      choice: form.get('choice') === 'yes' ? 'yes' : 'no'
+      choice: form.get('choice')
     });
     redirect(303, event.url.pathname);
   }
