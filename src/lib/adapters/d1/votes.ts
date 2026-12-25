@@ -1,3 +1,4 @@
+import type { Vote } from '#lib/core/recommend';
 import type { VoteStore } from '#lib/ports/votes';
 
 // Each vote gets a UUID made here. Yes/no votes are kind 'game' with no fact, so value holds the choice.
@@ -9,5 +10,13 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
       )
       .bind(crypto.randomUUID(), session, person, game, choice)
       .run();
+  },
+
+  async forSession(session) {
+    const { results } = await db
+      .prepare('SELECT id, person, game, value FROM votes WHERE session = ?')
+      .bind(session)
+      .all<Vote>();
+    return results;
   }
 });

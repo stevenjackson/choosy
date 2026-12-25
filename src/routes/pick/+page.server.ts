@@ -12,7 +12,8 @@ export const load: PageServerLoad = async (event) => {
 
   const person = await selectIdentity().whoIs(event);
   const games = await gameCatalog().listGames();
-  return { setup: session, person, game: makeRecommendation({ person, session, games }) };
+  const votes = await voteStore().forSession(session.id);
+  return { setup: session, person, game: makeRecommendation({ person, session, games, votes }) };
 };
 
 // Records the yes or nope for the game on the form, then picks again.
