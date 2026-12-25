@@ -4,13 +4,17 @@ import { dev } from '$app/env';
 import { ACCESS_AUD, ACCESS_TEAM_DOMAIN } from '$app/env/private';
 import type { GameCatalog } from '#lib/ports/games';
 import type { Identity } from '#lib/ports/identity';
+import type { PeopleStore } from '#lib/ports/people';
 import type { SessionStore } from '#lib/ports/sessions';
 import { accessIdentity } from '#lib/adapters/access/identity';
 import { aliasIdentity } from '#lib/adapters/alias/identity';
 import { d1GameCatalog } from '#lib/adapters/d1/games';
+import { d1PeopleStore } from '#lib/adapters/d1/people';
 import { d1SessionStore } from '#lib/adapters/d1/sessions';
 
 export const gameCatalog = (): GameCatalog => d1GameCatalog(env.DB);
+
+export const peopleStore = (): PeopleStore => d1PeopleStore(env.DB);
 
 export const sessionStore = (): SessionStore => d1SessionStore(env.DB);
 
