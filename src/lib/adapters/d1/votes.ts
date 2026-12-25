@@ -1,0 +1,13 @@
+import type { VoteStore } from '#lib/ports/votes';
+
+// Each vote gets a UUID made here. Yes/no votes are kind 'game' with no fact, so value holds the choice.
+export const d1VoteStore = (db: D1Database): VoteStore => ({
+  async record({ session, person, game, choice }) {
+    await db
+      .prepare(
+        "INSERT INTO votes (id, session, person, game, kind, fact, value) VALUES (?, ?, ?, ?, 'game', NULL, ?)"
+      )
+      .bind(crypto.randomUUID(), session, person, game, choice)
+      .run();
+  }
+});

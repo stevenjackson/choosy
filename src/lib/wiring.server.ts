@@ -6,17 +6,21 @@ import type { GameCatalog } from '#lib/ports/games';
 import type { Identity } from '#lib/ports/identity';
 import type { PeopleStore } from '#lib/ports/people';
 import type { SessionStore } from '#lib/ports/sessions';
+import type { VoteStore } from '#lib/ports/votes';
 import { accessIdentity } from '#lib/adapters/access/identity';
 import { aliasIdentity } from '#lib/adapters/alias/identity';
 import { d1GameCatalog } from '#lib/adapters/d1/games';
 import { d1PeopleStore } from '#lib/adapters/d1/people';
 import { d1SessionStore } from '#lib/adapters/d1/sessions';
+import { d1VoteStore } from '#lib/adapters/d1/votes';
 
 export const gameCatalog = (): GameCatalog => d1GameCatalog(env.DB);
 
 export const peopleStore = (): PeopleStore => d1PeopleStore(env.DB);
 
 export const sessionStore = (): SessionStore => d1SessionStore(env.DB);
+
+export const voteStore = (): VoteStore => d1VoteStore(env.DB);
 
 // Pick identity adapter based on env
 export const selectIdentity = (): Identity =>

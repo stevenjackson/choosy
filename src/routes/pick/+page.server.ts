@@ -1,7 +1,10 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, selectIdentity, sessionStore } from '#lib/wiring.server';
+import { gameCatalog, selectIdentity, sessionStore, voteStore } from '#lib/wiring.server';
 import { makeRecommendation } from '#lib/core/recommend';
 import type { Actions, PageServerLoad } from './$types';
+
+// Same cookie the hook sets for each browser's stored person id.
+const PERSON_COOKIE = 'choosy_person';
 
 export const load: PageServerLoad = async (event) => {
   const session = await sessionStore().current();
@@ -12,9 +15,19 @@ export const load: PageServerLoad = async (event) => {
   return { setup: session, person, game: makeRecommendation({ person, session, games }) };
 };
 
-// Yes and Nope both come back to this page for now, which picks again. Later each one will record the choice.
+// Records the yes or nope for the game on the form, then picks again.
 export const actions: Actions = {
-  default: async ({ url }) => {
-    redirect(303, url.pathname);
+  default: async (event) => {
+    const form = await event.request.formData();
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    await voteStore().record({
+      session: session.id,
+      person: event.cookies.get(PERSON_COOKIE) as string,
+      game: Number(form.get('game')),
+      choice: form.get('choice') === 'yes' ? 'yes' : 'no'
+    });
+    redirect(303, event.url.pathname);
   }
 };

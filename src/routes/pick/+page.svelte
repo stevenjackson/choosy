@@ -21,6 +21,7 @@
 
   {#if data.game}
     <form method="POST" class="card">
+      <input type="hidden" name="game" value={data.game.id} />
       <div class="art">
         <Cover name={data.game.name} />
         <h1 class="title">{data.game.name}</h1>
