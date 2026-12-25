@@ -5,13 +5,13 @@
 //         Writes to the local D1 SQLite file that `pnpm dev` and Playwright use. Run db:migrate first.
 
 import { execFile } from 'node:child_process';
-import { readdir, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { promisify } from 'node:util';
 import type { Game } from '../src/lib/import/parseBgStatsExport.ts';
+import { findLocalDatabaseFile } from './local-d1.ts';
 
 const DEFAULT_INPUT = 'data/games.json';
-const LOCAL_D1_DIR = '.cloudflare/state/v3/d1';
 const UPSERT = `
 INSERT INTO games (bgg_id, name, min_players, max_players, min_minutes, max_minutes, min_age)
 VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -37,20 +37,6 @@ export function buildBatch(games: Game[]) {
       String(game.minAge)
     ]
   }));
-}
-
-// Miniflare keeps each local D1 database as one SQLite file under LOCAL_D1_DIR, named by a hash.
-// Its metadata.sqlite files are bookkeeping, not databases, so skip them.
-async function findLocalDatabaseFile(): Promise<string> {
-  const paths = (await readdir(LOCAL_D1_DIR, { recursive: true }).catch(() => [])).filter(
-    (path) => path.endsWith('.sqlite') && !path.endsWith('metadata.sqlite')
-  );
-  if (paths.length !== 1) {
-    throw new Error(
-      `Expected one local D1 database under ${LOCAL_D1_DIR}, found ${paths.length}. Run pnpm db:migrate first.`
-    );
-  }
-  return `${LOCAL_D1_DIR}/${paths[0]}`;
 }
 
 async function seedLocal(games: Game[]) {
