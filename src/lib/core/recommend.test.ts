@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeRecommendation, type RecommendationInput } from './recommend';
+import { makeRecommendation, type RecommendationInput, type Vote } from './recommend';
 import type { GameSummary } from './game';
 
 const person = { id: 'p1', name: 'Mo' };
@@ -12,13 +12,21 @@ const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => 
   maxMinutes: 60,
   ...overrides
 });
+const vote = (game: number, overrides: Partial<Vote> = {}): Vote => ({
+  id: `v${game}`,
+  person: 'p1',
+  game,
+  value: 'yes',
+  ...overrides
+});
 const input = (
   games: GameSummary[],
   session = { players: 3, minutes: 60 }
 ): RecommendationInput => ({
   person,
   session,
-  games
+  games,
+  votes: []
 });
 
 describe('makeRecommendation', () => {
@@ -39,6 +47,18 @@ describe('makeRecommendation', () => {
     const fits = game(3);
     const pick = makeRecommendation(input([tooManyPlayers, tooLong, fits]), () => 0.999);
     expect(pick?.id).toBe(3);
+  });
+
+  it('never suggests a game the person has already voted on', () => {
+    const games = [game(1), game(2), game(3)];
+    const votedOn = { ...input(games), votes: [vote(3)] };
+    expect(makeRecommendation(votedOn, () => 0.999)?.id).not.toBe(3);
+  });
+
+  it('ignores votes that belong to someone else', () => {
+    const games = [game(1), game(2), game(3)];
+    const votes = [vote(2, { person: 'p2' })];
+    expect(makeRecommendation({ ...input(games), votes }, () => 0.999)?.id).toBe(3);
   });
 
   it('returns null when no game fits the session', () => {
