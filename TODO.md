@@ -16,9 +16,3 @@ Build a demo version of choosy with session access
 - **Our own domain.** `workers.dev` is enough. Moving later means everyone reinstalls the app, but data stays.
 - **Several sessions at once.** The `sessions` table leaves room for it.
 
-## Open questions
-
-- Can anyone end a session or start a new one, or only the person who started it?
-- Is 12 hours the right cutoff for an old session?
-- Do BoardGameGeek's terms allow the import we want?
-- Can anyone rate and edit games, or only some people?

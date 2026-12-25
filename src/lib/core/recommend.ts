@@ -1,13 +1,21 @@
 import type { Person } from './person';
 import type { GameSummary } from './game';
+import { fitsSetup, type Setup } from './setup';
 
-// Next game to suggest for this person. For now the pick is random. Later it will use
-// everyone's votes, which is why the person is passed in already.
+// Everything a recommendation depends on. New inputs (votes, what the person knows) are added as new fields.
+export type RecommendationInput = {
+  person: Person;
+  session: Setup;
+  games: GameSummary[];
+};
+
+// Next game to suggest for this person in this session. Only games that fit the session are considered.
+// For now the pick is random. Later it will use everyone's votes.
 export function makeRecommendation(
-  person: Person,
-  games: GameSummary[],
+  { session, games }: RecommendationInput,
   random: () => number = Math.random
 ): GameSummary | null {
-  if (games.length === 0) return null;
-  return games[Math.floor(random() * games.length)];
+  const fitting = games.filter((game) => fitsSetup(game, session));
+  if (fitting.length === 0) return null;
+  return fitting[Math.floor(random() * fitting.length)];
 }
