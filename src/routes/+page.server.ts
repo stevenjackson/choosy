@@ -4,6 +4,6 @@ import type { PageServerLoad } from './$types';
 
 // Home. A current session goes to pick; otherwise start a new one.
 export const load: PageServerLoad = async () => {
-  const setup = await sessionStore().current();
-  redirect(307, setup ? '/pick' : '/new');
+  const session = await sessionStore().current();
+  redirect(307, session ? '/pick' : '/new');
 };

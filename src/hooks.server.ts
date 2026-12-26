@@ -29,9 +29,12 @@ const storedIdFor = async (identity: Person): Promise<string> => {
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
-  if (!event.cookies.get(PERSON_COOKIE)) {
+  let personId = event.cookies.get(PERSON_COOKIE);
+  if (!personId) {
     const identity = await selectIdentity().whoIs(event);
-    event.cookies.set(PERSON_COOKIE, await storedIdFor(identity), COOKIE_OPTIONS);
+    personId = await storedIdFor(identity);
+    event.cookies.set(PERSON_COOKIE, personId, COOKIE_OPTIONS);
   }
+  event.locals.personId = personId;
   return resolve(event);
 };

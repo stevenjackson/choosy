@@ -3,7 +3,10 @@
 declare global {
   namespace App {
     // interface Error {}
-    // interface Locals {}
+    interface Locals {
+      // The current browser's person id, set by the hook on every request.
+      personId: string;
+    }
     // interface PageData {}
     // interface PageState {}
     // interface Platform {}

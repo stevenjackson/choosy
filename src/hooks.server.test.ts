@@ -22,7 +22,9 @@ const resetMocks = () => {
 // Runs handle with a cookie jar seeded from initial. Returns the jar so tests can check what was stored.
 const run = async (initial: Record<string, string> = {}) => {
   const cookies = new Map(Object.entries(initial));
+  const locals = {} as App.Locals;
   const event = {
+    locals,
     cookies: {
       get: (name: string) => cookies.get(name),
       set: (name: string, value: string) => {
@@ -33,18 +35,19 @@ const run = async (initial: Record<string, string> = {}) => {
   const resolve = vi.fn(() => new Response('ok'));
 
   await handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
-  return { cookies };
+  return { cookies, locals };
 };
 
 describe('handle', () => {
   beforeEach(resetMocks);
 
   it('leaves a browser that already has a person cookie alone', async () => {
-    const { cookies } = await run({ [COOKIE]: 'existing-id' });
+    const { cookies, locals } = await run({ [COOKIE]: 'existing-id' });
 
     expect(whoIs).not.toHaveBeenCalled();
     expect(create).not.toHaveBeenCalled();
     expect(cookies.get(COOKIE)).toBe('existing-id');
+    expect(locals.personId).toBe('existing-id');
   });
 
   it('stores an alias person and sets their id in the cookie', async () => {

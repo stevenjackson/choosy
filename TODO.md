@@ -5,7 +5,6 @@ Build a demo version of choosy with session access
 ## Build order
 
 3. **Build the core.** Algorithm, tests and simulations, using our real games.
-4. **Cards.** Setup and card screens, with votes saved to D1.
 5. **Leaders and sessions.** Ranking, direct votes, ending and restarting.
 6. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
 7. **Photos.** Uploads and a richer "How it plays".

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeRecommendation, type RecommendationInput, type Vote } from './recommend';
 import type { GameSummary } from './game';
 
-const person = { id: 'p1', name: 'Mo' };
+const personId = 'p1';
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({
   id,
   name: `Game ${id}`,
@@ -23,7 +23,7 @@ const input = (
   games: GameSummary[],
   session = { players: 3, minutes: 60 }
 ): RecommendationInput => ({
-  person,
+  personId,
   session,
   games,
   votes: []
