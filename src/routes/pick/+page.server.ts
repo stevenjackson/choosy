@@ -10,10 +10,10 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  const game = makeRecommendation({ personId: locals.personId, session, games, votes });
+  const recommendation = makeRecommendation({ personId: locals.personId, session, games, votes });
   // Nothing left to suggest for this person: go see where the group landed.
-  if (!game) redirect(303, '/leaders');
-  return { setup: session, game };
+  if (!recommendation) redirect(303, '/leaders');
+  return { setup: session, game: recommendation.game };
 };
 
 // Records the yes or nope for the game on the form, then picks again.
