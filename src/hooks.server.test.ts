@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
+import type { Person } from '#lib/core/person';
 import { handle } from './hooks.server';
 
 const whoIs = vi.fn();
@@ -29,7 +30,7 @@ const run = async (initial: Record<string, string> = {}) => {
       }
     }
   } as unknown as RequestEvent;
-  const resolve = vi.fn(async () => new Response('ok'));
+  const resolve = vi.fn(() => new Response('ok'));
 
   await handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
   return { cookies };
@@ -73,7 +74,7 @@ describe('handle', () => {
 
     const { cookies } = await run();
 
-    const created = create.mock.calls[0][0];
+    const created = create.mock.calls[0][0] as Person;
     expect(created).toMatchObject({ name: 'Priya', email: 'priya@example.com' });
     expect(created.id).toBeTruthy();
     expect(created.id).not.toBe('access-sub');

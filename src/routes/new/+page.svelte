@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import { PLAYER_MAX, PLAYER_MIN, TIME_OPTIONS } from '#lib/core/setup';
   import Shelf from '#lib/components/Shelf.svelte';
   import Stepper from '#lib/components/Stepper.svelte';
@@ -9,7 +10,7 @@
 
   // The setup lives in the query string, so each control links to the page with its own value changed.
   const setupHref = (players: number, minutes: number) =>
-    `?${new URLSearchParams({ players: String(players), time: String(minutes) })}`;
+    resolve(`/new?${new URLSearchParams({ players: String(players), time: String(minutes) })}`);
 </script>
 
 <main class="screen">
@@ -25,14 +26,14 @@
         value={data.setup.players}
         min={PLAYER_MIN}
         max={PLAYER_MAX}
-        hrefFor={(players) => setupHref(players, data.setup.minutes)}
+        hrefFor={(players: number) => setupHref(players, data.setup.minutes)}
       />
     </div>
 
     <TimeSlider
       value={data.setup.minutes}
       options={TIME_OPTIONS}
-      hrefFor={(minutes) => setupHref(data.setup.players, minutes)}
+      hrefFor={(minutes: number) => setupHref(data.setup.players, minutes)}
     />
   </div>
 

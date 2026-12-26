@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import Cover from '#lib/components/Cover.svelte';
   import { timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
@@ -31,12 +32,12 @@
       <p class="pitch">A short, snappy description goes here.</p>
 
       <div class="answers">
-        <button type="submit" name="choice" value="nope" class="nope">Nope</button>
+        <button type="submit" name="choice" value="no" class="nope">Nope</button>
         <button type="submit" name="choice" value="yes" class="yes">Yes</button>
       </div>
     </form>
   {:else}
-    <p class="empty">No games fit this setup. <a href="/new">Change the setup</a></p>
+    <p class="empty">No games fit this setup. <a href={resolve('/new')}>Change the setup</a></p>
   {/if}
 </main>
 

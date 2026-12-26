@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, selectIdentity, sessionStore, voteStore } from '#lib/wiring.server';
 import { makeRecommendation } from '#lib/core/recommend';
+import type { Choice } from '#lib/ports/votes';
 import type { Actions, PageServerLoad } from './$types';
 
 // Same cookie the hook sets for each browser's stored person id.
@@ -27,7 +28,7 @@ export const actions: Actions = {
       session: session.id,
       person: event.cookies.get(PERSON_COOKIE) as string,
       game: Number(form.get('game')),
-      choice: form.get('choice')
+      choice: form.get('choice') as Choice
     });
     redirect(303, event.url.pathname);
   }

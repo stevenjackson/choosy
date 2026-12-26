@@ -6,7 +6,7 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
   async record({ session, person, game, choice }) {
     await db
       .prepare(
-        "INSERT INTO votes (id, session, person, game, fact, value) VALUES (?, ?, ?, ?, NULL, ?)"
+        'INSERT INTO votes (id, session, person, game, fact, value) VALUES (?, ?, ?, ?, NULL, ?)'
       )
       .bind(crypto.randomUUID(), session, person, game, choice)
       .run();

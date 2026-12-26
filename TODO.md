@@ -15,4 +15,3 @@ Build a demo version of choosy with session access
 - **WebSockets or Durable Objects.** Regular refreshes are enough.
 - **Our own domain.** `workers.dev` is enough. Moving later means everyone reinstalls the app, but data stays.
 - **Several sessions at once.** The `sessions` table leaves room for it.
-

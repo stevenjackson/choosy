@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { ResolvedPathname } from '$app/types';
+
   const {
     name,
     value,
@@ -10,7 +12,7 @@
     value: number;
     min: number;
     max: number;
-    hrefFor: (value: number) => string;
+    hrefFor: (value: number) => ResolvedPathname;
   } = $props();
 
   const atMin = $derived(value <= min);

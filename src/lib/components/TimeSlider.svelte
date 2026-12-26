@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import type { ResolvedPathname } from '$app/types';
   import { timeLabel } from '#lib/core/setup';
   const {
     value,
@@ -8,7 +9,7 @@
   }: {
     value: number;
     options: readonly number[];
-    hrefFor: (minutes: number) => string;
+    hrefFor: (minutes: number) => ResolvedPathname;
   } = $props();
 
   // While the finger is down, show the slider's position. The page only changes when it lifts.
@@ -28,7 +29,7 @@
   function onCommit(event: Event) {
     const minutes = options[Number((event.currentTarget as HTMLInputElement).value)];
     if (minutes !== value) {
-      goto(hrefFor(minutes), { reset: false, replace: true });
+      void goto(hrefFor(minutes), { reset: false, replace: true });
     }
   }
 </script>
