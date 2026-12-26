@@ -61,9 +61,25 @@ describe('makeRecommendation', () => {
     expect(makeRecommendation({ ...input(games), votes }, () => 0.999)?.game.id).toBe(3);
   });
 
-  it('includes a playtime fact at the estimated minutes', () => {
-    const pick = makeRecommendation(input([game(1, { minMinutes: 30, maxMinutes: 50 })]), () => 0);
-    expect(pick?.facts).toEqual([{ fact: 'playtime', value: 40, options: ['shorter', 'longer'] }]);
+  it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
+    const games = [game(1, { minMinutes: 30, maxMinutes: 50 }), game(2, { minMinutes: 50, maxMinutes: 70 })];
+    const pick = makeRecommendation(input(games), () => 0);
+    expect(pick?.facts).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
+  });
+
+  it('keeps the playtime fact with no options when no remaining game is in another bucket', () => {
+    const games = [game(1, { minMinutes: 30, maxMinutes: 50 }), game(2, { minMinutes: 35, maxMinutes: 45 })];
+    expect(makeRecommendation(input(games), () => 0)?.facts).toEqual([
+      { fact: 'playtime', value: 40, options: [] }
+    ]);
+  });
+
+  it('only counts games still left to pick when offering options', () => {
+    const games = [game(1, { minMinutes: 30, maxMinutes: 50 }), game(2, { minMinutes: 50, maxMinutes: 70 })];
+    const votedOn = { ...input(games), votes: [vote(2)] };
+    expect(makeRecommendation(votedOn, () => 0)?.facts).toEqual([
+      { fact: 'playtime', value: 40, options: [] }
+    ]);
   });
 
   it('returns null when no game fits the session', () => {
