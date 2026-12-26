@@ -1,10 +1,19 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import Cover from '#lib/components/Cover.svelte';
+  import FactAnswers from '#lib/components/FactAnswers.svelte';
+  import FactButton from '#lib/components/FactButton.svelte';
+  import type { FactName } from '#lib/core/facts';
   import { timeLabel } from '#lib/core/setup';
+  import { factLabels } from '#lib/core/fact-labels';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
+
+  // The fact being answered, if any. Its answers replace the facts and Yes/Nope.
+  let openFact = $state<FactName | null>(null);
+  const labelled = $derived(data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) })));
+  const open = $derived(labelled.find((fact) => fact.name === openFact));
 </script>
 
 <svelte:head>
@@ -33,22 +42,25 @@
         <p class="pitch">A short, snappy description goes here.</p>
       </div>
 
-      <p class="hint">Tap a fact to change it</p>
-      <div class="facts">
-        {#each data.facts as fact (fact.fact)}
-          {#if fact.fact === 'playtime'}
-            <button type="button" class="fact">
-              <span class="value">{timeLabel(Math.round(fact.value))}</span>
-              <span class="prompt">Shorter, longer?</span>
-            </button>
-          {/if}
-        {/each}
-      </div>
+      {#if open}
+        <FactAnswers labels={open.labels} />
+      {:else}
+        <p class="hint">Tap a fact to change it</p>
+        <div class="facts">
+          {#each labelled as { name, labels } (name)}
+            <FactButton
+              value={labels.value}
+              prompt={labels.prompt}
+              onclick={() => (openFact = name)}
+            />
+          {/each}
+        </div>
 
-      <div class="answers">
-        <button type="submit" name="choice" value="no" class="nope">Nope</button>
-        <button type="submit" name="choice" value="yes" class="yes">Yes</button>
-      </div>
+        <div class="answers">
+          <button type="submit" name="choice" value="no" class="nope">Nope</button>
+          <button type="submit" name="choice" value="yes" class="yes">Yes</button>
+        </div>
+      {/if}
     </form>
   {:else}
     <p class="empty">No games fit this setup. <a href={resolve('/new')}>Change the setup</a></p>
@@ -164,31 +176,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
-  }
-  .fact {
-    min-height: 72px;
-    padding: 0.25rem;
-    border: 0;
-    border-radius: 18px;
-    background: #ffffff;
-    color: #1d1a2b;
-    font: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3125rem;
-    cursor: pointer;
-  }
-  .fact .value {
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-  .fact .prompt {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.1;
   }
 
   .answers {
