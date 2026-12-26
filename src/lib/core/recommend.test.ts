@@ -61,6 +61,11 @@ describe('makeRecommendation', () => {
     expect(makeRecommendation({ ...input(games), votes }, () => 0.999)?.game.id).toBe(3);
   });
 
+  it('includes a playtime fact at the estimated minutes', () => {
+    const pick = makeRecommendation(input([game(1, { minMinutes: 30, maxMinutes: 50 })]), () => 0);
+    expect(pick?.facts).toEqual([{ fact: 'playtime', value: 40, options: ['shorter', 'longer'] }]);
+  });
+
   it('returns null when no game fits the session', () => {
     const tooLong = game(1, { minMinutes: 90, maxMinutes: 120 });
     expect(makeRecommendation(input([tooLong]))).toBeNull();

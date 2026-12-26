@@ -1,5 +1,5 @@
 import type { GameSummary } from './game';
-import { fitsSetup, type Setup } from './setup';
+import { estimatedMinutes, fitsSetup, type Setup } from './setup';
 
 export type Vote = {
   id: string;
@@ -31,5 +31,10 @@ export function makeRecommendation(
   const fitting = games.filter((game) => fitsSetup(game, session) && !voted.has(game.id));
   if (fitting.length === 0) return null;
   const game = fitting[Math.floor(random() * fitting.length)];
-  return { game, facts: [] };
+  const playtime: FactPrompt = {
+    fact: 'playtime',
+    value: estimatedMinutes(game),
+    options: ['shorter', 'longer']
+  };
+  return { game, facts: [playtime] };
 }
