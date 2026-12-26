@@ -60,29 +60,38 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
     .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
-// Every game this person could be shown next, after their own votes narrow it. makeRecommendation picks from these.
-export function recommendationPool(input: RecommendationInput): GameSummary[] {
-  // Only the latest vote can narrow the pool, and only when it is a playtime direction.
-  const latest = ownVotes(input).slice(-1);
-  return unvotedFits(input).filter(
-    (candidate) => totalPlaytimeMiss(candidate, latest, input.games) === 0
-  );
-}
-
 // How far a game misses all of this person's playtime answers, added up.
 function totalPlaytimeMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
   return mine.reduce((sum, vote) => sum + playtimeMiss(candidate, vote, games), 0);
 }
 
+// Every game this person could be shown next, best tier first. Games in the same tier are equally good.
+// Missing the latest vote by less always wins; the total miss across all their votes breaks ties.
+export function recommendationTiers(input: RecommendationInput): GameSummary[][] {
+  const mine = ownVotes(input);
+  const latest = mine.slice(-1);
+  const scored = unvotedFits(input)
+    .map((game) => ({
+      game,
+      latestMiss: totalPlaytimeMiss(game, latest, input.games),
+      totalMiss: totalPlaytimeMiss(game, mine, input.games)
+    }))
+    .sort((a, b) => a.latestMiss - b.latestMiss || a.totalMiss - b.totalMiss);
+
+  const tiers = new Map<string, GameSummary[]>();
+  for (const { game, latestMiss, totalMiss } of scored) {
+    const key = `${latestMiss}/${totalMiss}`;
+    tiers.set(key, [...(tiers.get(key) ?? []), game]);
+  }
+  return [...tiers.values()];
+}
+
+// Picks at random from the best tier. Null once this person has voted on every game that fits.
 export function makeRecommendation(
   input: RecommendationInput,
   random: () => number = Math.random
 ): GameSummary | null {
-  const pool = recommendationPool(input);
-  if (pool.length === 0) return null;
-  const mine = ownVotes(input);
-  const misses = pool.map((candidate) => totalPlaytimeMiss(candidate, mine, input.games));
-  const least = Math.min(...misses);
-  const best = pool.filter((_, i) => misses[i] === least);
+  const [best] = recommendationTiers(input);
+  if (!best) return null;
   return best[Math.floor(random() * best.length)];
 }

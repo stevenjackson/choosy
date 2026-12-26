@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   factsFor,
   makeRecommendation,
-  recommendationPool,
+  recommendationTiers,
   unvotedFits,
   type RecommendationInput,
   type Vote
@@ -37,74 +37,73 @@ const input = (
   games,
   votes: []
 });
-const recommendedIds = (value: RecommendationInput) => recommendationPool(value).map((g) => g.id);
+const tierIds = (value: RecommendationInput) =>
+  recommendationTiers(value).map((tier) => tier.map((g) => g.id));
 
-describe('recommendationPool', () => {
+describe('recommendationTiers', () => {
   it('is empty when there are no games', () => {
-    expect(recommendedIds(input([]))).toEqual([]);
+    expect(tierIds(input([]))).toEqual([]);
   });
 
   it('only holds games that fit the session', () => {
     const tooManyPlayers = game(1, { minPlayers: 4, maxPlayers: 6 });
     const tooLong = game(2, { minMinutes: 90, maxMinutes: 120 });
     const fits = game(3);
-    expect(recommendedIds(input([tooManyPlayers, tooLong, fits]))).toEqual([3]);
+    expect(tierIds(input([tooManyPlayers, tooLong, fits]))).toEqual([[3]]);
   });
 
   it('leaves out games the person has already voted on', () => {
     const games = [game(1), game(2), game(3)];
-    expect(recommendedIds({ ...input(games), votes: [vote(3)] })).toEqual([1, 2]);
+    expect(tierIds({ ...input(games), votes: [vote(3)] })).toEqual([[1, 2]]);
   });
 
   it('ignores votes that belong to someone else', () => {
     const games = [game(1), game(2), game(3)];
-    expect(recommendedIds({ ...input(games), votes: [vote(2, { person: 'p2' })] })).toEqual([
-      1, 2, 3
-    ]);
+    expect(tierIds({ ...input(games), votes: [vote(2, { person: 'p2' })] })).toEqual([[1, 2, 3]]);
   });
 
-  it('only holds shorter games once the person has said shorter', () => {
+  it('puts shorter games first once the person has said shorter, then the nearest misses', () => {
     const games = [
       game(1, { minMinutes: 30, maxMinutes: 50 }), // estimate 40, bucket 45
       game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: the game they said shorter on
-      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: longer, so dropped
-      game(4, { minMinutes: 10, maxMinutes: 30 }), // estimate 20, bucket 20: shorter, kept
-      game(5, { minMinutes: 50, maxMinutes: 70 }) // estimate 60, bucket 60: same bucket, so dropped
+      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: misses by 3
+      game(4, { minMinutes: 10, maxMinutes: 30 }), // estimate 20, bucket 20: shorter, misses by 0
+      game(5, { minMinutes: 50, maxMinutes: 70 }) // estimate 60, bucket 60: same bucket, misses by 1
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [vote(2, { fact: 'playtime', value: 'shorter' })]
     };
-    expect(recommendedIds(said)).toEqual([1, 4]);
+    expect(tierIds(said)).toEqual([[1, 4], [5], [3]]);
   });
 
-  it('only holds games in the same bucket once the person has said just right', () => {
+  it('puts games in the same bucket first once the person has said just right, then the nearest either way', () => {
     const games = [
-      game(1, { minMinutes: 30, maxMinutes: 50 }), // estimate 40, bucket 45: different, so dropped
+      game(1, { minMinutes: 30, maxMinutes: 50 }), // estimate 40, bucket 45: misses by 1
       game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: the game they said just right on
-      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: different, so dropped
-      game(4, { minMinutes: 10, maxMinutes: 30 }), // estimate 20, bucket 20: different, so dropped
-      game(5, { minMinutes: 50, maxMinutes: 70 }) // estimate 60, bucket 60: same bucket, kept
+      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: misses by 2
+      game(4, { minMinutes: 10, maxMinutes: 30 }), // estimate 20, bucket 20: misses by 3
+      game(5, { minMinutes: 50, maxMinutes: 70 }) // estimate 60, bucket 60: same bucket, misses by 0
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [vote(2, { fact: 'playtime', value: 'just-right' })]
     };
-    expect(recommendedIds(said)).toEqual([5]);
+    expect(tierIds(said)).toEqual([[5], [1], [3], [4]]);
   });
 
-  it('only holds longer games once the person has said longer', () => {
+  it('puts longer games first once the person has said longer, then the nearest misses', () => {
     const games = [
       game(1, { minMinutes: 30, maxMinutes: 50 }), // estimate 40, bucket 45: the game they said longer on
-      game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: longer, kept
-      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: longer, kept
-      game(4, { minMinutes: 10, maxMinutes: 30 }) // estimate 20, bucket 20: shorter, dropped
+      game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: longer, misses by 0
+      game(3, { minMinutes: 90, maxMinutes: 120 }), // estimate 105, bucket 120: longer, misses by 0
+      game(4, { minMinutes: 10, maxMinutes: 30 }) // estimate 20, bucket 20: misses by 3
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [vote(1, { fact: 'playtime', value: 'longer' })]
     };
-    expect(recommendedIds(said)).toEqual([2, 3]);
+    expect(tierIds(said)).toEqual([[2, 3], [4]]);
   });
 
   it('reads the latest vote by time, even when it is listed first', () => {
@@ -131,7 +130,7 @@ describe('recommendationPool', () => {
         })
       ]
     };
-    expect(recommendedIds(outOfOrder)).toEqual([4]);
+    expect(tierIds(outOfOrder)).toEqual([[4], [1]]);
   });
 
   it('follows the latest playtime vote even when an earlier one points the other way', () => {
@@ -148,7 +147,24 @@ describe('recommendationPool', () => {
         vote(3, { id: 'v-longer', fact: 'playtime', value: 'longer' })
       ]
     };
-    expect(recommendedIds(conflicting)).toEqual([4]);
+    expect(tierIds(conflicting)).toEqual([[4], [1]]);
+  });
+
+  it('splits games that suit the latest vote equally by their total miss', () => {
+    const games = [
+      game(1, { minMinutes: 80, maxMinutes: 100 }), // estimate 90, bucket 90: misses shorter by 2
+      game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: said shorter on first
+      game(3, { minMinutes: 30, maxMinutes: 50 }), // estimate 40, bucket 45: said longer on last
+      game(4, { minMinutes: 50, maxMinutes: 70 }) // estimate 60, bucket 60: misses shorter by 1
+    ];
+    const answered = {
+      ...input(games, { players: 3, minutes: 240 }),
+      votes: [
+        vote(2, { id: 'v-shorter', fact: 'playtime', value: 'shorter' }),
+        vote(3, { id: 'v-longer', fact: 'playtime', value: 'longer' })
+      ]
+    };
+    expect(tierIds(answered)).toEqual([[4], [1]]);
   });
 });
 
@@ -199,6 +215,19 @@ describe('makeRecommendation', () => {
     };
     expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
     expect(makeRecommendation(answered, () => 0.999)?.id).toBe(5);
+  });
+
+  it('picks from the nearest bucket when just right leaves no game in the same one', () => {
+    const games = [
+      game(1, { minMinutes: 10, maxMinutes: 30 }), // estimate 20, bucket 20: misses by 3
+      game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: the game said just right on
+      game(3, { minMinutes: 30, maxMinutes: 50 }) // estimate 40, bucket 45: misses by 1
+    ];
+    const answered = {
+      ...input(games),
+      votes: [vote(2, { fact: 'playtime', value: 'just-right' })]
+    };
+    expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
   });
 });
 
