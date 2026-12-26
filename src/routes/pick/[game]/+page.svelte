@@ -1,29 +1,16 @@
 <script lang="ts">
-  import { tick } from 'svelte';
-  import { resolve } from '$app/paths';
   import Cover from '#lib/components/Cover.svelte';
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import FactButton from '#lib/components/FactButton.svelte';
-  import type { FactName } from '#lib/core/facts';
   import { timeLabel } from '#lib/core/setup';
   import { factLabels } from '#lib/core/fact-labels';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
 
-  // The fact being answered, if any. Its answers replace the facts and Yes/Nope.
-  let openFact = $state<FactName | null>(null);
+  // The fact being answered, if any (from the URL). Its answers replace the facts and Yes/Nope.
   const labelled = $derived(data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) })));
-  const open = $derived(labelled.find((fact) => fact.name === openFact));
-
-  // The answer is posted from a hidden form, so the choices themselves stay plain buttons.
-  let answerValue = $state('');
-  let preferenceForm = $state<HTMLFormElement>();
-  async function answer(value: string) {
-    answerValue = value;
-    await tick();
-    preferenceForm?.requestSubmit();
-  }
+  const open = $derived(labelled.find((fact) => fact.name === data.openFact));
 </script>
 
 <svelte:head>
@@ -39,47 +26,37 @@
 
   <h2>What about?</h2>
 
-  {#if data.game}
-    <form method="POST" class="pick">
-      <input type="hidden" name="game" value={data.game.id} />
-      <div class="card">
-        <div class="art">
-          <div class="cover"><Cover name={data.game.name} /></div>
-          <h1 class={['title', { long: data.game.name.length > 24 }]}>{data.game.name}</h1>
-          <button type="button" class="how" disabled>How it plays</button>
-        </div>
-
-        <p class="pitch">A short, snappy description goes here.</p>
+  <form method="POST" class="pick">
+    <div class="card">
+      <div class="art">
+        <div class="cover"><Cover name={data.game.name} /></div>
+        <h1 class={['title', { long: data.game.name.length > 24 }]}>{data.game.name}</h1>
+        <button type="button" class="how" disabled>How it plays</button>
       </div>
 
-      {#if open}
-        <PreferenceChoices labels={open.labels} onchoose={answer} />
-      {:else}
-        <p class="hint">Tap a fact to change it</p>
-        <div class="facts">
-          {#each labelled as { name, labels } (name)}
-            <FactButton
-              value={labels.value}
-              prompt={labels.prompt}
-              onclick={() => (openFact = name)}
-            />
-          {/each}
-        </div>
+      <p class="pitch">A short, snappy description goes here.</p>
+    </div>
 
-        <div class="answers">
-          <button type="submit" formaction="?/choice" name="choice" value="no" class="nope">Nope</button>
-          <button type="submit" formaction="?/choice" name="choice" value="yes" class="yes">Yes</button>
-        </div>
-      {/if}
-    </form>
-    <form bind:this={preferenceForm} method="POST" action="?/preference" hidden>
-      <input type="hidden" name="game" value={data.game.id} />
-      <input type="hidden" name="fact" value={openFact ?? ''} />
-      <input type="hidden" name="value" value={answerValue} />
-    </form>
-  {:else}
-    <p class="empty">No games fit this setup. <a href={resolve('/new')}>Change the setup</a></p>
-  {/if}
+    {#if open}
+      <PreferenceChoices labels={open.labels} formId="preference" />
+    {:else}
+      <p class="hint">Tap a fact to change it</p>
+      <div class="facts">
+        {#each labelled as { name, labels } (name)}
+          <FactButton value={labels.value} prompt={labels.prompt} href="?fact={name}" />
+        {/each}
+      </div>
+
+      <div class="answers">
+        <button type="submit" formaction="?/choice" name="choice" value="no" class="nope">Nope</button>
+        <button type="submit" formaction="?/choice" name="choice" value="yes" class="yes">Yes</button>
+      </div>
+    {/if}
+  </form>
+  <!-- The preference choices submit this form by id, so no JavaScript is needed to record them. -->
+  <form id="preference" method="POST" action="?/preference" hidden>
+    <input type="hidden" name="fact" value={open?.name ?? ''} />
+  </form>
 </main>
 
 <style>
@@ -217,9 +194,5 @@
     color: #ffffff;
     font-size: 1.5rem;
     font-weight: 900;
-  }
-
-  .empty {
-    font-size: 1rem;
   }
 </style>

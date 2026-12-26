@@ -2,8 +2,7 @@
   import type { FactLabels } from '#lib/core/fact-labels';
 
   // The choices for one open fact: a direction for each option the fact offers, and Just right.
-  // Picking one only reports it; the page decides how to record it.
-  const { labels, onchoose }: { labels: FactLabels; onchoose: (value: string) => void } = $props();
+  const { labels, formId }: { labels: FactLabels; formId: string } = $props();
 </script>
 
 <div class="question">
@@ -13,11 +12,13 @@
   {#if labels.options.length > 0}
     <div class="directions">
       {#each labels.options as option (option.value)}
-        <button type="button" onclick={() => onchoose(option.value)}>{option.label}</button>
+        <button type="submit" form={formId} name="value" value={option.value}>{option.label}</button>
       {/each}
     </div>
   {/if}
-  <button type="button" class="just-right" onclick={() => onchoose('just-right')}>Just right</button>
+  <button type="submit" form={formId} name="value" value="just-right" class="just-right">
+    Just right
+  </button>
 </div>
 
 <style>

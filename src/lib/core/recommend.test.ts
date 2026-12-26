@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeRecommendation, type RecommendationInput, type Vote } from './recommend';
+import { factsFor, makeRecommendation, type RecommendationInput, type Vote } from './recommend';
 import type { GameSummary } from './game';
 
 const personId = 'p1';
@@ -85,5 +85,11 @@ describe('makeRecommendation', () => {
   it('returns null when no game fits the session', () => {
     const tooLong = game(1, { minMinutes: 90, maxMinutes: 120 });
     expect(makeRecommendation(input([tooLong]))).toBeNull();
+  });
+
+  it('builds the facts for a game from the pool it could be swapped with', () => {
+    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
+    const pool = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
+    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
   });
 });

@@ -1,28 +1,26 @@
 <script lang="ts">
-  // One fact on a card: its current value, with a prompt underneath. Tapping it opens the answers.
-  const { value, prompt, onclick }: { value: string; prompt: string; onclick: () => void } = $props();
+  // One fact on a card: its current value, with a prompt underneath. A link, so it opens the answers without JavaScript.
+  const { value, prompt, href }: { value: string; prompt: string; href: string } = $props();
 </script>
 
-<button type="button" class="fact" {onclick}>
+<a class="fact" {href}>
   <span class="value">{value}</span>
   <span class="prompt">{prompt}</span>
-</button>
+</a>
 
 <style>
   .fact {
     min-height: 72px;
     padding: 0.25rem;
-    border: 0;
     border-radius: 18px;
     background: #ffffff;
     color: #1d1a2b;
-    font: inherit;
+    text-decoration: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.3125rem;
-    cursor: pointer;
   }
   .value {
     font-size: 0.9375rem;
