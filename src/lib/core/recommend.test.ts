@@ -24,7 +24,7 @@ const vote = (game: number, overrides: Partial<Vote> = {}): Vote => ({
   game,
   fact: null,
   value: 'yes',
-  time: '2026-12-26 10:00:00',
+  time: new Date('2026-12-26T10:00:00Z'),
   ...overrides
 });
 const input = (
@@ -114,8 +114,18 @@ describe('recommendationPool', () => {
     const outOfOrder = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [
-        vote(3, { id: 'v-longer', fact: 'playtime', value: 'longer', time: '2026-12-26 12:00:00' }),
-        vote(2, { id: 'v-shorter', fact: 'playtime', value: 'shorter', time: '2026-12-26 11:00:00' })
+        vote(3, {
+          id: 'v-longer',
+          fact: 'playtime',
+          value: 'longer',
+          time: new Date('2026-12-26T12:00:00Z')
+        }),
+        vote(2, {
+          id: 'v-shorter',
+          fact: 'playtime',
+          value: 'shorter',
+          time: new Date('2026-12-26T11:00:00Z')
+        })
       ]
     };
     expect(recommendedIds(outOfOrder)).toEqual([4]);

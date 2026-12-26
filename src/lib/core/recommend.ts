@@ -54,7 +54,7 @@ function playtimeAllows(candidate: GameSummary, votes: Vote[], games: GameSummar
 function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
   return votes
     .filter((vote) => vote.person === personId)
-    .sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0));
+    .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
 // Every game this person could be shown next, after their own votes narrow it. makeRecommendation picks from these.

@@ -25,7 +25,8 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
         'SELECT id, person, game, fact, value, time FROM votes WHERE session = ? ORDER BY time, rowid'
       )
       .bind(session)
-      .all<Vote>();
-    return results;
+      .all<Omit<Vote, 'time'> & { time: string }>();
+    // SQLite's CURRENT_TIMESTAMP is UTC with no zone marker, so write it as ISO UTC before parsing.
+    return results.map((row) => ({ ...row, time: new Date(row.time.replace(' ', 'T') + 'Z') }));
   }
 });
