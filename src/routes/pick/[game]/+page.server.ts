@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
-import { factsFor, unvotedFits } from '#lib/core/recommend';
+import { factsFor, recommendationPool } from '#lib/core/recommend';
 import type { Choice } from '#lib/ports/votes';
 import type { FactName } from '#lib/core/facts';
 import type { Actions, PageServerLoad } from './$types';
@@ -15,7 +15,10 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
   if (!game) error(404, 'No such game');
 
   const votes = await voteStore().forSession(session.id);
-  const facts = factsFor(game, unvotedFits({ personId: locals.personId, session, games, votes }));
+  const facts = factsFor(
+    game,
+    recommendationPool({ personId: locals.personId, session, games, votes })
+  );
   const requested = url.searchParams.get('fact');
   const openFact = facts.find((fact) => fact.fact === requested)?.fact ?? null;
   return { setup: session, game, facts, openFact };

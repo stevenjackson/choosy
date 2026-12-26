@@ -52,8 +52,8 @@ Top to bottom:
 
 - Top five games. The first is large, with **We're playing this**.
 - Every game has **Yes** and **Please no**. Tap a game for its sheet, which can also pick it.
+- Can include games nobody has seen yet, if they fit what people said.
 - Shows who said Yes. A "Please no" shows only as "Someone said please no".
-- **What we think you want:** the app's guesses in plain words. Tap one to remove it.
 - **Back to cards** and **Undo**.
 
 ### Final
@@ -83,8 +83,8 @@ Tapping a fact swaps the row for its answers.
 | --------------------- | ----------------------------------------------- |
 | Yes                   | I'd play this. Show me something close.         |
 | Nope                  | Not this. Counts half if you haven't played it. |
-| Shorter, Meaner, etc. | Sets a soft limit at this game.                 |
-| Just right            | Aim near this value.                            |
+| Shorter, Meaner, etc. | Next card goes that way. After that, a lean.    |
+| Just right            | Lean toward this value.                         |
 | Please no             | Strong objection. Sinks the game for the group. |
 | No votes              | Fine with anything.                             |
 
@@ -93,12 +93,14 @@ Tapping a fact swaps the row for its answers.
 - **Cards 1 to 3:** varied games, based only on you, to learn quickly.
 - **Cards 4 to 7:** your best fits, steering away from games someone else would probably dislike.
 - **Card 8 onward:** mostly the group's top games that you haven't reacted to.
+- **After card 10:** suggest stopping, with "That's enough to go on", **See leaders** and **Keep going**. Just right doesn't count as a card.
 - **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
 - **"Please no" removes a game** from everyone's cards.
 - **Cards never say who influenced them.**
 - The prototype doesn't do group steering yet. It uses only your own votes. Details are in [ALGORITHM.md](ALGORITHM.md#cards-and-ranking).
+- **The next card obeys your tap.** Tap Longer and the next game is longer, whatever you said before.
+- **After that, answers are leans, not limits.** Games that miss your answers by a little come up later, and games that miss by a lot come up last. None are removed. Details are in [ALGORITHM.md](ALGORITHM.md#fact-answers).
 - **Ranges are inferred, not shown.** "Nicer than Root" and "Meaner than Wingspan" together make a range.
-- **Contradictions widen the range** instead of trusting only the latest answer.
 
 ## Ranking for the group
 
@@ -148,5 +150,6 @@ Tapping a fact swaps the row for its answers.
 
 ## Later ideas
 
+- **Your picks:** a private list of your own fact answers, each with Remove. Add it if people ask why they're seeing a game.
 - **This or that:** a single head-to-head round to settle a close finish.
 - **Several short games** to fill a longer evening.

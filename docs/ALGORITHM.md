@@ -78,6 +78,7 @@ Tune against real sessions once we have them, not against guesses. ARCHITECTURE.
 
 ## Open questions
 
+- Should we rate complexity as how much each player has to keep track of, instead of using BoardGameGeek's number? Spirit Island is rated as more complex than Terraforming Mars, but can feel simpler to play.
 - Does "4+ hours" really mean no limit, or should 4+ be a separate question (for example, "Is this a whole-evening game?")?
 - Should the first-play multiplier apply per game or per person? Someone who knows a game shouldn't be penalised because someone else doesn't.
 - How should solo games fit groups? Right now a 1-player-only game never appears for a group of 2 or more, and that's correct for the setup, but worth confirming.
@@ -104,15 +105,60 @@ Other people's votes steer your cards but don't filter them. If they did, whoeve
 | 4 to 7     | Your fit, minus a penalty for games someone else would probably dislike |
 | 8 onward   | Mostly top group games you haven't reacted to                           |
 
+**Aim for about 10 cards each.** After the 10th, the app suggests Leaders, but anyone can keep going. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
+
+Ten cards don't have to find one person's perfect game. They have to put the games that fit in a rough order for the group.
+
 - **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
 - **Before card 8, only dislikes carry over.** Sharing likes too early would push everyone toward the first Yes.
 - **The penalty grows with evidence.** One tap is a hint. Several in the same direction are a real limit.
 - **"Please no" removes the game** from everyone's cards.
 - **Cards never say who influenced them.**
 
+### Fact answers
+
+Not built yet. The code still treats playtime answers as strict filters.
+
+Player count and session time are the only hard limits. Answers about facts are softer, because the values behind them are guesses and people read them differently.
+
+**1. The next card obeys your last tap.** If your latest vote is a direction, such as Longer, only games in that direction can be the next card. A direction is offered only when an unvoted game that fits the session lies that way, so there is always one to show.
+
+**2. Otherwise, the lowest total miss wins.** A game misses an answer by the number of steps it is outside it. Playtime steps are the setup time options. After Shorter on a 1 hour game:
+
+| Game           | Misses by |
+| -------------- | --------- |
+| 45 min or less | 0         |
+| 1 hour         | 1         |
+| 90 min         | 2         |
+| 4+ hours       | 5         |
+
+- Just right misses by the number of steps away, in either direction.
+- Add up the misses across all your answers, then pick at random among the games with the lowest total.
+- Rule 1 narrows the games first, then rule 2 picks among them.
+
+**Example.** You tap Shorter on a 1 hour game and get a 45 min one. You tap Longer:
+
+- Rule 1 leaves only games longer than 45 min. Of those, 1 hour games miss Shorter by the least, so you get one.
+- You tap Nope. Your latest vote is no longer a direction, so only rule 2 applies. 45 min and 1 hour games each miss one answer by 1, so either can come next.
+
+**What follows from this**
+
+- Conflicting answers settle around a middle instead of leaving no games.
+- There is always another card until you've voted on every game that fits the session. That's a safety net. People should normally stop at about 10.
+- Votes must be read in order, because rule 1 depends on the latest one.
+
+### Yes and Nope
+
+Not built yet. These need `game_traits` to be useful. With only playtime, "games like this" just means "about this long".
+
+- **Yes** moves similar games up, across all their facts. Compare each game to the person's closest Yes, not to an average. Someone who likes a 20 min game and a 3 hour game isn't asking for 90 min.
+- **Nope** moves very similar games down a little. It's the weakest signal, because we don't know what the person disliked.
+- **Fact answers** say the most, because they name the fact and the direction.
+
 ### Ranking
 
 - Player count and time are hard limits.
+- Rank every game that fits the session, including ones nobody has seen. After 10 cards each, the best game for the group may not have come up. Today Leaders shows only games with a Yes.
 - Each person's scores are put on the same scale, so more votes don't mean more say.
 - The result blends average fit with the least happy person's fit.
 - People who haven't voted are left out, which treats them as fine with anything.
@@ -123,4 +169,5 @@ Other people's votes steer your cards but don't filter them. If they did, whoeve
 - All the numbers above are starting guesses.
 - Test them by simulating groups that disagree, such as one person who wants light games and one who wants heavy.
 - Compare no steering, soft steering and strict filtering.
+- Check that 10 cards each is enough: give simulated people known tastes, then see how well the top five suits them.
 - Measure how happy the least happy person is, and whether voting order changes the winner.
