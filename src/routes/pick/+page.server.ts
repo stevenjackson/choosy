@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   const recommendation = makeRecommendation({ personId: locals.personId, session, games, votes });
   // Nothing left to suggest for this person: go see where the group landed.
   if (!recommendation) redirect(303, '/leaders');
-  return { setup: session, game: recommendation.game };
+  return { setup: session, game: recommendation.game, facts: recommendation.facts };
 };
 
 // Records the yes or nope for the game on the form, then picks again.

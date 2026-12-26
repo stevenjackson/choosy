@@ -31,6 +31,18 @@
 
       <p class="pitch">A short, snappy description goes here.</p>
 
+      <p class="hint">Tap a fact to change it</p>
+      <div class="facts">
+        {#each data.facts as fact (fact.fact)}
+          {#if fact.fact === 'playtime'}
+            <button type="button" class="fact">
+              <span class="value">{timeLabel(Math.round(fact.value))}</span>
+              <span class="prompt">Shorter, longer?</span>
+            </button>
+          {/if}
+        {/each}
+      </div>
+
       <div class="answers">
         <button type="submit" name="choice" value="no" class="nope">Nope</button>
         <button type="submit" name="choice" value="yes" class="yes">Yes</button>
@@ -119,6 +131,43 @@
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.4;
+  }
+
+  .hint {
+    margin: 0;
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0 1rem;
+  }
+  .fact {
+    min-height: 88px;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: 20px;
+    background: #fff3cf;
+    color: #1d1a2b;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    cursor: pointer;
+  }
+  .fact .value {
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .fact .prompt {
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
   .answers {
