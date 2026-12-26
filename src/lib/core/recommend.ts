@@ -20,8 +20,6 @@ export type RecommendationInput = {
   votes: Vote[];
 };
 
-export type Recommendation = { game: GameSummary; facts: FactPrompt[] };
-
 // The games this person could still be shown: they fit the session and they haven't voted on them.
 export function unvotedFits({
   personId,
@@ -39,20 +37,20 @@ export function factsFor(game: GameSummary, pool: GameSummary[]): FactPrompt[] {
   return [{ fact: 'playtime', value: estimatedMinutes(game), options }];
 }
 
-// Whether a game keeps to what this person said about playtime: 'shorter' keeps only lower buckets,
-// 'longer' only higher ones, 'just-right' only the same one. Votes on other facts don't narrow anything.
-function playtimeAllows(candidate: GameSummary, votes: Vote[], games: GameSummary[]): boolean {
-  return votes.every((vote) => {
-    if (vote.fact !== 'playtime') return true;
-    const said = games.find((game) => game.id === vote.game);
-    if (!said) return true;
-    const bucket = playtimeBucket(candidate);
-    const own = playtimeBucket(said);
-    if (vote.value === 'shorter') return bucket < own;
-    if (vote.value === 'longer') return bucket > own;
-    if (vote.value === 'just-right') return bucket === own;
-    return true;
-  });
+// How many setup time steps a game misses one playtime answer by. 0 means it does what the answer asked.
+// Shorter and Longer count from the first step past the answer's own bucket; Just right counts every step either way.
+// Votes that aren't playtime answers are never missed.
+function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]): number {
+  if (vote.fact !== 'playtime') return 0;
+  const said = games.find((game) => game.id === vote.game);
+  if (!said) return 0;
+  const options = TIME_OPTIONS as readonly number[];
+  const c = options.indexOf(playtimeBucket(candidate));
+  const s = options.indexOf(playtimeBucket(said));
+  if (vote.value === 'shorter') return Math.max(0, c - s + 1);
+  if (vote.value === 'longer') return Math.max(0, s - c + 1);
+  if (vote.value === 'just-right') return Math.abs(c - s);
+  return 0;
 }
 
 // This person's votes, oldest first.
@@ -66,36 +64,25 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
 export function recommendationPool(input: RecommendationInput): GameSummary[] {
   // Only the latest vote can narrow the pool, and only when it is a playtime direction.
   const latest = ownVotes(input).slice(-1);
-  return unvotedFits(input).filter((candidate) => playtimeAllows(candidate, latest, input.games));
+  return unvotedFits(input).filter(
+    (candidate) => totalPlaytimeMiss(candidate, latest, input.games) === 0
+  );
 }
 
-// How far a game misses all of this person's playtime answers, in setup time steps.
-// Shorter and Longer count from the first step past the answer's own bucket; Just right counts every step either way.
+// How far a game misses all of this person's playtime answers, added up.
 function totalPlaytimeMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
-  const options = TIME_OPTIONS as readonly number[];
-  const c = options.indexOf(playtimeBucket(candidate));
-  return mine.reduce((sum, vote) => {
-    if (vote.fact !== 'playtime') return sum;
-    const said = games.find((game) => game.id === vote.game);
-    if (!said) return sum;
-    const s = options.indexOf(playtimeBucket(said));
-    if (vote.value === 'shorter') return sum + (c < s ? 0 : c - s + 1);
-    if (vote.value === 'longer') return sum + (c > s ? 0 : s - c + 1);
-    if (vote.value === 'just-right') return sum + Math.abs(c - s);
-    return sum;
-  }, 0);
+  return mine.reduce((sum, vote) => sum + playtimeMiss(candidate, vote, games), 0);
 }
 
 export function makeRecommendation(
   input: RecommendationInput,
   random: () => number = Math.random
-): Recommendation | null {
+): GameSummary | null {
   const pool = recommendationPool(input);
   if (pool.length === 0) return null;
   const mine = ownVotes(input);
   const misses = pool.map((candidate) => totalPlaytimeMiss(candidate, mine, input.games));
   const least = Math.min(...misses);
   const best = pool.filter((_, i) => misses[i] === least);
-  const game = best[Math.floor(random() * best.length)];
-  return { game, facts: factsFor(game, pool) };
+  return best[Math.floor(random() * best.length)];
 }

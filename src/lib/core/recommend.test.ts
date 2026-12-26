@@ -3,6 +3,7 @@ import {
   factsFor,
   makeRecommendation,
   recommendationPool,
+  unvotedFits,
   type RecommendationInput,
   type Vote
 } from './recommend';
@@ -158,45 +159,9 @@ describe('makeRecommendation', () => {
 
   it('picks the game the random number lands on', () => {
     const games = [game(1), game(2), game(3)];
-    expect(makeRecommendation(input(games), () => 0)?.game.id).toBe(1);
-    expect(makeRecommendation(input(games), () => 0.5)?.game.id).toBe(2);
-    expect(makeRecommendation(input(games), () => 0.999)?.game.id).toBe(3);
-  });
-
-  it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
-    const games = [
-      game(1, { minMinutes: 30, maxMinutes: 50 }),
-      game(2, { minMinutes: 50, maxMinutes: 70 })
-    ];
-    const pick = makeRecommendation(input(games), () => 0);
-    expect(pick?.facts).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
-  });
-
-  it('keeps the playtime fact with no options when no remaining game is in another bucket', () => {
-    const games = [
-      game(1, { minMinutes: 30, maxMinutes: 50 }),
-      game(2, { minMinutes: 35, maxMinutes: 45 })
-    ];
-    expect(makeRecommendation(input(games), () => 0)?.facts).toEqual([
-      { fact: 'playtime', value: 40, options: [] }
-    ]);
-  });
-
-  it('only counts games still left to pick when offering options', () => {
-    const games = [
-      game(1, { minMinutes: 30, maxMinutes: 50 }),
-      game(2, { minMinutes: 50, maxMinutes: 70 })
-    ];
-    const votedOn = { ...input(games), votes: [vote(2)] };
-    expect(makeRecommendation(votedOn, () => 0)?.facts).toEqual([
-      { fact: 'playtime', value: 40, options: [] }
-    ]);
-  });
-
-  it('builds the facts for a game from the pool it could be swapped with', () => {
-    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
-    const pool = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
-    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
+    expect(makeRecommendation(input(games), () => 0)?.id).toBe(1);
+    expect(makeRecommendation(input(games), () => 0.5)?.id).toBe(2);
+    expect(makeRecommendation(input(games), () => 0.999)?.id).toBe(3);
   });
 
   it('prefers the game that misses the playtime answers least when the latest vote is not a direction', () => {
@@ -213,7 +178,7 @@ describe('makeRecommendation', () => {
         vote(4, { id: 'v-yes', value: 'yes' })
       ]
     };
-    expect(makeRecommendation(answered, () => 0)?.game.id).toBe(3);
+    expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
   });
 
   it('penalises a just right answer on both sides, so the nearest buckets either way win', () => {
@@ -232,7 +197,28 @@ describe('makeRecommendation', () => {
         vote(6, { id: 'v-yes', value: 'yes' })
       ]
     };
-    expect(makeRecommendation(answered, () => 0)?.game.id).toBe(3);
-    expect(makeRecommendation(answered, () => 0.999)?.game.id).toBe(5);
+    expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
+    expect(makeRecommendation(answered, () => 0.999)?.id).toBe(5);
+  });
+});
+
+describe('factsFor', () => {
+  it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
+    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
+    const pool = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
+    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
+  });
+
+  it('keeps the playtime fact with no options when no remaining game is in another bucket', () => {
+    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
+    const pool = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
+    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
+  });
+
+  it('only counts games still left to pick when offering options', () => {
+    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
+    const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
+    const pool = unvotedFits({ ...input(games), votes: [vote(2)] });
+    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
   });
 });
