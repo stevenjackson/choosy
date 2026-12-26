@@ -21,7 +21,9 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
 
   async forSession(session) {
     const { results } = await db
-      .prepare('SELECT id, person, game, fact, value FROM votes WHERE session = ?')
+      .prepare(
+        'SELECT id, person, game, fact, value, time FROM votes WHERE session = ? ORDER BY time, rowid'
+      )
       .bind(session)
       .all<Vote>();
     return results;

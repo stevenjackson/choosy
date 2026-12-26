@@ -80,6 +80,7 @@ Tune against real sessions once we have them, not against guesses. ARCHITECTURE.
 
 - Should we rate complexity as how much each player has to keep track of, instead of using BoardGameGeek's number? Spirit Island is rated as more complex than Terraforming Mars, but can feel simpler to play.
 - Does "4+ hours" really mean no limit, or should 4+ be a separate question (for example, "Is this a whole-evening game?")?
+- When the latest answer is Just right and no other unvoted fit is in the same bucket, rule 1 leaves no games. What should the next card be? Rule 2 is one option, but it would break "Just right keeps only the same bucket".
 - Should the first-play multiplier apply per game or per person? Someone who knows a game shouldn't be penalised because someone else doesn't.
 - How should solo games fit groups? Right now a 1-player-only game never appears for a group of 2 or more, and that's correct for the setup, but worth confirming.
 
@@ -117,11 +118,17 @@ Ten cards don't have to find one person's perfect game. They have to put the gam
 
 ### Fact answers
 
-Not built yet. The code still treats playtime answers as strict filters.
+Partly built. Only the latest playtime answer narrows the pool (rule 1). Rule 2 isn't built yet, so earlier answers don't narrow anything for now.
 
 Player count and session time are the only hard limits. Answers about facts are softer, because the values behind them are guesses and people read them differently.
 
-**1. The next card obeys your last tap.** If your latest vote is a direction, such as Longer, only games in that direction can be the next card. A direction is offered only when an unvoted game that fits the session lies that way, so there is always one to show.
+**1. The next card obeys your last tap.** If your latest vote is a playtime answer, only games in its direction can be the next card:
+
+- **Shorter** keeps only lower time buckets.
+- **Longer** keeps only higher time buckets.
+- **Just right** keeps only the same bucket. It's a direction too, because it still says where the next game should sit.
+
+Shorter and Longer are offered only when an unvoted game that fits the session lies that way, so there is always one to show. Just right is not offered as a direction, so see the open question below about what happens when no game shares the bucket.
 
 **2. Otherwise, the lowest total miss wins.** A game misses an answer by the number of steps it is outside it. Playtime steps are the setup time options. After Shorter on a 1 hour game:
 
@@ -132,7 +139,7 @@ Player count and session time are the only hard limits. Answers about facts are 
 | 90 min         | 2         |
 | 4+ hours       | 5         |
 
-- Just right misses by the number of steps away, in either direction.
+- Just right misses by the number of steps away, in either direction. It counts the same as Shorter or Longer per step, but it's penalised on both sides. Say the Just right answer is bucket 3 of 5. Buckets 2 and 4 miss by 1, buckets 1 and 5 miss by 2. So 2 and 4 are better fits than 1 and 5.
 - Add up the misses across all your answers, then pick at random among the games with the lowest total.
 - Rule 1 narrows the games first, then rule 2 picks among them.
 
