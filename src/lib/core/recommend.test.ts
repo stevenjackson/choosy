@@ -3,11 +3,9 @@ import {
   factsFor,
   makeRecommendation,
   recommendationTiers,
-  unvotedFits,
-  type RecommendationInput,
-  type Vote
+  type RecommendationInput
 } from './recommend';
-import type { GameSummary } from './game';
+import type { GameSummary, Vote } from './game';
 
 const personId = 'p1';
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({
@@ -234,20 +232,15 @@ describe('makeRecommendation', () => {
 describe('factsFor', () => {
   it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
-    const pool = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
-    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: ['longer'] }]);
+    const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
+    expect(factsFor(shown, input(games))).toEqual([
+      { fact: 'playtime', value: 40, options: [{ value: 'longer', direction: 1, fits: 1, left: 1 }] }
+    ]);
   });
 
   it('keeps the playtime fact with no options when no remaining game is in another bucket', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
-    const pool = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
-    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
-  });
-
-  it('only counts games still left to pick when offering options', () => {
-    const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
-    const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
-    const pool = unvotedFits({ ...input(games), votes: [vote(2)] });
-    expect(factsFor(shown, pool)).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
+    const games = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
+    expect(factsFor(shown, input(games))).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
   });
 });

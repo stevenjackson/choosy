@@ -1,10 +1,23 @@
-import type { GameSummary } from './game';
+import type { GameCandidate, GameSummary } from './game';
 import { estimatedMinutes, TIME_OPTIONS } from './setup';
 
 export type Format = 'co-op' | 'free-for-all' | 'teams';
 
+// A direction offered for a fact
+// fits counts games that fit the session.
+// left counts the unvoted ones.
+// direction is -1 for a lower bucket (shorter) and 1 for a higher one (longer).
+export type FactDirection<V extends string = string> = {
+  value: V;
+  direction: -1 | 1;
+  fits: number;
+  left: number;
+};
+
+export type PlaytimeOption = 'shorter' | 'longer';
+
 export type FactPrompt =
-  | { fact: 'playtime'; value: number; options: ('shorter' | 'longer')[] }
+  | { fact: 'playtime'; value: number; options: FactDirection<PlaytimeOption>[] }
   | { fact: 'format'; value: Format; options: Format[] };
 
 export type FactName = FactPrompt['fact'];
@@ -24,16 +37,34 @@ function bucketOf(fact: FactName, game: GameSummary): number {
   }
 }
 
-// Which directions to offer: 'shorter' if a remaining game sits in a lower bucket, 'longer' if a higher one.
+export function optionsOf(fact: FactName): { value: PlaytimeOption; direction: -1 | 1 }[] {
+  switch (fact) {
+    case 'playtime':
+      return [
+        { value: 'shorter', direction: -1 },
+        { value: 'longer', direction: 1 }
+      ];
+    case 'format':
+      throw new Error('format has no directions yet');
+  }
+}
+
+// Which directions to offer: are there any games "lower or higher" than this one?
 export function availableOptions(
   fact: FactName,
-  picked: GameSummary,
-  remaining: GameSummary[]
-): ('shorter' | 'longer')[] {
-  const own = bucketOf(fact, picked);
-  const buckets = remaining.map((game) => bucketOf(fact, game));
-  const options: ('shorter' | 'longer')[] = [];
-  if (buckets.some((bucket) => bucket < own)) options.push('shorter');
-  if (buckets.some((bucket) => bucket > own)) options.push('longer');
+  game: GameSummary,
+  candidates: GameCandidate[],
+  personId: string
+): FactDirection<PlaytimeOption>[] {
+  const own = bucketOf(fact, game);
+  const options: FactDirection<PlaytimeOption>[] = [];
+  for (const { value, direction } of optionsOf(fact)) {
+    const inDirection = (game: GameSummary) => Math.sign(bucketOf(fact, game) - own) === direction;
+    const left = candidates.filter(
+      (game) => inDirection(game) && !game.votes.some((vote) => vote.person === personId)
+    ).length;
+    if (left > 0)
+      options.push({ value, direction, fits: candidates.filter(inDirection).length, left });
+  }
   return options;
 }

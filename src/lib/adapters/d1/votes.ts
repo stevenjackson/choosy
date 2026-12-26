@@ -1,4 +1,4 @@
-import type { Vote } from '#lib/core/recommend';
+import type { Vote } from '#lib/core/game';
 import type { VoteStore } from '#lib/ports/votes';
 
 // Each vote gets a UUID made here. Yes/no votes are kind 'game' with no fact, so value holds the choice.

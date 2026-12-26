@@ -117,7 +117,7 @@ Just right misses by the number of steps away, in either direction. Say the Just
 - **Longer** prefers higher time buckets.
 - **Just right** prefers the same bucket, then the nearest either way.
 
-Shorter and Longer are offered only when an unvoted game that fits the session lies that way, so a tap on either always gets a game in that direction.
+Shorter and Longer are offered whenever any game that fits the session lies that way, even if you've voted on all of those. The answer still says what you like. When no unvoted game is left in that direction, the next card is the nearest miss.
 
 **2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers. The lowest total comes first. Pick at random among games that tie on both rules.
 

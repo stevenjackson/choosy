@@ -24,7 +24,7 @@ export function factLabels(fact: FactPrompt): FactLabels {
       return {
         value: timeLabel(Math.round(fact.value)),
         prompt: 'Shorter, longer?',
-        options: fact.options.map((o) => ({ value: o, label: PLAYTIME_LABELS[o] }))
+        options: fact.options.map((o) => ({ value: o.value, label: PLAYTIME_LABELS[o.value] }))
       };
     case 'format':
       return {

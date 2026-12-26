@@ -1,5 +1,4 @@
-import type { GameSummary } from './game';
-import type { Vote } from './recommend';
+import type { GameSummary, Vote } from './game';
 
 export type Leader = {
   game: GameSummary;

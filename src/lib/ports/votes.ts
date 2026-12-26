@@ -1,4 +1,4 @@
-import type { Vote } from '#lib/core/recommend';
+import type { Vote } from '#lib/core/game';
 import type { FactName } from '#lib/core/facts';
 
 export type Choice = 'yes' | 'no';

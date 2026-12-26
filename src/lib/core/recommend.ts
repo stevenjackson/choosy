@@ -1,17 +1,6 @@
-import type { GameSummary } from './game';
-import { availableOptions, playtimeBucket, type FactName, type FactPrompt } from './facts';
+import type { GameCandidate, GameSummary, Vote } from './game';
+import { availableOptions, optionsOf, playtimeBucket, type FactPrompt } from './facts';
 import { estimatedMinutes, fitsSetup, TIME_OPTIONS, type Setup } from './setup';
-
-export type Vote = {
-  id: string;
-  person: string;
-  game: number;
-  // Null for a yes/no vote on the game; set to the fact name for an answer about one of its facts.
-  fact: FactName | null;
-  value: string;
-  // When the vote was recorded.
-  time: Date;
-};
 
 export type RecommendationInput = {
   personId: string;
@@ -21,19 +10,23 @@ export type RecommendationInput = {
 };
 
 // The games this person could still be shown: they fit the session and they haven't voted on them.
-export function unvotedFits({
-  personId,
-  session,
-  games,
-  votes
-}: RecommendationInput): GameSummary[] {
-  const voted = new Set(votes.filter((vote) => vote.person === personId).map((vote) => vote.game));
-  return games.filter((game) => fitsSetup(game, session) && !voted.has(game.id));
+export function unvotedFits(input: RecommendationInput): GameCandidate[] {
+  return fits(input).filter((game) => !game.votes.some((vote) => vote.person === input.personId));
 }
 
-// The facts to ask about a game. Options come from the pool, so they only offer games that are still there.
-export function factsFor(game: GameSummary, pool: GameSummary[]): FactPrompt[] {
-  const options = availableOptions('playtime', game, pool);
+export function fits({
+  session,
+  games,
+  votes,
+}: RecommendationInput): GameCandidate[] {
+  return games
+    .filter((game) => fitsSetup(game, session))
+    .map((game) => ({ ...game, votes: votes.filter((vote) => vote.game === game.id) }));
+}
+
+// The facts to ask about a game. Options come from the pool, so a direction is only offered when a game in it lies that way.
+export function factsFor(game: GameSummary, input: RecommendationInput): FactPrompt[] {
+  const options = availableOptions('playtime', game, fits(input), input.personId);
   return [{ fact: 'playtime', value: estimatedMinutes(game), options }];
 }
 
@@ -47,10 +40,10 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
   const options = TIME_OPTIONS as readonly number[];
   const c = options.indexOf(playtimeBucket(candidate));
   const s = options.indexOf(playtimeBucket(said));
-  if (vote.value === 'shorter') return Math.max(0, c - s + 1);
-  if (vote.value === 'longer') return Math.max(0, s - c + 1);
   if (vote.value === 'just-right') return Math.abs(c - s);
-  return 0;
+  const move = optionsOf('playtime').find((option) => option.value === vote.value);
+  if (!move) return 0;
+  return Math.max(0, move.direction * (s - c) + 1);
 }
 
 // This person's votes, oldest first.
@@ -67,7 +60,7 @@ function totalPlaytimeMiss(candidate: GameSummary, mine: Vote[], games: GameSumm
 
 // Every game this person could be shown next, best tier first. Games in the same tier are equally good.
 // Missing the latest vote by less always wins; the total miss across all their votes breaks ties.
-export function recommendationTiers(input: RecommendationInput): GameSummary[][] {
+export function recommendationTiers(input: RecommendationInput): GameCandidate[][] {
   const mine = ownVotes(input);
   const latest = mine.slice(-1);
   const scored = unvotedFits(input)
@@ -78,7 +71,7 @@ export function recommendationTiers(input: RecommendationInput): GameSummary[][]
     }))
     .sort((a, b) => a.latestMiss - b.latestMiss || a.totalMiss - b.totalMiss);
 
-  const tiers = new Map<string, GameSummary[]>();
+  const tiers = new Map<string, GameCandidate[]>();
   for (const { game, latestMiss, totalMiss } of scored) {
     const key = `${latestMiss}/${totalMiss}`;
     tiers.set(key, [...(tiers.get(key) ?? []), game]);
@@ -90,7 +83,7 @@ export function recommendationTiers(input: RecommendationInput): GameSummary[][]
 export function makeRecommendation(
   input: RecommendationInput,
   random: () => number = Math.random
-): GameSummary | null {
+): GameCandidate | null {
   const [best] = recommendationTiers(input);
   if (!best) return null;
   return best[Math.floor(random() * best.length)];
