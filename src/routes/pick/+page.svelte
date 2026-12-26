@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { resolve } from '$app/paths';
   import Cover from '#lib/components/Cover.svelte';
-  import FactAnswers from '#lib/components/FactAnswers.svelte';
+  import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import FactButton from '#lib/components/FactButton.svelte';
   import type { FactName } from '#lib/core/facts';
   import { timeLabel } from '#lib/core/setup';
@@ -14,6 +15,15 @@
   let openFact = $state<FactName | null>(null);
   const labelled = $derived(data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) })));
   const open = $derived(labelled.find((fact) => fact.name === openFact));
+
+  // The answer is posted from a hidden form, so the choices themselves stay plain buttons.
+  let answerValue = $state('');
+  let preferenceForm = $state<HTMLFormElement>();
+  async function answer(value: string) {
+    answerValue = value;
+    await tick();
+    preferenceForm?.requestSubmit();
+  }
 </script>
 
 <svelte:head>
@@ -43,7 +53,7 @@
       </div>
 
       {#if open}
-        <FactAnswers labels={open.labels} />
+        <PreferenceChoices labels={open.labels} onchoose={answer} />
       {:else}
         <p class="hint">Tap a fact to change it</p>
         <div class="facts">
@@ -57,10 +67,15 @@
         </div>
 
         <div class="answers">
-          <button type="submit" name="choice" value="no" class="nope">Nope</button>
-          <button type="submit" name="choice" value="yes" class="yes">Yes</button>
+          <button type="submit" formaction="?/choice" name="choice" value="no" class="nope">Nope</button>
+          <button type="submit" formaction="?/choice" name="choice" value="yes" class="yes">Yes</button>
         </div>
       {/if}
+    </form>
+    <form bind:this={preferenceForm} method="POST" action="?/preference" hidden>
+      <input type="hidden" name="game" value={data.game.id} />
+      <input type="hidden" name="fact" value={openFact ?? ''} />
+      <input type="hidden" name="value" value={answerValue} />
     </form>
   {:else}
     <p class="empty">No games fit this setup. <a href={resolve('/new')}>Change the setup</a></p>
