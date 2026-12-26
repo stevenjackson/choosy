@@ -4,12 +4,15 @@
   import FactButton from '#lib/components/FactButton.svelte';
   import { timeLabel } from '#lib/core/setup';
   import { factLabels } from '#lib/core/fact-labels';
+  import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
 
   // The fact being answered, if any (from the URL). Its answers replace the facts and Yes/Nope.
-  const labelled = $derived(data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) })));
+  const labelled = $derived(
+    data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) }))
+  );
   const open = $derived(labelled.find((fact) => fact.name === data.openFact));
 </script>
 
@@ -43,13 +46,21 @@
       <p class="hint">Tap a fact to change it</p>
       <div class="facts">
         {#each labelled as { name, labels } (name)}
-          <FactButton value={labels.value} prompt={labels.prompt} href="?fact={name}" />
+          <FactButton
+            value={labels.value}
+            prompt={labels.prompt}
+            href={resolve(`/pick/[game]?fact=${name}`, { game: String(data.game.id) })}
+          />
         {/each}
       </div>
 
       <div class="answers">
-        <button type="submit" formaction="?/choice" name="choice" value="no" class="nope">Nope</button>
-        <button type="submit" formaction="?/choice" name="choice" value="yes" class="yes">Yes</button>
+        <button type="submit" formaction="?/choice" name="choice" value="no" class="nope">
+          Nope
+        </button>
+        <button type="submit" formaction="?/choice" name="choice" value="yes" class="yes">
+          Yes
+        </button>
       </div>
     {/if}
   </form>

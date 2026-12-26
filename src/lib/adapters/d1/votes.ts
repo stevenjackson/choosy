@@ -14,7 +14,9 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
 
   async recordPreference({ session, person, game, fact, value }) {
     await db
-      .prepare('INSERT INTO votes (id, session, person, game, fact, value) VALUES (?, ?, ?, ?, ?, ?)')
+      .prepare(
+        'INSERT INTO votes (id, session, person, game, fact, value) VALUES (?, ?, ?, ?, ?, ?)'
+      )
       .bind(crypto.randomUUID(), session, person, game, fact, value)
       .run();
   },

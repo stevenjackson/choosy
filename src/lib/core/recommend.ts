@@ -9,8 +9,8 @@ export type Vote = {
   // Null for a yes/no vote on the game; set to the fact name for an answer about one of its facts.
   fact: FactName | null;
   value: string;
-  // When the vote was recorded, as SQLite's CURRENT_TIMESTAMP ('YYYY-MM-DD HH:MM:SS'), so it sorts as text.
-  time: string;
+  // When the vote was recorded.
+  time: Date;
 };
 
 export type RecommendationInput = {
@@ -23,7 +23,12 @@ export type RecommendationInput = {
 export type Recommendation = { game: GameSummary; facts: FactPrompt[] };
 
 // The games this person could still be shown: they fit the session and they haven't voted on them.
-export function unvotedFits({ personId, session, games, votes }: RecommendationInput): GameSummary[] {
+export function unvotedFits({
+  personId,
+  session,
+  games,
+  votes
+}: RecommendationInput): GameSummary[] {
   const voted = new Set(votes.filter((vote) => vote.person === personId).map((vote) => vote.game));
   return games.filter((game) => fitsSetup(game, session) && !voted.has(game.id));
 }

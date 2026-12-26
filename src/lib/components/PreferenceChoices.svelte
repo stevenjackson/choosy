@@ -12,7 +12,9 @@
   {#if labels.options.length > 0}
     <div class="directions">
       {#each labels.options as option (option.value)}
-        <button type="submit" form={formId} name="value" value={option.value}>{option.label}</button>
+        <button type="submit" form={formId} name="value" value={option.value}>
+          {option.label}
+        </button>
       {/each}
     </div>
   {/if}

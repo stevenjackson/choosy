@@ -1,6 +1,9 @@
 <script lang="ts">
   // One fact on a card: its current value, with a prompt underneath. A link, so it opens the answers without JavaScript.
-  const { value, prompt, href }: { value: string; prompt: string; href: string } = $props();
+  import type { ResolvedPathname } from '$app/types';
+
+  const { value, prompt, href }: { value: string; prompt: string; href: ResolvedPathname } =
+    $props();
 </script>
 
 <a class="fact" {href}>

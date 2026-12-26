@@ -47,7 +47,7 @@ export const actions: Actions = {
     if (!session) redirect(303, '/');
 
     const game = Number(event.params.game);
-    const value = String(form.get('value'));
+    const value = form.get('value') as string;
     await voteStore().recordPreference({
       session: session.id,
       person: event.locals.personId,
