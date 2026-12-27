@@ -3,7 +3,7 @@
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import TraitButton from '#lib/components/TraitButton.svelte';
   import { timeLabel } from '#lib/core/setup';
-  import { factLabels } from '#lib/core/fact-labels';
+  import { traitLabels } from '#lib/core/traits';
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
@@ -11,7 +11,7 @@
 
   // The trait being answered, if any (from the URL). Its answers replace the traits and Yes/Nope.
   const labelled = $derived(
-    data.traits.map((trait) => ({ name: trait.trait, labels: factLabels(trait) }))
+    data.traits.map((trait) => ({ name: trait.trait, labels: traitLabels(trait) }))
   );
   const open = $derived(labelled.find((trait) => trait.name === data.openTrait));
 </script>

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { FactLabels } from '#lib/core/fact-labels';
+  import type { TraitLabels } from '#lib/core/traits';
 
   // The choices for one open trait: a direction for each option the trait offers, and Just right.
-  const { labels, formId }: { labels: FactLabels; formId: string } = $props();
+  const { labels, formId }: { labels: TraitLabels; formId: string } = $props();
 </script>
 
 <div class="question">
