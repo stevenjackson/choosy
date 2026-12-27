@@ -3,7 +3,7 @@ import {
   availableOptions,
   optionsOf,
   playtimeBucket,
-  type FactPrompt,
+  type FactPrompt as TraitPrompt,
   type PlaytimeOption,
   type TeamMode
 } from './facts';
@@ -28,10 +28,10 @@ export function fits({ session, games, votes }: RecommendationInput): GameCandid
     .map((game) => ({ ...game, votes: votes.filter((vote) => vote.game === game.id) }));
 }
 
-// The facts to ask about a game. Options come from the pool, so a direction is only offered when a game in it lies that way.
-export function factsFor(game: GameSummary, input: RecommendationInput): FactPrompt[] {
+// maybe should own, certainly should delegate
+export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
   const pool = fits(input);
-  const facts: FactPrompt[] = [
+  const facts: TraitPrompt[] = [
     {
       fact: 'playtime',
       value: estimatedMinutes(game),

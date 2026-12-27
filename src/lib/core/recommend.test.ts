@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  factsFor,
+  traitsFor,
   makeRecommendation,
   recommendationTiers,
   type RecommendationInput
@@ -247,7 +247,7 @@ describe('factsFor', () => {
   it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
-    expect(factsFor(shown, input(games))).toEqual([
+    expect(traitsFor(shown, input(games))).toEqual([
       {
         fact: 'playtime',
         value: 40,
@@ -262,7 +262,7 @@ describe('factsFor', () => {
   it('adds a team mode fact offering the other modes only when the game has one set', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50, teamMode: 'co-op' });
     const games = [shown, game(2, { teamMode: 'teams' }), game(3, { teamMode: 'teams' })];
-    expect(factsFor(shown, input(games)).filter((fact) => fact.fact === 'teamMode')).toEqual([
+    expect(traitsFor(shown, input(games)).filter((fact) => fact.fact === 'teamMode')).toEqual([
       {
         fact: 'teamMode',
         value: 'co-op',
@@ -273,13 +273,13 @@ describe('factsFor', () => {
       }
     ]);
     const unset = game(4, { minMinutes: 30, maxMinutes: 50 });
-    expect(factsFor(unset, input([unset])).map((fact) => fact.fact)).toEqual(['playtime']);
+    expect(traitsFor(unset, input([unset])).map((fact) => fact.fact)).toEqual(['playtime']);
   });
 
   it('keeps the playtime fact with zero-fit options when no game is in another bucket', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
-    expect(factsFor(shown, input(games))).toEqual([
+    expect(traitsFor(shown, input(games))).toEqual([
       {
         fact: 'playtime',
         value: 40,
