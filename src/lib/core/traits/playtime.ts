@@ -1,9 +1,10 @@
 import type { GameSummary } from '#lib/core/game';
+import type { TRAITS } from '#lib/core/traits';
 
 // The setup time options, in minutes. The last one means "4+ hours".
 export const TIME_OPTIONS = [15, 20, 30, 45, 60, 90, 120, 180, 240] as const;
 
-export type PlaytimeOption = 'shorter' | 'longer';
+export type PlaytimeOption = (typeof TRAITS)['playtime']['values'][number];
 
 // A game's playtime bucket is the smallest setup time option that covers its estimate.
 export function playtimeBucket(game: GameSummary): number {

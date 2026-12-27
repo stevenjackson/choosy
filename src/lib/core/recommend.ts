@@ -2,10 +2,10 @@ import type { GameCandidate, GameSummary, Vote } from './game';
 import { fitsSetup, type Setup } from './setup';
 import {
   TRAITS,
+  traitOptions,
   type TeamMode,
   type TraitDirection,
   type TraitName,
-  type TraitOption,
   type TraitPrompt
 } from './traits';
 import {
@@ -15,25 +15,6 @@ import {
   type PlaytimeOption
 } from './traits/playtime';
 
-// Should delegate
-// The answers that can be given about a trait of this game.
-export function optionsOf(trait: TraitName, game: GameSummary): TraitOption[] {
-  switch (trait) {
-    case 'playtime': {
-      const own = playtimeBucket(game);
-      return [
-        { value: 'shorter', matches: (other) => playtimeBucket(other) < own },
-        { value: 'longer', matches: (other) => playtimeBucket(other) > own }
-      ];
-    }
-    //should be a choice specific branch
-    case 'teamMode':
-      return TRAITS.teamMode.values
-        .filter((value) => value !== game.teamMode)
-        .map((value) => ({ value, matches: (other) => other.teamMode === value }));
-  }
-}
-
 // Which answers to offer, and how many games each one would move toward.
 export function availableOptions<V extends string = string>(
   trait: TraitName,
@@ -42,7 +23,7 @@ export function availableOptions<V extends string = string>(
   personId: string
 ): TraitDirection<V>[] {
   const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
-  return optionsOf(trait, game).map(({ value, matches }) => {
+  return traitOptions(trait, game).map(({ value, matches }) => {
     const fits = candidates.filter(matches);
     const left = fits.filter(notVoted);
     return { value: value as V, fits: fits.length, left: left.length };

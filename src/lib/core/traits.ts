@@ -1,5 +1,5 @@
 import type { GameSummary } from './game';
-import type { PlaytimeOption } from './traits/playtime';
+import { playtimeBucket } from './traits/playtime';
 import { timeLabel } from './setup';
 
 export const TRAITS = {
@@ -11,6 +11,7 @@ export const TRAITS = {
   },
   teamMode: {
     kind: 'choice',
+    field: 'teamMode',
     label: 'Team Mode',
     values: ['co-op', 'teams', 'free-for-all'],
     missPenalty: 2,
@@ -30,11 +31,19 @@ export type TraitDirection<V extends string = string> = {
   left: number;
 };
 
-export type TraitPrompt =
-  | { trait: 'playtime'; value: number; options: TraitDirection<PlaytimeOption>[] }
-  | { trait: 'teamMode'; value: TeamMode; options: TraitDirection<TeamMode>[] };
+export type TraitName = keyof typeof TRAITS;
 
-export type TraitName = TraitPrompt['trait'];
+// The answers a trait offers, from its TRAITS values.
+type AnswerOf<K extends TraitName> = (typeof TRAITS)[K]['values'][number];
+
+// A playtime trait's value is its minutes; a choice trait's value is one of its answers.
+type ValueOf<K extends TraitName> = (typeof TRAITS)[K] extends { kind: 'playtime' }
+  ? number
+  : AnswerOf<K>;
+
+export type TraitPrompt = {
+  [K in TraitName]: { trait: K; value: ValueOf<K>; options: TraitDirection<AnswerOf<K>>[] };
+}[TraitName];
 
 // One answer a person can give about a trait. matches says whether a game lies in that answer.
 export type TraitOption = {
@@ -42,7 +51,27 @@ export type TraitOption = {
   matches: (game: GameSummary) => boolean;
 };
 
-export type TeamMode = 'co-op' | 'free-for-all' | 'teams';
+export type TeamMode = AnswerOf<'teamMode'>;
+
+// The answers that can be given about a trait of this game, read from its TRAITS entry.
+export function traitOptions(trait: TraitName, game: GameSummary): TraitOption[] {
+  const config = TRAITS[trait];
+  switch (config.kind) {
+    case 'playtime': {
+      const own = playtimeBucket(game);
+      return [
+        { value: 'shorter', matches: (other) => playtimeBucket(other) < own },
+        { value: 'longer', matches: (other) => playtimeBucket(other) > own }
+      ];
+    }
+    case 'choice': {
+      const { field } = config;
+      return config.values
+        .filter((value) => value !== game[field])
+        .map((value) => ({ value, matches: (other) => other[field] === value }));
+    }
+  }
+}
 
 function fitStatus({ fits, left }: { fits: number; left: number }) {
   if (fits === 0) return { subLabel: 'no games fit', disabled: true };
