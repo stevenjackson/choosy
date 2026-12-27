@@ -40,4 +40,3 @@ export function fitsSetup(game: GameSummary, setup: Setup): boolean {
 export function countFitting(games: GameSummary[], setup: Setup): number {
   return games.filter((game) => fitsSetup(game, setup)).length;
 }
-

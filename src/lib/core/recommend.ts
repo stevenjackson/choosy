@@ -1,34 +1,7 @@
 import type { GameCandidate, GameSummary, Vote } from './game';
 import { fitsSetup, type Setup } from './setup';
-import {
-  TRAITS,
-  traitOptions,
-  type TeamMode,
-  type TraitOptionFit,
-  type TraitName,
-  type TraitPrompt
-} from './traits';
-import {
-  estimatedMinutes,
-  playtimeBucket,
-  TIME_OPTIONS,
-  type PlaytimeOption
-} from './traits/playtime';
-
-// Which answers to offer, and how many games each one would move toward.
-export function availableOptions<V extends string = string>(
-  trait: TraitName,
-  game: GameSummary,
-  candidates: GameCandidate[],
-  personId: string
-): TraitOptionFit<V>[] {
-  const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
-  return traitOptions(trait, game).map(({ value, matches }) => {
-    const fits = candidates.filter(matches);
-    const left = fits.filter(notVoted);
-    return { value: value as V, fits: fits.length, left: left.length };
-  });
-}
+import { TRAITS, traitOptions, type TraitName, type TraitPrompt } from './traits';
+import { playtimeBucket, TIME_OPTIONS } from './traits/playtime';
 
 export type RecommendationInput = {
   personId: string;
@@ -51,20 +24,22 @@ export function fits({ session, games, votes }: RecommendationInput): GameCandid
 // maybe should own, certainly should delegate
 export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
   const pool = fits(input);
-  const traits: TraitPrompt[] = [
-    {
-      trait: 'playtime',
-      value: estimatedMinutes(game),
-      options: availableOptions<PlaytimeOption>('playtime', game, pool, input.personId)
-    }
-  ];
-  // Team mode only when the game has one set.
-  if (game.teamMode) {
-    traits.push({
-      trait: 'teamMode',
-      value: game.teamMode,
-      options: availableOptions<TeamMode>('teamMode', game, pool, input.personId)
+  const traits: TraitPrompt[] = [];
+  const notVoted = (candidate: GameCandidate) =>
+    !candidate.votes.some((vote) => vote.person === input.personId);
+
+  for (const trait of Object.keys(TRAITS) as TraitName[]) {
+    const value = TRAITS[trait].gameValue(game);
+    // A trait only applies to a game that has a value for it, e.g. team mode when one is set.
+    if (value === undefined) continue;
+    // How many games each offered answer would move toward, and how many of those are unvoted.
+
+    const options = traitOptions(trait, game).map(({ value: answer, matches }) => {
+      const fitting = pool.filter(matches);
+      const left = fitting.filter(notVoted);
+      return { value: answer, fits: fitting.length, left: left.length };
     });
+    traits.push({ trait, value, options } as TraitPrompt);
   }
   return traits;
 }

@@ -1,6 +1,6 @@
 import type { GameSummary } from './game';
 import { choiceOptions, choiceValueLabel } from './traits/choice';
-import { playtimeOptions, playtimeValueLabel } from './traits/playtime';
+import { estimatedMinutes, playtimeOptions, playtimeValueLabel } from './traits/playtime';
 
 export const TRAITS = {
   playtime: {
@@ -8,6 +8,7 @@ export const TRAITS = {
     values: ['shorter', 'longer'],
     prompt: 'Shorter, longer?',
     labels: { shorter: 'Shorter', longer: 'Longer' },
+    gameValue: estimatedMinutes,
     valueLabel: playtimeValueLabel
   },
   teamMode: {
@@ -18,6 +19,7 @@ export const TRAITS = {
     missPenalty: 2,
     prompt: 'Another way?',
     labels: { 'co-op': 'Work together', teams: 'In teams', 'free-for-all': 'Free-for-all' },
+    gameValue: (game: GameSummary) => game.teamMode,
     valueLabel(value: string) {
       return choiceValueLabel(this, value);
     }
@@ -46,7 +48,7 @@ type ValueOf<K extends TraitName> = (typeof TRAITS)[K] extends { kind: 'playtime
   : AnswerOf<K>;
 
 export type TraitPrompt = {
-  [K in TraitName]: { trait: K; value: ValueOf<K>; options: TraitOptionFit<AnswerOf<K>>[] };
+  [K in TraitName]: { trait: K; value: ValueOf<K>; options: TraitOptionFit[] };
 }[TraitName];
 
 export type TraitLabels = {
@@ -88,11 +90,3 @@ export function traitOptions(trait: TraitName, game: GameSummary): TraitMatcher[
       return choiceOptions(config, game);
   }
 }
-
-// export const promptFor(game: GameSummary, trait: keyof TRAITS) {
-//   return {
-//    trait: trait,
-//    value: game[trait],
-//    options: availableOptions<>('teamMode', game, pool, input.personId)
-//   }
-// }
