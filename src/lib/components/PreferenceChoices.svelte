@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { TraitLabels } from '#lib/core/traits';
 
-  // The choices for one open trait: a direction for each option the trait offers, and Just right.
+  // The choices for one open trait: an answer for each option the trait offers, and Just right.
   const { labels, formId }: { labels: TraitLabels; formId: string } = $props();
 </script>
 
@@ -10,7 +10,7 @@
 </div>
 <div class="choices">
   {#if labels.options.length > 0}
-    <div class="directions">
+    <div class="answers">
       {#each labels.options as option (option.value)}
         <button
           type="submit"
@@ -49,7 +49,7 @@
     /* Same height as the traits plus Yes/Nope, so the card doesn't resize. */
     min-height: calc(72px + 0.8125rem + 64px);
   }
-  .directions {
+  .answers {
     display: flex;
     gap: 0.5rem;
   }
@@ -65,10 +65,10 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .directions button {
+  .answers button {
     min-height: 72px;
   }
-  .directions button p + p {
+  .answers button p + p {
     font-size: 0.6rem;
     font-weight: 400;
   }

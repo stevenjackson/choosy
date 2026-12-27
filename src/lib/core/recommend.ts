@@ -22,8 +22,8 @@ export function optionsOf(trait: TraitName, game: GameSummary): TraitOption[] {
     case 'playtime': {
       const own = playtimeBucket(game);
       return [
-        { value: 'shorter', direction: -1, matches: (other) => playtimeBucket(other) < own },
-        { value: 'longer', direction: 1, matches: (other) => playtimeBucket(other) > own }
+        { value: 'shorter', matches: (other) => playtimeBucket(other) < own },
+        { value: 'longer', matches: (other) => playtimeBucket(other) > own }
       ];
     }
     //should be a choice specific branch
@@ -42,10 +42,10 @@ export function availableOptions<V extends string = string>(
   personId: string
 ): TraitDirection<V>[] {
   const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
-  return optionsOf(trait, game).map(({ value, direction, matches }) => {
+  return optionsOf(trait, game).map(({ value, matches }) => {
     const fits = candidates.filter(matches);
     const left = fits.filter(notVoted);
-    return { value: value as V, direction, fits: fits.length, left: left.length };
+    return { value: value as V, fits: fits.length, left: left.length };
   });
 }
 
@@ -100,9 +100,9 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
   const c = options.indexOf(playtimeBucket(candidate));
   const s = options.indexOf(playtimeBucket(said));
   if (vote.value === 'just-right') return Math.abs(c - s);
-  const move = optionsOf('playtime', candidate).find((option) => option.value === vote.value);
-  if (move?.direction === undefined) return 0;
-  return Math.max(0, move.direction * (s - c) + 1);
+  if (vote.value === 'shorter') return Math.max(0, c - s + 1);
+  if (vote.value === 'longer') return Math.max(0, s - c + 1);
+  return 0;
 }
 
 //should not own - this should be generizable as a calculateChoiceMiss function

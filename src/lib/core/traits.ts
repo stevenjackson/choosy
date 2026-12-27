@@ -2,12 +2,10 @@ import type { GameSummary } from './game';
 import type { PlaytimeOption } from './traits/playtime';
 import { timeLabel } from './setup';
 
-
-
 export const TRAITS = {
   playtime: {
     kind: 'playtime',
-    value: ['shorter', 'longer'],
+    values: ['shorter', 'longer'],
     prompt: 'Shorter, longer?',
     labels: { shorter: 'Shorter', longer: 'Longer' }
   },
@@ -23,15 +21,11 @@ export const TRAITS = {
   //deckBuilding: { kind: 'flag', label: 'Deck building' }
 } as const;
 
-
-
-// A direction offered for a trait
+// An answer offered for a trait.
 // fits counts games that fit the session.
 // left counts the unvoted ones.
-// direction is -1 for a lower bucket (shorter) and 1 for a higher one (longer). Choices have no order, so they leave it out.
 export type TraitDirection<V extends string = string> = {
   value: V;
-  direction?: -1 | 1;
   fits: number;
   left: number;
 };
@@ -45,13 +39,12 @@ export type TraitName = TraitPrompt['trait'];
 // One answer a person can give about a trait. matches says whether a game lies in that answer.
 export type TraitOption = {
   value: string;
-  direction?: -1 | 1;
   matches: (game: GameSummary) => boolean;
 };
 
 export type TeamMode = 'co-op' | 'free-for-all' | 'teams';
 
-function directionStatus({ fits, left }: { fits: number; left: number }) {
+function fitStatus({ fits, left }: { fits: number; left: number }) {
   if (fits === 0) return { subLabel: 'no games fit', disabled: true };
   if (left === 0) return { subLabel: 'all rated', disabled: false };
 }
@@ -66,13 +59,12 @@ export function traitLabels(trait: TraitPrompt): TraitLabels {
   const config = TRAITS[trait.trait];
   const labels: Record<string, string> = config.labels;
   return {
-    value:
-      trait.trait === 'playtime' ? timeLabel(Math.round(trait.value)) : labels[trait.value],
+    value: trait.trait === 'playtime' ? timeLabel(Math.round(trait.value)) : labels[trait.value],
     prompt: config.prompt,
     options: trait.options.map((o) => ({
       value: o.value,
       label: labels[o.value],
-      ...directionStatus(o)
+      ...fitStatus(o)
     }))
   };
 }

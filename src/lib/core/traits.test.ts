@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { traitLabels } from './traits';
 
 describe('traitLabels', () => {
-  it('labels a playtime trait with its time, prompt and both directions', () => {
+  it('labels a playtime trait with its time, prompt and both answers', () => {
     const options = [
-      { value: 'shorter' as const, direction: -1 as const, fits: 1, left: 1 },
-      { value: 'longer' as const, direction: 1 as const, fits: 2, left: 1 }
+      { value: 'shorter' as const, fits: 1, left: 1 },
+      { value: 'longer' as const, fits: 2, left: 1 }
     ];
     expect(traitLabels({ trait: 'playtime', value: 40, options })).toEqual({
       value: '40 min',
@@ -18,7 +18,7 @@ describe('traitLabels', () => {
   });
 
   it('leaves out playtime options the trait does not list', () => {
-    const options = [{ value: 'longer' as const, direction: 1 as const, fits: 1, left: 1 }];
+    const options = [{ value: 'longer' as const, fits: 1, left: 1 }];
     expect(traitLabels({ trait: 'playtime', value: 40, options }).options).toEqual([
       { value: 'longer', label: 'Longer' }
     ]);

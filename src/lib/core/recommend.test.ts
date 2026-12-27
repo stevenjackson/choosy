@@ -178,7 +178,7 @@ describe('makeRecommendation', () => {
     expect(makeRecommendation(input(games), () => 0.999)?.id).toBe(3);
   });
 
-  it('prefers the game that misses the playtime answers least when the latest vote is not a direction', () => {
+  it('prefers the game that misses the playtime answers least when the latest vote is not a shorter or longer answer', () => {
     const games = [
       game(1, { minMinutes: 80, maxMinutes: 100 }), // estimate 90, bucket 90: one step longer than the 60 said shorter on
       game(2, { minMinutes: 50, maxMinutes: 70 }), // estimate 60, bucket 60: the game said shorter on
@@ -252,8 +252,8 @@ describe('traitsFor', () => {
         trait: 'playtime',
         value: 40,
         options: [
-          { value: 'shorter', direction: -1, fits: 0, left: 0 },
-          { value: 'longer', direction: 1, fits: 1, left: 1 }
+          { value: 'shorter', fits: 0, left: 0 },
+          { value: 'longer', fits: 1, left: 1 }
         ]
       }
     ]);
@@ -284,8 +284,8 @@ describe('traitsFor', () => {
         trait: 'playtime',
         value: 40,
         options: [
-          { value: 'shorter', direction: -1, fits: 0, left: 0 },
-          { value: 'longer', direction: 1, fits: 0, left: 0 }
+          { value: 'shorter', fits: 0, left: 0 },
+          { value: 'longer', fits: 0, left: 0 }
         ]
       }
     ]);
