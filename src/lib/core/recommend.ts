@@ -4,7 +4,7 @@ import {
   TRAITS,
   traitOptions,
   type TeamMode,
-  type TraitDirection,
+  type TraitOptionFit,
   type TraitName,
   type TraitPrompt
 } from './traits';
@@ -21,7 +21,7 @@ export function availableOptions<V extends string = string>(
   game: GameSummary,
   candidates: GameCandidate[],
   personId: string
-): TraitDirection<V>[] {
+): TraitOptionFit<V>[] {
   const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
   return traitOptions(trait, game).map(({ value, matches }) => {
     const fits = candidates.filter(matches);

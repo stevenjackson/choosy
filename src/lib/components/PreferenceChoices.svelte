@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { TraitLabels } from '#lib/core/traits';
+  import { fitStatus } from '#lib/core/traits/fit-status';
 
   // The choices for one open trait: an answer for each option the trait offers, and Just right.
   const { labels, formId }: { labels: TraitLabels; formId: string } = $props();
@@ -17,10 +18,10 @@
           form={formId}
           name="value"
           value={option.value}
-          disabled={option.disabled}
+          disabled={fitStatus(option).disabled}
         >
           <p>{option.label}</p>
-          <p>{option.subLabel}</p>
+          <p>{fitStatus(option).subLabel}</p>
         </button>
       {/each}
     </div>

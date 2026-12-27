@@ -15,3 +15,28 @@ export function playtimeBucket(game: GameSummary): number {
 export function estimatedMinutes(game: GameSummary): number {
   return (game.minMinutes + game.maxMinutes) / 2;
 }
+
+// Setup times at or past this many minutes read as "4+ hours".
+export const OPEN_ENDED_MINUTES = 240;
+
+export function timeLabel(minutes: number): string {
+  if (minutes >= OPEN_ENDED_MINUTES) return '4+ hours';
+  if (minutes < 60) return `${minutes} min`;
+  const hours = minutes / 60;
+  const text = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+  return hours === 1 ? '1 hour' : `${text} hours`;
+}
+
+// The answers about a game's playtime: shorter or longer than its own bucket.
+export function playtimeOptions(game: GameSummary) {
+  const own = playtimeBucket(game);
+  return [
+    { value: 'shorter', matches: (other: GameSummary) => playtimeBucket(other) < own },
+    { value: 'longer', matches: (other: GameSummary) => playtimeBucket(other) > own }
+  ];
+}
+
+// The label for a playtime trait's value, a number of minutes.
+export function playtimeValueLabel(minutes: number): string {
+  return timeLabel(Math.round(minutes));
+}

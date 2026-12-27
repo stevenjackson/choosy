@@ -1,5 +1,7 @@
 import type { GameSummary } from './game';
-import { estimatedMinutes, TIME_OPTIONS } from './traits/playtime';
+import { estimatedMinutes, OPEN_ENDED_MINUTES, TIME_OPTIONS } from './traits/playtime';
+
+export { timeLabel } from './traits/playtime';
 
 // What the group says it has before any game is picked. Player count and time are hard limits.
 export type Setup = {
@@ -9,7 +11,6 @@ export type Setup = {
 
 export const PLAYER_MIN = 1;
 export const PLAYER_MAX = 8;
-const OPEN_ENDED_MINUTES = 240;
 
 export const DEFAULT_SETUP: Setup = { players: 4, minutes: 60 };
 
@@ -40,11 +41,3 @@ export function countFitting(games: GameSummary[], setup: Setup): number {
   return games.filter((game) => fitsSetup(game, setup)).length;
 }
 
-// Reads a time the way people say it: "45 min", "1.5 hours", "4+ hours".
-export function timeLabel(minutes: number): string {
-  if (minutes >= OPEN_ENDED_MINUTES) return '4+ hours';
-  if (minutes < 60) return `${minutes} min`;
-  const hours = minutes / 60;
-  const text = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
-  return hours === 1 ? '1 hour' : `${text} hours`;
-}
