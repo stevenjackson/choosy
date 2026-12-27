@@ -12,8 +12,15 @@
   {#if labels.options.length > 0}
     <div class="directions">
       {#each labels.options as option (option.value)}
-        <button type="submit" form={formId} name="value" value={option.value}>
-          {option.label}
+        <button
+          type="submit"
+          form={formId}
+          name="value"
+          value={option.value}
+          disabled={option.disabled}
+        >
+          <p>{option.label}</p>
+          <p>{option.subLabel}</p>
         </button>
       {/each}
     </div>
@@ -60,6 +67,10 @@
   }
   .directions button {
     min-height: 72px;
+  }
+  .directions button p + p {
+    font-size: 0.6rem;
+    font-weight: 400;
   }
   .just-right {
     background: #ffe9a8;

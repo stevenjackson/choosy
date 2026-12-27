@@ -14,11 +14,7 @@ export function unvotedFits(input: RecommendationInput): GameCandidate[] {
   return fits(input).filter((game) => !game.votes.some((vote) => vote.person === input.personId));
 }
 
-export function fits({
-  session,
-  games,
-  votes,
-}: RecommendationInput): GameCandidate[] {
+export function fits({ session, games, votes }: RecommendationInput): GameCandidate[] {
   return games
     .filter((game) => fitsSetup(game, session))
     .map((game) => ({ ...game, votes: votes.filter((vote) => vote.game === game.id) }));

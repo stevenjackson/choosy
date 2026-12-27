@@ -18,7 +18,7 @@ export type PlaytimeOption = 'shorter' | 'longer';
 
 export type FactPrompt =
   | { fact: 'playtime'; value: number; options: FactDirection<PlaytimeOption>[] }
-  | { fact: 'format'; value: Format; options: Format[] };
+  | { fact: 'format'; value: Format; options: FactDirection<Format>[] };
 
 export type FactName = FactPrompt['fact'];
 
@@ -59,12 +59,12 @@ export function availableOptions(
   const own = bucketOf(fact, game);
   const options: FactDirection<PlaytimeOption>[] = [];
   for (const { value, direction } of optionsOf(fact)) {
-    const inDirection = (game: GameSummary) => Math.sign(bucketOf(fact, game) - own) === direction;
-    const left = candidates.filter(
-      (game) => inDirection(game) && !game.votes.some((vote) => vote.person === personId)
-    ).length;
-    if (left > 0)
-      options.push({ value, direction, fits: candidates.filter(inDirection).length, left });
+    const inDirection = (game: GameCandidate) =>
+      Math.sign(bucketOf(fact, game) - own) === direction;
+    const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
+    const fits = candidates.filter(inDirection);
+    const left = fits.filter(notVoted);
+    options.push({ value, direction, fits: fits.length, left: left.length });
   }
   return options;
 }

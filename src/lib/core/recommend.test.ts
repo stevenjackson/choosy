@@ -234,13 +234,29 @@ describe('factsFor', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
     expect(factsFor(shown, input(games))).toEqual([
-      { fact: 'playtime', value: 40, options: [{ value: 'longer', direction: 1, fits: 1, left: 1 }] }
+      {
+        fact: 'playtime',
+        value: 40,
+        options: [
+          { value: 'shorter', direction: -1, fits: 0, left: 0 },
+          { value: 'longer', direction: 1, fits: 1, left: 1 }
+        ]
+      }
     ]);
   });
 
-  it('keeps the playtime fact with no options when no remaining game is in another bucket', () => {
+  it('keeps the playtime fact with zero-fit options when no game is in another bucket', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
-    expect(factsFor(shown, input(games))).toEqual([{ fact: 'playtime', value: 40, options: [] }]);
+    expect(factsFor(shown, input(games))).toEqual([
+      {
+        fact: 'playtime',
+        value: 40,
+        options: [
+          { value: 'shorter', direction: -1, fits: 0, left: 0 },
+          { value: 'longer', direction: 1, fits: 0, left: 0 }
+        ]
+      }
+    ]);
   });
 });

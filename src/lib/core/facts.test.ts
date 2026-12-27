@@ -42,12 +42,17 @@ describe('availableOptions', () => {
     const shorter = candidate({ id: 4, minMinutes: 10, maxMinutes: 30 }); // bucket 20
 
     expect(availableOptions('playtime', picked, [sameBucket, longer], PERSON)).toEqual([
+      { value: 'shorter', direction: -1, fits: 0, left: 0 },
       { value: 'longer', direction: 1, fits: 1, left: 1 }
     ]);
     expect(availableOptions('playtime', picked, [sameBucket, shorter], PERSON)).toEqual([
-      { value: 'shorter', direction: -1, fits: 1, left: 1 }
+      { value: 'shorter', direction: -1, fits: 1, left: 1 },
+      { value: 'longer', direction: 1, fits: 0, left: 0 }
     ]);
-    expect(availableOptions('playtime', picked, [sameBucket], PERSON)).toEqual([]);
+    expect(availableOptions('playtime', picked, [sameBucket], PERSON)).toEqual([
+      { value: 'shorter', direction: -1, fits: 0, left: 0 },
+      { value: 'longer', direction: 1, fits: 0, left: 0 }
+    ]);
   });
 
   it('counts voted games in fits but only unvoted games in left', () => {
@@ -56,6 +61,7 @@ describe('availableOptions', () => {
     const unvotedLonger = candidate({ id: 3, minMinutes: 50, maxMinutes: 70 }); // bucket 60, not voted on
 
     expect(availableOptions('playtime', picked, [votedLonger, unvotedLonger], PERSON)).toEqual([
+      { value: 'shorter', direction: -1, fits: 0, left: 0 },
       { value: 'longer', direction: 1, fits: 2, left: 1 }
     ]);
   });
@@ -65,6 +71,7 @@ describe('availableOptions', () => {
     const othersVote = candidate({ id: 2, minMinutes: 50, maxMinutes: 70 }, ['someone-else']); // bucket 60
 
     expect(availableOptions('playtime', picked, [othersVote], PERSON)).toEqual([
+      { value: 'shorter', direction: -1, fits: 0, left: 0 },
       { value: 'longer', direction: 1, fits: 1, left: 1 }
     ]);
   });
