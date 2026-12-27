@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { availableOptions, playtimeBucket } from './facts';
+import { playtimeBucket } from './traits/playtime';
+import { availableOptions } from './recommend';
 import type { GameCandidate, GameSummary } from './game';
 
 const game = (overrides: Partial<GameSummary>): GameSummary => ({

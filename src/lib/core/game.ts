@@ -1,4 +1,4 @@
-import type { FactName, TeamMode } from './facts';
+import type { TeamMode, TraitName } from './traits';
 
 export type GameSummary = {
   id: number;
@@ -15,7 +15,7 @@ export type Vote = {
   person: string;
   game: number;
   // Null for a yes/no vote on the game; set to the fact name for an answer about one of its facts.
-  fact: FactName | null;
+  fact: TraitName | null;
   value: string;
   // When the vote was recorded.
   time: Date;

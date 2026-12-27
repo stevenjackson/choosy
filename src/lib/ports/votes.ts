@@ -1,5 +1,5 @@
 import type { Vote } from '#lib/core/game';
-import type { FactName } from '#lib/core/facts';
+import type { TraitName } from '#lib/core/traits';
 
 export type Choice = 'yes' | 'no';
 
@@ -14,7 +14,7 @@ export type PreferenceInput = {
   session: string;
   person: string;
   game: number;
-  fact: FactName;
+  fact: TraitName;
   value: string;
 };
 

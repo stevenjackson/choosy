@@ -1,4 +1,5 @@
 import type { GameSummary } from './game';
+import { estimatedMinutes, TIME_OPTIONS } from './traits/playtime';
 
 // What the group says it has before any game is picked. Player count and time are hard limits.
 export type Setup = {
@@ -8,8 +9,6 @@ export type Setup = {
 
 export const PLAYER_MIN = 1;
 export const PLAYER_MAX = 8;
-// The last option means "4+ hours": no upper limit on play time.
-export const TIME_OPTIONS = [15, 20, 30, 45, 60, 90, 120, 180, 240] as const;
 const OPEN_ENDED_MINUTES = 240;
 
 export const DEFAULT_SETUP: Setup = { players: 4, minutes: 60 };
@@ -25,12 +24,6 @@ export function parseSetup(raw: { players?: string | null; time?: string | null 
         : DEFAULT_SETUP.players,
     minutes: (TIME_OPTIONS as readonly number[]).includes(minutes) ? minutes : DEFAULT_SETUP.minutes
   };
-}
-
-// Our one estimate of how long a game takes: halfway between its published min and max.
-// Published times are only a guide, so anything between them is fair; the midpoint is the default.
-export function estimatedMinutes(game: GameSummary): number {
-  return (game.minMinutes + game.maxMinutes) / 2;
 }
 
 // A game fits when the player count is in its range and its estimated time fits the time we have.

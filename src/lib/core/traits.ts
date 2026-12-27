@@ -1,5 +1,13 @@
+import type { GameSummary } from './game';
+import type { PlaytimeOption } from './traits/playtime';
+
+
+
 export const TRAITS = {
-  // A game with a different team mode misses by missPenalty steps. A game with none set misses by half that.
+  playtime: {
+    kind: 'playtime',
+    value: ['shorter', 'longer']
+  },
   teamMode: {
     kind: 'choice',
     label: 'Team Mode',
@@ -10,16 +18,38 @@ export const TRAITS = {
   //deckBuilding: { kind: 'flag', label: 'Deck building' }
 } as const;
 
-export type ParseResult<V> = { ok: true; value: V | undefined } | { ok: false; problem: string };
 
-// Reads a raw form value for a choice trait. Blank means unset; anything else must be one of its values.
-export const parseChoice = <V extends string>(
-  raw: string,
-  trait: { label: string; values: readonly V[] }
-): ParseResult<V> => {
-  const text = raw.trim();
-  if (text === '') return { ok: true, value: undefined };
-  const match = trait.values.find((value) => value === text);
-  if (match !== undefined) return { ok: true, value: match };
-  return { ok: false, problem: `${trait.label} must be one of the listed choices.` };
+
+// A direction offered for a fact
+// fits counts games that fit the session.
+// left counts the unvoted ones.
+// direction is -1 for a lower bucket (shorter) and 1 for a higher one (longer). Choices have no order, so they leave it out.
+export type TraitDirection<V extends string = string> = {
+  value: V;
+  direction?: -1 | 1;
+  fits: number;
+  left: number;
 };
+
+export type TraitPrompt =
+  | { fact: 'playtime'; value: number; options: TraitDirection<PlaytimeOption>[] }
+  | { fact: 'teamMode'; value: TeamMode; options: TraitDirection<TeamMode>[] };
+
+export type TraitName = TraitPrompt['fact'];
+
+// One answer a person can give about a fact. matches says whether a game lies in that answer.
+export type TraitOption = {
+  value: string;
+  direction?: -1 | 1;
+  matches: (game: GameSummary) => boolean;
+};
+
+export type TeamMode = 'co-op' | 'free-for-all' | 'teams';
+
+// export const promptFor(game: GameSummary, trait: keyof TRAITS) {
+//   return {
+//    fact: trait,
+//    value: game[trait],
+//    options: availableOptions<>('teamMode', game, pool, input.personId)
+//   }
+// }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { countFitting, estimatedMinutes, fitsSetup, parseSetup, timeLabel } from './setup';
+import { countFitting, fitsSetup, parseSetup, timeLabel } from './setup';
+import { estimatedMinutes } from './traits/playtime';
 import type { GameSummary } from './game';
 
 const game = (overrides: Partial<GameSummary>): GameSummary => ({

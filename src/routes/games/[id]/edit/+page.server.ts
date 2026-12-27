@@ -2,7 +2,8 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { gameCatalog } from '#lib/wiring.server';
 import { changedTraits } from '#lib/core/game-changes';
 import type { GameSummary } from '#lib/core/game';
-import { TRAITS, parseChoice } from '#lib/core/traits';
+import { TRAITS } from '#lib/core/traits';
+import { parseChoice } from '#lib/core/traits/choice';
 import type { Actions, PageServerLoad } from './$types';
 
 // Finds one game in the catalog, or 404s.

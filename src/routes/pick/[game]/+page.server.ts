@@ -2,7 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import { traitsFor } from '#lib/core/recommend';
 import type { Choice } from '#lib/ports/votes';
-import type { FactName } from '#lib/core/facts';
+import type { TraitName } from '#lib/core/traits';
 import type { Actions, PageServerLoad } from './$types';
 
 // Shows one game. The fact being answered comes from the URL (?fact=playtime), so opening it keeps the same game.
@@ -49,7 +49,7 @@ export const actions: Actions = {
       session: session.id,
       person: event.locals.personId,
       game,
-      fact: form.get('fact') as FactName,
+      fact: form.get('fact') as TraitName,
       value
     });
     redirect(303, value === 'just-right' ? `/pick/${game}` : '/pick');

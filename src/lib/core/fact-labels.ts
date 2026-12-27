@@ -1,4 +1,4 @@
-import type { FactPrompt, TeamMode } from './facts';
+import type { TeamMode, TraitPrompt } from './traits';
 import { timeLabel } from './setup';
 
 export type FactLabels = {
@@ -19,7 +19,7 @@ const TEAM_MODE_LABELS: Record<TeamMode, string> = {
   'free-for-all': 'Free-for-all'
 };
 
-export function factLabels(fact: FactPrompt): FactLabels {
+export function factLabels(fact: TraitPrompt): FactLabels {
   switch (fact.fact) {
     case 'playtime':
       return {
