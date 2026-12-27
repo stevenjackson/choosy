@@ -22,8 +22,8 @@ describe('changedTraits', () => {
     const original = game({});
     const updated = game({ maxPlayers: 6, maxMinutes: 90 });
     expect(changedTraits(original, updated)).toEqual([
-      { trait: 'max_players', value: '6' },
-      { trait: 'max_minutes', value: '90' }
+      { trait: 'maxPlayers', value: '6' },
+      { trait: 'maxMinutes', value: '90' }
     ]);
   });
 
@@ -43,9 +43,9 @@ describe('changedTraits', () => {
     });
     expect(changedTraits(game({}), updated).map((change) => change.trait)).toEqual([
       'name',
-      'min_players',
-      'min_minutes',
-      'max_minutes'
+      'minPlayers',
+      'minMinutes',
+      'maxMinutes'
     ]);
   });
 

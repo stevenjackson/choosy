@@ -55,6 +55,10 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
   };
 };
 
+// The game_traits key for a field: camelCase to snake_case, e.g. minPlayers -> min_players.
+const traitKey = (field: string): string =>
+  field.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+
 // D1 is the real catalog. Local dev and e2e use the same adapter against the local D1 copy.
 export const d1GameCatalog = (db: D1Database): GameCatalog => ({
   // Every game as the app uses it: imported rows with our traits applied.
@@ -71,6 +75,8 @@ export const d1GameCatalog = (db: D1Database): GameCatalog => ({
       `INSERT INTO game_traits (game, trait, value) VALUES (?, ?, ?)
        ON CONFLICT (game, trait) DO UPDATE SET value = excluded.value`
     );
-    await db.batch(changes.map(({ trait, value }: TraitChange) => upsert.bind(game, trait, value)));
+    await db.batch(
+      changes.map(({ trait, value }: TraitChange) => upsert.bind(game, traitKey(trait), value))
+    );
   }
 });
