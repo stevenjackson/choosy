@@ -1,10 +1,6 @@
-import type { GameSummary } from './game';
+export const TRAITS = {
+  format: { kind: 'choice', label: 'Format', values: ['co-op', 'teams', 'free-for-all'] },
+  //meanness: { kind: 'scale', label: 'Meanness', values: ['gentle', 'mild', 'pointed', 'mean', 'brutal'] },
+  //deckBuilding: { kind: 'flag', label: 'Deck building' }
+} as const;
 
-// The editable fields, in the order they're reported. Trait names match the game_traits rows.
-export const EDITABLE_TRAITS = [
-  { trait: 'name', field: 'name' },
-  { trait: 'min_players', field: 'minPlayers' },
-  { trait: 'max_players', field: 'maxPlayers' },
-  { trait: 'min_minutes', field: 'minMinutes' },
-  { trait: 'max_minutes', field: 'maxMinutes' }
-] as const satisfies readonly { trait: string; field: keyof GameSummary }[];

@@ -7,9 +7,10 @@ export type TraitChange = { trait: TraitName; value: string };
 
 // Lists the traits whose value differs between the original game and the edited one.
 // Only those need an upsert; unchanged fields are left out, so they keep following the import.
+// Undefined means nobody has set it, so there's nothing to save. A trait can be changed but not cleared.
 export function changedTraits(original: GameSummary, updated: GameSummary): TraitChange[] {
   return (Object.keys(updated) as (keyof GameSummary)[])
     .filter((field): field is TraitName => field !== 'id')
-    .filter((field) => original[field] !== updated[field])
+    .filter((field) => updated[field] !== undefined && original[field] !== updated[field])
     .map((field) => ({ trait: field, value: String(updated[field]) }));
 }

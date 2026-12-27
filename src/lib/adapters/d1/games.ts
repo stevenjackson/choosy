@@ -1,5 +1,6 @@
 import type { GameSummary } from '#lib/core/game';
 import type { TraitChange } from '#lib/core/game-changes';
+import { TRAITS } from '#lib/core/traits';
 import type { GameCatalog } from '#lib/ports/games';
 
 type GameRow = {
@@ -51,7 +52,8 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
     minPlayers: number('min_players', row.min_players),
     maxPlayers: number('max_players', row.max_players),
     minMinutes: number('min_minutes', row.min_minutes),
-    maxMinutes: number('max_minutes', row.max_minutes)
+    maxMinutes: number('max_minutes', row.max_minutes),
+    format: TRAITS.format.values.find((value) => value === own?.get('format'))
   };
 };
 

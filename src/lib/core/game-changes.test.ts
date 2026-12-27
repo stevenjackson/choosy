@@ -33,6 +33,16 @@ describe('changedTraits', () => {
     ]);
   });
 
+  it('reports a format set for the first time', () => {
+    expect(changedTraits(game({}), game({ format: 'co-op' }))).toEqual([
+      { trait: 'format', value: 'co-op' }
+    ]);
+  });
+
+  it("ignores a format that isn't set", () => {
+    expect(changedTraits(game({ format: 'co-op' }), game({ format: undefined }))).toEqual([]);
+  });
+
   it('reports every trait in a fixed order when all changed', () => {
     const updated = game({
       name: 'Root',
