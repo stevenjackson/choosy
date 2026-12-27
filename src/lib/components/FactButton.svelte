@@ -24,6 +24,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.3125rem;
+    text-align: center;
   }
   .value {
     font-size: 0.9375rem;

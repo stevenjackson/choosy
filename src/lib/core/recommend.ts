@@ -1,5 +1,12 @@
 import type { GameCandidate, GameSummary, Vote } from './game';
-import { availableOptions, optionsOf, playtimeBucket, type FactPrompt } from './facts';
+import {
+  availableOptions,
+  optionsOf,
+  playtimeBucket,
+  type FactPrompt,
+  type PlaytimeOption,
+  type TeamMode
+} from './facts';
 import { estimatedMinutes, fitsSetup, TIME_OPTIONS, type Setup } from './setup';
 
 export type RecommendationInput = {
@@ -22,8 +29,23 @@ export function fits({ session, games, votes }: RecommendationInput): GameCandid
 
 // The facts to ask about a game. Options come from the pool, so a direction is only offered when a game in it lies that way.
 export function factsFor(game: GameSummary, input: RecommendationInput): FactPrompt[] {
-  const options = availableOptions('playtime', game, fits(input), input.personId);
-  return [{ fact: 'playtime', value: estimatedMinutes(game), options }];
+  const pool = fits(input);
+  const facts: FactPrompt[] = [
+    {
+      fact: 'playtime',
+      value: estimatedMinutes(game),
+      options: availableOptions<PlaytimeOption>('playtime', game, pool, input.personId)
+    }
+  ];
+  // Team mode only when the game has one set.
+  if (game.teamMode) {
+    facts.push({
+      fact: 'teamMode',
+      value: game.teamMode,
+      options: availableOptions<TeamMode>('teamMode', game, pool, input.personId)
+    });
+  }
+  return facts;
 }
 
 // How many setup time steps a game misses one playtime answer by. 0 means it does what the answer asked.
@@ -37,8 +59,8 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
   const c = options.indexOf(playtimeBucket(candidate));
   const s = options.indexOf(playtimeBucket(said));
   if (vote.value === 'just-right') return Math.abs(c - s);
-  const move = optionsOf('playtime').find((option) => option.value === vote.value);
-  if (!move) return 0;
+  const move = optionsOf('playtime', candidate).find((option) => option.value === vote.value);
+  if (move?.direction === undefined) return 0;
   return Math.max(0, move.direction * (s - c) + 1);
 }
 
