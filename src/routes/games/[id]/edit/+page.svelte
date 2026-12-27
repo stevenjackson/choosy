@@ -1,5 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import ChoicePicker from '#lib/components/ChoicePicker.svelte';
+  import { TRAITS } from '#lib/core/traits';
   import type { PageProps } from './$types';
 
   const { data, form }: PageProps = $props();
@@ -45,6 +47,9 @@
         <input type="number" name="maxMinutes" min="0" value={data.game.maxMinutes} />
       </label>
     </div>
+
+    <ChoicePicker name="format" trait={TRAITS.format} selected={data.game.format} />
+
     <button type="submit" class="save">Save</button>
   </form>
 </main>

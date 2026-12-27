@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { gameCatalog } from '#lib/wiring.server';
 import { changedTraits } from '#lib/core/game-changes';
 import type { GameSummary } from '#lib/core/game';
+import { TRAITS, parseChoice } from '#lib/core/traits';
 import type { Actions, PageServerLoad } from './$types';
 
 // Finds one game in the catalog, or 404s.
@@ -12,18 +13,37 @@ const findGame = async (id: string): Promise<GameSummary> => {
   return game;
 };
 
-// The first problem with an edited game, as a message for the form, or null when it's valid.
-const validationProblem = (game: GameSummary): string | null => {
-  if (!game.name) return 'Name is required.';
+// A text form field, trimmed. Files and missing fields read as blank.
+const parseString = (value: FormDataEntryValue | null): string =>
+  typeof value === 'string' ? value.trim() : '';
+
+type EditResult = { ok: true; game: GameSummary } | { ok: false; problem: string };
+
+// Reads the submitted edit form into a full game, or the first problem with it as a message for the form.
+const readEdit = (id: number, form: FormData): EditResult => {
+  const name = parseString(form.get('name'));
+  if (!name) return { ok: false, problem: 'Name is required.' };
+
+  const game = {
+    id,
+    name,
+    minPlayers: Number(form.get('minPlayers')),
+    maxPlayers: Number(form.get('maxPlayers')),
+    minMinutes: Number(form.get('minMinutes')),
+    maxMinutes: Number(form.get('maxMinutes'))
+  };
 
   const numbers = [game.minPlayers, game.maxPlayers, game.minMinutes, game.maxMinutes];
   if (numbers.some((value) => !Number.isInteger(value) || value < 0)) {
-    return 'Players and minutes must be whole numbers.';
+    return { ok: false, problem: 'Players and minutes must be whole numbers.' };
   }
   if (game.minPlayers > game.maxPlayers || game.minMinutes > game.maxMinutes) {
-    return 'Minimums cannot be more than maximums.';
+    return { ok: false, problem: 'Minimums cannot be more than maximums.' };
   }
-  return null;
+
+  const format = parseChoice(parseString(form.get('format')), TRAITS.format);
+  if (!format.ok) return { ok: false, problem: format.problem };
+  return { ok: true, game: { ...game, format: format.value } };
 };
 
 export const load: PageServerLoad = async ({ params }) => {
@@ -35,21 +55,11 @@ export const actions: Actions = {
   default: async ({ params, request }) => {
     const original = await findGame(params.id);
     const form = await request.formData();
-    const rawName = form.get('name');
 
-    const updated: GameSummary = {
-      id: original.id,
-      name: typeof rawName === 'string' ? rawName.trim() : '',
-      minPlayers: Number(form.get('minPlayers')),
-      maxPlayers: Number(form.get('maxPlayers')),
-      minMinutes: Number(form.get('minMinutes')),
-      maxMinutes: Number(form.get('maxMinutes'))
-    };
+    const result = readEdit(original.id, form);
+    if (!result.ok) return fail(400, { message: result.problem });
 
-    const problem = validationProblem(updated);
-    if (problem) return fail(400, { message: problem });
-
-    await gameCatalog().saveTraits(original.id, changedTraits(original, updated));
+    await gameCatalog().saveTraits(original.id, changedTraits(original, result.game));
     redirect(303, '/games');
   }
 };
