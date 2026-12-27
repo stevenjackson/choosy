@@ -33,14 +33,14 @@ describe('changedTraits', () => {
     ]);
   });
 
-  it('reports a format set for the first time', () => {
-    expect(changedTraits(game({}), game({ format: 'co-op' }))).toEqual([
-      { trait: 'format', value: 'co-op' }
+  it('reports a team mode set for the first time', () => {
+    expect(changedTraits(game({}), game({ teamMode: 'co-op' }))).toEqual([
+      { trait: 'teamMode', value: 'co-op' }
     ]);
   });
 
-  it("ignores a format that isn't set", () => {
-    expect(changedTraits(game({ format: 'co-op' }), game({ format: undefined }))).toEqual([]);
+  it("ignores a team mode that isn't set", () => {
+    expect(changedTraits(game({ teamMode: 'co-op' }), game({ teamMode: undefined }))).toEqual([]);
   });
 
   it('reports every trait in a fixed order when all changed', () => {

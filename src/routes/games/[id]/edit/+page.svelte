@@ -48,7 +48,7 @@
       </label>
     </div>
 
-    <ChoicePicker name="format" trait={TRAITS.format} selected={data.game.format} />
+    <ChoicePicker name="teamMode" trait={TRAITS.teamMode} selected={data.game.teamMode} />
 
     <button type="submit" class="save">Save</button>
   </form>

@@ -111,7 +111,7 @@ migrations/
     | { fact: 'length'; value: 'shorter' | 'longer' | 'just right' }
     | { fact: 'complexity'; value: 'simpler' | 'deeper' | 'just right' }
     | { fact: 'meanness'; value: 'nicer' | 'meaner' | 'just right' }
-    | { fact: 'format'; value: 'work together' | 'in teams' | 'free-for-all' | 'just right' }
+    | { fact: 'teamMode'; value: 'work together' | 'in teams' | 'free-for-all' | 'just right' }
     | { fact: 'deck building'; value: 'yes' | 'no' | 'just right' }
   );
   ```

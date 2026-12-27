@@ -1,4 +1,4 @@
-import type { FactPrompt, Format } from './facts';
+import type { FactPrompt, TeamMode } from './facts';
 import { timeLabel } from './setup';
 
 export type FactLabels = {
@@ -13,17 +13,13 @@ const PLAYTIME_LABELS: Record<'shorter' | 'longer', string> = {
   longer: 'Longer'
 };
 
-const FORMAT_LABELS: Record<Format, string> = {
+const TEAM_MODE_LABELS: Record<TeamMode, string> = {
   'co-op': 'Work together',
   teams: 'In teams',
   'free-for-all': 'Free-for-all'
 };
 
 export function factLabels(fact: FactPrompt): FactLabels {
-  return labelsFor(fact);
-}
-
-function labelsFor(fact: FactPrompt): FactLabels {
   switch (fact.fact) {
     case 'playtime':
       return {
@@ -35,11 +31,11 @@ function labelsFor(fact: FactPrompt): FactLabels {
           ...directionStatus(o)
         }))
       };
-    case 'format':
+    case 'teamMode':
       return {
-        value: FORMAT_LABELS[fact.value],
+        value: TEAM_MODE_LABELS[fact.value],
         prompt: 'Another way?',
-        options: fact.options.map((o) => ({ value: o.value, label: FORMAT_LABELS[o.value] }))
+        options: fact.options.map((o) => ({ value: o.value, label: TEAM_MODE_LABELS[o.value] }))
       };
   }
 }

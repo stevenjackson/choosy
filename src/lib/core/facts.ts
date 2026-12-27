@@ -1,7 +1,7 @@
 import type { GameCandidate, GameSummary } from './game';
 import { estimatedMinutes, TIME_OPTIONS } from './setup';
 
-export type Format = 'co-op' | 'free-for-all' | 'teams';
+export type TeamMode = 'co-op' | 'free-for-all' | 'teams';
 
 // A direction offered for a fact
 // fits counts games that fit the session.
@@ -18,7 +18,7 @@ export type PlaytimeOption = 'shorter' | 'longer';
 
 export type FactPrompt =
   | { fact: 'playtime'; value: number; options: FactDirection<PlaytimeOption>[] }
-  | { fact: 'format'; value: Format; options: FactDirection<Format>[] };
+  | { fact: 'teamMode'; value: TeamMode; options: FactDirection<TeamMode>[] };
 
 export type FactName = FactPrompt['fact'];
 
@@ -32,8 +32,8 @@ function bucketOf(fact: FactName, game: GameSummary): number {
   switch (fact) {
     case 'playtime':
       return playtimeBucket(game);
-    case 'format':
-      throw new Error('format has no buckets yet');
+    case 'teamMode':
+      throw new Error('teamMode has no buckets yet');
   }
 }
 
@@ -44,8 +44,8 @@ export function optionsOf(fact: FactName): { value: PlaytimeOption; direction: -
         { value: 'shorter', direction: -1 },
         { value: 'longer', direction: 1 }
       ];
-    case 'format':
-      throw new Error('format has no directions yet');
+    case 'teamMode':
+      throw new Error('teamMode has no directions yet');
   }
 }
 

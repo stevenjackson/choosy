@@ -41,9 +41,9 @@ const readEdit = (id: number, form: FormData): EditResult => {
     return { ok: false, problem: 'Minimums cannot be more than maximums.' };
   }
 
-  const format = parseChoice(parseString(form.get('format')), TRAITS.format);
-  if (!format.ok) return { ok: false, problem: format.problem };
-  return { ok: true, game: { ...game, format: format.value } };
+  const teamMode = parseChoice(parseString(form.get('teamMode')), TRAITS.teamMode);
+  if (!teamMode.ok) return { ok: false, problem: teamMode.problem };
+  return { ok: true, game: { ...game, teamMode: teamMode.value } };
 };
 
 export const load: PageServerLoad = async ({ params }) => {

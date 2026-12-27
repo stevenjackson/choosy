@@ -1,4 +1,4 @@
-import type { FactName, Format } from './facts';
+import type { FactName, TeamMode } from './facts';
 
 export type GameSummary = {
   id: number;
@@ -7,7 +7,7 @@ export type GameSummary = {
   maxPlayers: number;
   minMinutes: number;
   maxMinutes: number;
-  format?: Format;
+  teamMode?: TeamMode;
 };
 
 export type Vote = {

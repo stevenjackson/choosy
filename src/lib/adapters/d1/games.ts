@@ -53,7 +53,7 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
     maxPlayers: number('max_players', row.max_players),
     minMinutes: number('min_minutes', row.min_minutes),
     maxMinutes: number('max_minutes', row.max_minutes),
-    format: TRAITS.format.values.find((value) => value === own?.get('format'))
+    teamMode: TRAITS.teamMode.values.find((value) => value === own?.get('team_mode'))
   };
 };
 
