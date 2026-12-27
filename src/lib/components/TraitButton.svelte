@@ -1,18 +1,18 @@
 <script lang="ts">
-  // One fact on a card: its current value, with a prompt underneath. A link, so it opens the answers without JavaScript.
+  // One trait on a card: its current value, with a prompt underneath. A link, so it opens the answers without JavaScript.
   import type { ResolvedPathname } from '$app/types';
 
   const { value, prompt, href }: { value: string; prompt: string; href: ResolvedPathname } =
     $props();
 </script>
 
-<a class="fact" {href}>
+<a class="trait" {href}>
   <span class="value">{value}</span>
   <span class="prompt">{prompt}</span>
 </a>
 
 <style>
-  .fact {
+  .trait {
     min-height: 72px;
     padding: 0.25rem;
     border-radius: 18px;

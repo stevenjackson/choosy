@@ -1,7 +1,7 @@
 <script lang="ts">
   import Cover from '#lib/components/Cover.svelte';
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
-  import FactButton from '#lib/components/FactButton.svelte';
+  import TraitButton from '#lib/components/TraitButton.svelte';
   import { timeLabel } from '#lib/core/setup';
   import { factLabels } from '#lib/core/fact-labels';
   import { resolve } from '$app/paths';
@@ -46,7 +46,7 @@
       <p class="hint">Tap a fact to change it</p>
       <div class="traits">
         {#each labelled as { name, labels } (name)}
-          <FactButton
+          <TraitButton
             value={labels.value}
             prompt={labels.prompt}
             href={resolve(`/pick/[game]?trait=${name}`, { game: String(data.game.id) })}
