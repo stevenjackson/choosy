@@ -2,20 +2,21 @@ import type { GameSummary } from '#lib/core/game';
 
 // The answers about a game's choice trait: every value but the game's own. matches says whether a game has that value.
 export function choiceOptions(
-  self: { field: keyof GameSummary; values: readonly string[] },
+  key: keyof GameSummary,
+  trait: { values: readonly string[] },
   game: GameSummary
 ) {
-  return self.values
-    .filter((value) => value !== game[self.field])
+  return trait.values
+    .filter((value) => value !== game[key])
     .map((value) => ({
       value,
-      matches: (other: GameSummary) => other[self.field] === value
+      matches: (other: GameSummary) => other[key] === value
     }));
 }
 
 // The label for a choice trait's value: the label its own config gives that answer.
-export const choiceValueLabel = (self: { labels: Record<string, string> }, value: string): string =>
-  self.labels[value];
+export const choiceValueLabel = (trait: { labels: Record<string, string> }, value: string): string =>
+  trait.labels[value];
 
 export type ParseResult<V> = { ok: true; value: V | undefined } | { ok: false; problem: string };
 

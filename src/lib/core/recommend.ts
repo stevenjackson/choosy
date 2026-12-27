@@ -1,6 +1,6 @@
 import type { GameCandidate, GameSummary, Vote } from './game';
 import { fitsSetup, type Setup } from './setup';
-import { TRAITS, traitOptions, type TraitName, type TraitPrompt } from './traits';
+import { gameTraits, TRAITS, alternateOptions, type TraitPrompt } from './traits';
 import { playtimeBucket, TIME_OPTIONS } from './traits/playtime';
 
 export type RecommendationInput = {
@@ -21,20 +21,16 @@ export function fits({ session, games, votes }: RecommendationInput): GameCandid
     .map((game) => ({ ...game, votes: votes.filter((vote) => vote.game === game.id) }));
 }
 
-// maybe should own, certainly should delegate
+// TODO recommendedTraitsFor to keep list at 3ish
 export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
   const pool = fits(input);
-  const traits: TraitPrompt[] = [];
   const notVoted = (candidate: GameCandidate) =>
     !candidate.votes.some((vote) => vote.person === input.personId);
 
-  for (const trait of Object.keys(TRAITS) as TraitName[]) {
-    const value = TRAITS[trait].gameValue(game);
-    // A trait only applies to a game that has a value for it, e.g. team mode when one is set.
-    if (value === undefined) continue;
+  const traits: TraitPrompt[] = [];
+  for (const { trait, value } of gameTraits(game)) {
     // How many games each offered answer would move toward, and how many of those are unvoted.
-
-    const options = traitOptions(trait, game).map(({ value: answer, matches }) => {
+    const options = alternateOptions(trait, game).map(({ value: answer, matches }) => {
       const fitting = pool.filter(matches);
       const left = fitting.filter(notVoted);
       return { value: answer, fits: fitting.length, left: left.length };
@@ -79,7 +75,6 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
     .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
-//should OWN
 // How far a game misses all of this person's trait answers, added up across every trait.
 function totalMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
   return mine.reduce(
@@ -88,7 +83,6 @@ function totalMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): 
   );
 }
 
-//should OWN
 // Every game this person could be shown next, best tier first. Games in the same tier are equally good.
 // Missing the latest vote by less always wins; the total miss across all their votes breaks ties.
 export function recommendationTiers(input: RecommendationInput): GameCandidate[][] {
@@ -110,7 +104,6 @@ export function recommendationTiers(input: RecommendationInput): GameCandidate[]
   return [...tiers.values()];
 }
 
-//should OWN
 // Picks at random from the best tier. Null once this person has voted on every game that fits.
 export function makeRecommendation(
   input: RecommendationInput,

@@ -8,18 +8,15 @@ export const TRAITS = {
     values: ['shorter', 'longer'],
     prompt: 'Shorter, longer?',
     labels: { shorter: 'Shorter', longer: 'Longer' },
-    gameValue: estimatedMinutes,
     valueLabel: playtimeValueLabel
   },
   teamMode: {
     kind: 'choice',
-    field: 'teamMode',
     label: 'Team Mode',
     values: ['co-op', 'teams', 'free-for-all'],
     missPenalty: 2,
     prompt: 'Another way?',
     labels: { 'co-op': 'Work together', teams: 'In teams', 'free-for-all': 'Free-for-all' },
-    gameValue: (game: GameSummary) => game.teamMode,
     valueLabel(value: string) {
       return choiceValueLabel(this, value);
     }
@@ -46,6 +43,10 @@ type AnswerOf<K extends TraitName> = (typeof TRAITS)[K]['values'][number];
 type ValueOf<K extends TraitName> = (typeof TRAITS)[K] extends { kind: 'playtime' }
   ? number
   : AnswerOf<K>;
+
+export type TraitValue = {
+  [K in TraitName]: { trait: K; value: ValueOf<K> };
+}[TraitName];
 
 export type TraitPrompt = {
   [K in TraitName]: { trait: K; value: ValueOf<K>; options: TraitOptionFit[] };
@@ -80,13 +81,30 @@ type TraitMatcher = {
 
 export type TeamMode = AnswerOf<'teamMode'>;
 
-// The answers that can be given about a trait of this game, read from its TRAITS entry.
-export function traitOptions(trait: TraitName, game: GameSummary): TraitMatcher[] {
-  const config = TRAITS[trait];
-  switch (config.kind) {
+
+// The traits this game has a value for, with that value.
+export function gameTraits(game: GameSummary): TraitValue[] {
+  const found: TraitValue[] = [];
+  for (const trait of Object.keys(TRAITS) as TraitName[]) {
+    if (trait === 'playtime') {
+      found.push({ trait: 'playtime', value: estimatedMinutes(game) });
+    } else {
+      const value = game[trait];
+      if (value === undefined) continue;
+      found.push({ trait, value } as TraitValue);
+    }
+  }
+  return found;
+}
+
+// Alternate options for this trait (those that don't match the game)
+export function alternateOptions(traitName: TraitName, game: GameSummary): TraitMatcher[] {
+  const trait = TRAITS[traitName];
+  switch (trait.kind) {
     case 'playtime':
       return playtimeOptions(game);
     case 'choice':
-      return choiceOptions(config, game);
+      if(traitName == 'playtime') throw new Error("inconceivable");
+      return choiceOptions(traitName, trait, game);
   }
 }
