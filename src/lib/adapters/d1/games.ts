@@ -1,4 +1,5 @@
 import type { GameSummary } from '#lib/core/game';
+import type { TraitChange } from '#lib/core/game-changes';
 import type { GameCatalog } from '#lib/ports/games';
 
 type GameRow = {
@@ -28,5 +29,16 @@ export const d1GameCatalog = (db: D1Database): GameCatalog => ({
       minMinutes: row.min_minutes,
       maxMinutes: row.max_minutes
     }));
+  },
+
+  // Upserts each trait in one batch, so either every change lands or none do.
+  async saveTraits(game, changes) {
+    if (changes.length === 0) return;
+
+    const upsert = db.prepare(
+      `INSERT INTO game_traits (game, trait, value) VALUES (?, ?, ?)
+       ON CONFLICT (game, trait) DO UPDATE SET value = excluded.value`
+    );
+    await db.batch(changes.map(({ trait, value }: TraitChange) => upsert.bind(game, trait, value)));
   }
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
@@ -23,7 +24,7 @@
       {#each data.games as game (game.id)}
         <tr>
           <td>
-            <a href="/games/{game.id}/edit">{game.name}</a>
+            <a href={resolve('/games/[id]/edit', { id: String(game.id) })}>{game.name}</a>
           </td>
           <td>{game.minPlayers}–{game.maxPlayers}</td>
           <td>{game.minMinutes}–{game.maxMinutes}</td>

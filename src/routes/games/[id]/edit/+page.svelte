@@ -2,7 +2,7 @@
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
-  const { data }: PageProps = $props();
+  const { data, form }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +14,11 @@
 
   <h1>{data.game.name}</h1>
 
-  <form class="fields">
+  <form class="fields" method="POST">
+    {#if form?.message}
+      <p class="error">{form.message}</p>
+    {/if}
+
     <label>
       Name
       <input type="text" name="name" value={data.game.name} />
@@ -41,6 +45,7 @@
         <input type="number" name="maxMinutes" min="0" value={data.game.maxMinutes} />
       </label>
     </div>
+    <button type="submit" class="save">Save</button>
   </form>
 </main>
 
@@ -94,5 +99,22 @@
   .row {
     display: flex;
     gap: 0.75rem;
+  }
+  .error {
+    margin: 0;
+    font-weight: 700;
+    color: #b00020;
+  }
+  .save {
+    align-self: center;
+    min-height: 56px;
+    padding: 0 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background: #1d1a2b;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
   }
 </style>
