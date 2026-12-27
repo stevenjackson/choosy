@@ -7,6 +7,7 @@ export type FactLabels = {
   options: { value: string; label: string; subLabel?: string; disabled?: boolean }[];
 };
 
+//TODO - revisit with something like "under 1 hour", "over 1 hour"
 const PLAYTIME_LABELS: Record<'shorter' | 'longer', string> = {
   shorter: 'Shorter',
   longer: 'Longer'
