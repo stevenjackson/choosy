@@ -4,7 +4,6 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.

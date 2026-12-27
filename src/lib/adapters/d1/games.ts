@@ -11,24 +11,56 @@ type GameRow = {
   max_minutes: number;
 };
 
+type TraitRow = { game: number; trait: string; value: string };
+
+// Our own values for each game: game id -> trait name -> value.
+type TraitMap = Map<number, Map<string, string>>;
+
+const loadGames = async (db: D1Database): Promise<GameRow[]> => {
+  const { results } = await db
+    .prepare(
+      `SELECT id, name, min_players, max_players, min_minutes, max_minutes
+       FROM games ORDER BY name`
+    )
+    .all<GameRow>();
+  return results;
+};
+
+// Our own trait values, grouped by game.
+const loadTraits = async (db: D1Database): Promise<TraitMap> => {
+  const { results } = await db
+    .prepare(`SELECT game, trait, value FROM game_traits`)
+    .all<TraitRow>();
+
+  const traits: TraitMap = new Map();
+  for (const { game, trait, value } of results) {
+    const perGame = traits.get(game) ?? new Map<string, string>();
+    perGame.set(trait, value);
+    traits.set(game, perGame);
+  }
+  return traits;
+};
+
+const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSummary => {
+  const number = (trait: string, imported: number): number =>
+    own?.has(trait) ? Number(own.get(trait)) : imported;
+
+  return {
+    id: row.id,
+    name: own?.get('name') ?? row.name,
+    minPlayers: number('min_players', row.min_players),
+    maxPlayers: number('max_players', row.max_players),
+    minMinutes: number('min_minutes', row.min_minutes),
+    maxMinutes: number('max_minutes', row.max_minutes)
+  };
+};
+
 // D1 is the real catalog. Local dev and e2e use the same adapter against the local D1 copy.
 export const d1GameCatalog = (db: D1Database): GameCatalog => ({
+  // Every game as the app uses it: imported rows with our traits applied.
   async listGames() {
-    const { results } = await db
-      .prepare(
-        `SELECT id, name, min_players, max_players, min_minutes, max_minutes
-         FROM games ORDER BY name`
-      )
-      .all<GameRow>();
-
-    return results.map((row): GameSummary => ({
-      id: row.id,
-      name: row.name,
-      minPlayers: row.min_players,
-      maxPlayers: row.max_players,
-      minMinutes: row.min_minutes,
-      maxMinutes: row.max_minutes
-    }));
+    const [games, traits] = await Promise.all([loadGames(db), loadTraits(db)]);
+    return games.map((row) => applyTraits(row, traits.get(row.id)));
   },
 
   // Upserts each trait in one batch, so either every change lands or none do.
