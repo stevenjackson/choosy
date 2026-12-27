@@ -41,6 +41,11 @@ export type TraitOptionFit<V extends string = string> = {
 
 export type TraitName = keyof typeof TRAITS;
 
+// The traits whose kind is 'choice'.
+export type ChoiceTraitName = {
+  [K in TraitName]: (typeof TRAITS)[K] extends { kind: 'choice' } ? K : never;
+}[TraitName];
+
 // The answers a trait offers, from its TRAITS values.
 type AnswerOf<K extends TraitName> = (typeof TRAITS)[K]['values'][number];
 
@@ -63,6 +68,25 @@ export type TraitLabels = {
   options: { value: string; label: string; fits: number; left: number }[];
 };
 
+// One answer a person can give about a trait. matches says whether a game lies in that answer.
+type TraitMatcher = {
+  value: string;
+  matches: (game: GameSummary) => boolean;
+};
+
+export type TeamMode = AnswerOf<'teamMode'>;
+
+
+function isChoiceTrait(name: TraitName): name is ChoiceTraitName {
+  return TRAITS[name].kind === 'choice';
+}
+
+// The name and config of a choice trait. Only called once the switch has said the kind is 'choice'.
+function choiceTrait(name: TraitName): { name: ChoiceTraitName; trait: (typeof TRAITS)[ChoiceTraitName] } {
+  if (!isChoiceTrait(name)) throw new Error('inconceivable');
+  return { name, trait: TRAITS[name] };
+}
+
 export function traitLabels(trait: TraitPrompt): TraitLabels {
   const config = TRAITS[trait.trait];
   const labels: Record<string, string> = config.labels;
@@ -78,13 +102,6 @@ export function traitLabels(trait: TraitPrompt): TraitLabels {
   };
 }
 
-// One answer a person can give about a trait. matches says whether a game lies in that answer.
-type TraitMatcher = {
-  value: string;
-  matches: (game: GameSummary) => boolean;
-};
-
-export type TeamMode = AnswerOf<'teamMode'>;
 
 // The traits this game has a value for, with that value.
 export function gameTraits(game: GameSummary): TraitValue[] {
@@ -107,9 +124,10 @@ export function alternateOptions(traitName: TraitName, game: GameSummary): Trait
   switch (trait.kind) {
     case 'playtime':
       return playtimeOptions(game);
-    case 'choice':
-      if (traitName == 'playtime') throw new Error('inconceivable');
-      return choiceOptions(traitName, trait, game);
+    case 'choice': {
+      const { name, trait: choice } = choiceTrait(traitName);
+      return choiceOptions(name, choice, game);
+    }
   }
 }
 
@@ -122,8 +140,9 @@ export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary
   switch (trait.kind) {
     case 'playtime':
       return calculatePlaytimeMiss(candidate, vote, games);
-    case 'choice':
-      if (traitName == 'playtime') throw new Error('inconceivable');
-      return calculateChoiceMiss(candidate, vote, traitName, TRAITS[traitName].missPenalty);
+    case 'choice': {
+      const { name, trait: choice } = choiceTrait(traitName);
+      return calculateChoiceMiss(candidate, vote, name, choice.missPenalty);
+    }
   }
 }
