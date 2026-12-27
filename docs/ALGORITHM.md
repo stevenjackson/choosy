@@ -100,7 +100,9 @@ Ten cards don't have to find one person's perfect game. They have to put the gam
 
 Player count and session time are the only hard limits. Answers about facts are softer, because the values behind them are guesses and people read them differently. They put games in order and never remove any.
 
-A game misses an answer by the number of steps it is outside it. Playtime steps are the setup time options. After Shorter on a 1 hour game:
+Every answer gives every game a **miss**, counted in steps. 0 means the game does what the answer asked. All facts use the same unit, so their misses can be added up. No fact outranks another.
+
+**Scales** have an order, like playtime. A game misses by the number of steps it is outside the answer. Playtime steps are the setup time options. After Shorter on a 1 hour game:
 
 | Game           | Misses by |
 | -------------- | --------- |
@@ -111,23 +113,50 @@ A game misses an answer by the number of steps it is outside it. Playtime steps 
 
 Just right misses by the number of steps away, in either direction. Say the Just right answer is bucket 3 of 5. Buckets 2 and 4 miss by 1, buckets 1 and 5 miss by 2. So 2 and 4 are better fits than 1 and 5.
 
+**Choices** have no order, like team mode. A game either matches or it doesn't. After Work together:
+
+| Game                     | Misses by |
+| ------------------------ | --------- |
+| Work together            | 0         |
+| No team mode set         | 1         |
+| In teams or Free-for-all | 2         |
+
+- **A different choice misses by 2,** so the wrong team mode counts as much as being 2 time steps off. This is a starting guess, hardcoded for now. Later it could be set per fact, because some choices matter more than others.
+- **A game with no value set misses by half that.** We don't know that it's wrong, so it goes between a match and a mismatch.
+- **Just right** means the value of the game it was tapped on.
+
 **1. Your last tap comes first.** If your latest vote is a fact answer, the games that miss it by the least come first:
 
 - **Shorter** prefers lower time buckets.
 - **Longer** prefers higher time buckets.
 - **Just right** prefers the same bucket, then the nearest either way.
+- **A choice** prefers games with that value, then games with none set, then the rest.
 
 Shorter and Longer are offered whenever any game that fits the session lies that way, even if you've voted on all of those. The answer still says what you like. When no unvoted game is left in that direction, the next card is the nearest miss.
 
-**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers. The lowest total comes first. Pick at random among games that tie on both rules.
+**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. The lowest total comes first. Pick at random among games that tie on both rules.
 
 **Example.** You tap Shorter on a 1 hour game and get a 45 min one. You tap Longer:
 
 - Rule 1 puts every game longer than 45 min first. Of those, 1 hour games miss Shorter by the least, so you get one.
 - You tap Nope. Your latest vote is no longer a fact answer, so only rule 2 applies. 45 min and 1 hour games each miss one answer by 1, so either can come next.
 
+**Example with two facts.** You tap Shorter on a 1 hour game, then Work together on the next card:
+
+| Game                    | Latest miss | Total miss |
+| ----------------------- | ----------- | ---------- |
+| 45 min, Work together   | 0           | 0          |
+| 1 hour, Work together   | 0           | 1          |
+| 4+ hours, Work together | 0           | 5          |
+| 45 min, none set        | 1           | 1          |
+| 45 min, Free-for-all    | 2           | 2          |
+
+- The table is in the order the games come up. Rule 1 puts every Work together game first, even the 4+ hours one, because your own answer wins.
+- You tap Nope. Now only the total counts, so the 4+ hours game drops to last.
+
 **What follows from this**
 
+- Repeated answers add up. Three taps on Shorter outweigh one on Work together.
 - Conflicting answers settle around a middle instead of leaving no games.
 - There is always another card until you've voted on every game that fits the session. That's a safety net. People should normally stop at about 10.
 - Votes must be read in order, because rule 1 depends on the latest one.

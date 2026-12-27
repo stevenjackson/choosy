@@ -64,6 +64,15 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
   return Math.max(0, move.direction * (s - c) + 1);
 }
 
+// How far a game misses one team mode answer. 0 when it has the answered mode, 1 when it has none set, 2 when it has a different one.
+// Votes that aren't team mode answers are never missed.
+function teamModeMiss(candidate: GameSummary, vote: Vote): number {
+  if (vote.fact !== 'teamMode') return 0;
+  if (candidate.teamMode === vote.value) return 0;
+  if (candidate.teamMode === undefined) return 1;
+  return 2;
+}
+
 // This person's votes, oldest first.
 function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
   return votes
