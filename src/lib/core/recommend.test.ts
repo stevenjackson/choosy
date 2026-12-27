@@ -227,6 +227,20 @@ describe('makeRecommendation', () => {
     };
     expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
   });
+
+  it('ranks by team mode miss: the answered mode first, none set next, a different mode last', () => {
+    const games = [
+      game(1, { teamMode: 'co-op' }), // voted co-op below, so it can't be picked
+      game(2, { teamMode: 'co-op' }), // matches the answer, misses by 0
+      game(3), // no team mode set, misses by 1
+      game(4, { teamMode: 'teams' }) // a different team mode, misses by 2
+    ];
+    const answered = {
+      ...input(games),
+      votes: [vote(1, { id: 'v-co-op', fact: 'teamMode', value: 'co-op' })]
+    };
+    expect(tierIds(answered)).toEqual([[2], [3], [4]]);
+  });
 });
 
 describe('factsFor', () => {

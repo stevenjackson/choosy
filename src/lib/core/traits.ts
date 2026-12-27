@@ -1,5 +1,11 @@
 export const TRAITS = {
-  teamMode: { kind: 'choice', label: 'Team Mode', values: ['co-op', 'teams', 'free-for-all'] }
+  // A game with a different team mode misses by missPenalty steps. A game with none set misses by half that.
+  teamMode: {
+    kind: 'choice',
+    label: 'Team Mode',
+    values: ['co-op', 'teams', 'free-for-all'],
+    missPenalty: 2
+  }
   //meanness: { kind: 'scale', label: 'Meanness', values: ['gentle', 'mild', 'pointed', 'mean', 'brutal'] },
   //deckBuilding: { kind: 'flag', label: 'Deck building' }
 } as const;

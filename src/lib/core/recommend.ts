@@ -8,6 +8,7 @@ import {
   type TeamMode
 } from './facts';
 import { estimatedMinutes, fitsSetup, TIME_OPTIONS, type Setup } from './setup';
+import { TRAITS } from './traits';
 
 export type RecommendationInput = {
   personId: string;
@@ -64,13 +65,13 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
   return Math.max(0, move.direction * (s - c) + 1);
 }
 
-// How far a game misses one team mode answer. 0 when it has the answered mode, 1 when it has none set, 2 when it has a different one.
+// How far a game misses one team mode answer. 0 when it has the answered mode, half the penalty when it has none set, the full penalty when it has a different one.
 // Votes that aren't team mode answers are never missed.
 function teamModeMiss(candidate: GameSummary, vote: Vote): number {
   if (vote.fact !== 'teamMode') return 0;
   if (candidate.teamMode === vote.value) return 0;
-  if (candidate.teamMode === undefined) return 1;
-  return 2;
+  if (candidate.teamMode === undefined) return TRAITS.teamMode.missPenalty / 2;
+  return TRAITS.teamMode.missPenalty;
 }
 
 // This person's votes, oldest first.
@@ -80,9 +81,12 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
     .sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
-// How far a game misses all of this person's playtime answers, added up.
-function totalPlaytimeMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
-  return mine.reduce((sum, vote) => sum + playtimeMiss(candidate, vote, games), 0);
+// How far a game misses all of this person's fact answers, added up across every fact.
+function totalMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
+  return mine.reduce(
+    (sum, vote) => sum + playtimeMiss(candidate, vote, games) + teamModeMiss(candidate, vote),
+    0
+  );
 }
 
 // Every game this person could be shown next, best tier first. Games in the same tier are equally good.
@@ -93,8 +97,8 @@ export function recommendationTiers(input: RecommendationInput): GameCandidate[]
   const scored = unvotedFits(input)
     .map((game) => ({
       game,
-      latestMiss: totalPlaytimeMiss(game, latest, input.games),
-      totalMiss: totalPlaytimeMiss(game, mine, input.games)
+      latestMiss: totalMiss(game, latest, input.games),
+      totalMiss: totalMiss(game, mine, input.games)
     }))
     .sort((a, b) => a.latestMiss - b.latestMiss || a.totalMiss - b.totalMiss);
 
