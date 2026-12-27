@@ -29,7 +29,7 @@ const candidate = (overrides: Partial<GameSummary>, votedBy: string[] = []): Gam
     id: `${overrides.id}-${index}`,
     person,
     game: overrides.id ?? 1,
-    fact: null,
+    trait: null,
     value: 'yes',
     time: new Date(0)
   }))

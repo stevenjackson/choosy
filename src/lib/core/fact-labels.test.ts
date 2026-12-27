@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { factLabels } from './fact-labels';
 
 describe('factLabels', () => {
-  it('labels a playtime fact with its time, prompt and both directions', () => {
+  it('labels a playtime trait with its time, prompt and both directions', () => {
     const options = [
       { value: 'shorter' as const, direction: -1 as const, fits: 1, left: 1 },
       { value: 'longer' as const, direction: 1 as const, fits: 2, left: 1 }
     ];
-    expect(factLabels({ fact: 'playtime', value: 40, options })).toEqual({
+    expect(factLabels({ trait: 'playtime', value: 40, options })).toEqual({
       value: '40 min',
       prompt: 'Shorter, longer?',
       options: [
@@ -17,9 +17,9 @@ describe('factLabels', () => {
     });
   });
 
-  it('leaves out playtime options the fact does not list', () => {
+  it('leaves out playtime options the trait does not list', () => {
     const options = [{ value: 'longer' as const, direction: 1 as const, fits: 1, left: 1 }];
-    expect(factLabels({ fact: 'playtime', value: 40, options }).options).toEqual([
+    expect(factLabels({ trait: 'playtime', value: 40, options }).options).toEqual([
       { value: 'longer', label: 'Longer' }
     ]);
   });

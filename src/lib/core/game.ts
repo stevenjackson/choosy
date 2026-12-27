@@ -14,8 +14,8 @@ export type Vote = {
   id: string;
   person: string;
   game: number;
-  // Null for a yes/no vote on the game; set to the fact name for an answer about one of its facts.
-  fact: TraitName | null;
+  // Null for a yes/no vote on the game; set to the trait name for an answer about one of its traits.
+  trait: TraitName | null;
   value: string;
   // When the vote was recorded.
   time: Date;

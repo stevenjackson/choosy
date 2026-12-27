@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { FactLabels } from '#lib/core/fact-labels';
 
-  // The choices for one open fact: a direction for each option the fact offers, and Just right.
+  // The choices for one open trait: a direction for each option the trait offers, and Just right.
   const { labels, formId }: { labels: FactLabels; formId: string } = $props();
 </script>
 
@@ -46,7 +46,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.8125rem;
-    /* Same height as the facts plus Yes/Nope, so the card doesn't resize. */
+    /* Same height as the traits plus Yes/Nope, so the card doesn't resize. */
     min-height: calc(72px + 0.8125rem + 64px);
   }
   .directions {

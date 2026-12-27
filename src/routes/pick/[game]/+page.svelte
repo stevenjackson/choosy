@@ -9,11 +9,11 @@
 
   const { data }: PageProps = $props();
 
-  // The fact being answered, if any (from the URL). Its answers replace the facts and Yes/Nope.
+  // The trait being answered, if any (from the URL). Its answers replace the traits and Yes/Nope.
   const labelled = $derived(
-    data.facts.map((fact) => ({ name: fact.fact, labels: factLabels(fact) }))
+    data.traits.map((trait) => ({ name: trait.trait, labels: factLabels(trait) }))
   );
-  const open = $derived(labelled.find((fact) => fact.name === data.openFact));
+  const open = $derived(labelled.find((trait) => trait.name === data.openTrait));
 </script>
 
 <svelte:head>
@@ -44,12 +44,12 @@
       <PreferenceChoices labels={open.labels} formId="preference" />
     {:else}
       <p class="hint">Tap a fact to change it</p>
-      <div class="facts">
+      <div class="traits">
         {#each labelled as { name, labels } (name)}
           <FactButton
             value={labels.value}
             prompt={labels.prompt}
-            href={resolve(`/pick/[game]?fact=${name}`, { game: String(data.game.id) })}
+            href={resolve(`/pick/[game]?trait=${name}`, { game: String(data.game.id) })}
           />
         {/each}
       </div>
@@ -66,7 +66,7 @@
   </form>
   <!-- The preference choices submit this form by id, so no JavaScript is needed to record them. -->
   <form id="preference" method="POST" action="?/preference" hidden>
-    <input type="hidden" name="fact" value={open?.name ?? ''} />
+    <input type="hidden" name="trait" value={open?.name ?? ''} />
   </form>
 </main>
 
@@ -169,13 +169,13 @@
   }
 
   .hint {
-    /* Clears the card's 8px shadow, and sits closer to the facts than to the card. */
+    /* Clears the card's 8px shadow, and sits closer to the traits than to the card. */
     margin: 0.5rem 0 -0.3125rem;
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1.3;
   }
-  .facts {
+  .traits {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;

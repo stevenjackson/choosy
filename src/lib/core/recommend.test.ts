@@ -21,7 +21,7 @@ const vote = (game: number, overrides: Partial<Vote> = {}): Vote => ({
   id: `v${game}`,
   person: 'p1',
   game,
-  fact: null,
+  trait: null,
   value: 'yes',
   time: new Date('2026-12-26T10:00:00Z'),
   ...overrides
@@ -70,7 +70,7 @@ describe('recommendationTiers', () => {
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
-      votes: [vote(2, { fact: 'playtime', value: 'shorter' })]
+      votes: [vote(2, { trait: 'playtime', value: 'shorter' })]
     };
     expect(tierIds(said)).toEqual([[1, 4], [5], [3]]);
   });
@@ -85,7 +85,7 @@ describe('recommendationTiers', () => {
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
-      votes: [vote(2, { fact: 'playtime', value: 'just-right' })]
+      votes: [vote(2, { trait: 'playtime', value: 'just-right' })]
     };
     expect(tierIds(said)).toEqual([[5], [1], [3], [4]]);
   });
@@ -99,7 +99,7 @@ describe('recommendationTiers', () => {
     ];
     const said = {
       ...input(games, { players: 3, minutes: 240 }),
-      votes: [vote(1, { fact: 'playtime', value: 'longer' })]
+      votes: [vote(1, { trait: 'playtime', value: 'longer' })]
     };
     expect(tierIds(said)).toEqual([[2, 3], [4]]);
   });
@@ -116,13 +116,13 @@ describe('recommendationTiers', () => {
       votes: [
         vote(3, {
           id: 'v-longer',
-          fact: 'playtime',
+          trait: 'playtime',
           value: 'longer',
           time: new Date('2026-12-26T12:00:00Z')
         }),
         vote(2, {
           id: 'v-shorter',
-          fact: 'playtime',
+          trait: 'playtime',
           value: 'shorter',
           time: new Date('2026-12-26T11:00:00Z')
         })
@@ -141,8 +141,8 @@ describe('recommendationTiers', () => {
     const conflicting = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [
-        vote(2, { id: 'v-shorter', fact: 'playtime', value: 'shorter' }),
-        vote(3, { id: 'v-longer', fact: 'playtime', value: 'longer' })
+        vote(2, { id: 'v-shorter', trait: 'playtime', value: 'shorter' }),
+        vote(3, { id: 'v-longer', trait: 'playtime', value: 'longer' })
       ]
     };
     expect(tierIds(conflicting)).toEqual([[4], [1]]);
@@ -158,8 +158,8 @@ describe('recommendationTiers', () => {
     const answered = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [
-        vote(2, { id: 'v-shorter', fact: 'playtime', value: 'shorter' }),
-        vote(3, { id: 'v-longer', fact: 'playtime', value: 'longer' })
+        vote(2, { id: 'v-shorter', trait: 'playtime', value: 'shorter' }),
+        vote(3, { id: 'v-longer', trait: 'playtime', value: 'longer' })
       ]
     };
     expect(tierIds(answered)).toEqual([[4], [1]]);
@@ -188,7 +188,7 @@ describe('makeRecommendation', () => {
     const answered = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [
-        vote(2, { id: 'v-shorter', fact: 'playtime', value: 'shorter' }),
+        vote(2, { id: 'v-shorter', trait: 'playtime', value: 'shorter' }),
         vote(4, { id: 'v-yes', value: 'yes' })
       ]
     };
@@ -207,7 +207,7 @@ describe('makeRecommendation', () => {
     const answered = {
       ...input(games, { players: 3, minutes: 240 }),
       votes: [
-        vote(2, { id: 'v-just-right', fact: 'playtime', value: 'just-right' }),
+        vote(2, { id: 'v-just-right', trait: 'playtime', value: 'just-right' }),
         vote(6, { id: 'v-yes', value: 'yes' })
       ]
     };
@@ -223,7 +223,7 @@ describe('makeRecommendation', () => {
     ];
     const answered = {
       ...input(games),
-      votes: [vote(2, { fact: 'playtime', value: 'just-right' })]
+      votes: [vote(2, { trait: 'playtime', value: 'just-right' })]
     };
     expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
   });
@@ -237,19 +237,19 @@ describe('makeRecommendation', () => {
     ];
     const answered = {
       ...input(games),
-      votes: [vote(1, { id: 'v-co-op', fact: 'teamMode', value: 'co-op' })]
+      votes: [vote(1, { id: 'v-co-op', trait: 'teamMode', value: 'co-op' })]
     };
     expect(tierIds(answered)).toEqual([[2], [3], [4]]);
   });
 });
 
-describe('factsFor', () => {
-  it('includes a playtime fact at the estimated minutes, offering only real neighbours', () => {
+describe('traitsFor', () => {
+  it('includes a playtime trait at the estimated minutes, offering only real neighbours', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 50, maxMinutes: 70 })];
     expect(traitsFor(shown, input(games))).toEqual([
       {
-        fact: 'playtime',
+        trait: 'playtime',
         value: 40,
         options: [
           { value: 'shorter', direction: -1, fits: 0, left: 0 },
@@ -259,12 +259,12 @@ describe('factsFor', () => {
     ]);
   });
 
-  it('adds a team mode fact offering the other modes only when the game has one set', () => {
+  it('adds a team mode trait offering the other modes only when the game has one set', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50, teamMode: 'co-op' });
     const games = [shown, game(2, { teamMode: 'teams' }), game(3, { teamMode: 'teams' })];
-    expect(traitsFor(shown, input(games)).filter((fact) => fact.fact === 'teamMode')).toEqual([
+    expect(traitsFor(shown, input(games)).filter((trait) => trait.trait === 'teamMode')).toEqual([
       {
-        fact: 'teamMode',
+        trait: 'teamMode',
         value: 'co-op',
         options: [
           { value: 'teams', fits: 2, left: 2 },
@@ -273,15 +273,15 @@ describe('factsFor', () => {
       }
     ]);
     const unset = game(4, { minMinutes: 30, maxMinutes: 50 });
-    expect(traitsFor(unset, input([unset])).map((fact) => fact.fact)).toEqual(['playtime']);
+    expect(traitsFor(unset, input([unset])).map((trait) => trait.trait)).toEqual(['playtime']);
   });
 
-  it('keeps the playtime fact with zero-fit options when no game is in another bucket', () => {
+  it('keeps the playtime trait with zero-fit options when no game is in another bucket', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
     const games = [shown, game(2, { minMinutes: 35, maxMinutes: 45 })];
     expect(traitsFor(shown, input(games))).toEqual([
       {
-        fact: 'playtime',
+        trait: 'playtime',
         value: 40,
         options: [
           { value: 'shorter', direction: -1, fits: 0, left: 0 },

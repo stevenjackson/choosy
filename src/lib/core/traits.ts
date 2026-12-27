@@ -20,7 +20,7 @@ export const TRAITS = {
 
 
 
-// A direction offered for a fact
+// A direction offered for a trait
 // fits counts games that fit the session.
 // left counts the unvoted ones.
 // direction is -1 for a lower bucket (shorter) and 1 for a higher one (longer). Choices have no order, so they leave it out.
@@ -32,12 +32,12 @@ export type TraitDirection<V extends string = string> = {
 };
 
 export type TraitPrompt =
-  | { fact: 'playtime'; value: number; options: TraitDirection<PlaytimeOption>[] }
-  | { fact: 'teamMode'; value: TeamMode; options: TraitDirection<TeamMode>[] };
+  | { trait: 'playtime'; value: number; options: TraitDirection<PlaytimeOption>[] }
+  | { trait: 'teamMode'; value: TeamMode; options: TraitDirection<TeamMode>[] };
 
-export type TraitName = TraitPrompt['fact'];
+export type TraitName = TraitPrompt['trait'];
 
-// One answer a person can give about a fact. matches says whether a game lies in that answer.
+// One answer a person can give about a trait. matches says whether a game lies in that answer.
 export type TraitOption = {
   value: string;
   direction?: -1 | 1;
@@ -48,7 +48,7 @@ export type TeamMode = 'co-op' | 'free-for-all' | 'teams';
 
 // export const promptFor(game: GameSummary, trait: keyof TRAITS) {
 //   return {
-//    fact: trait,
+//    trait: trait,
 //    value: game[trait],
 //    options: availableOptions<>('teamMode', game, pool, input.personId)
 //   }

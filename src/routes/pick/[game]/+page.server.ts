@@ -5,7 +5,7 @@ import type { Choice } from '#lib/ports/votes';
 import type { TraitName } from '#lib/core/traits';
 import type { Actions, PageServerLoad } from './$types';
 
-// Shows one game. The fact being answered comes from the URL (?fact=playtime), so opening it keeps the same game.
+// Shows one game. The trait being answered comes from the URL (?trait=playtime), so opening it keeps the same game.
 export const load: PageServerLoad = async ({ params, url, locals }) => {
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
@@ -15,10 +15,10 @@ export const load: PageServerLoad = async ({ params, url, locals }) => {
   if (!game) error(404, 'No such game');
 
   const votes = await voteStore().forSession(session.id);
-  const facts = traitsFor(game, { personId: locals.personId, session, games, votes });
-  const requested = url.searchParams.get('fact');
-  const openFact = facts.find((fact) => fact.fact === requested)?.fact ?? null;
-  return { setup: session, game, facts, openFact };
+  const traits = traitsFor(game, { personId: locals.personId, session, games, votes });
+  const requested = url.searchParams.get('trait');
+  const openTrait = traits.find((trait) => trait.trait === requested)?.trait ?? null;
+  return { setup: session, game, traits, openTrait };
 };
 
 export const actions: Actions = {
@@ -37,7 +37,7 @@ export const actions: Actions = {
     redirect(303, '/pick');
   },
 
-  // Records an answer about one fact of this game. Just right stays on the game; anything else picks again.
+  // Records an answer about one trait of this game. Just right stays on the game; anything else picks again.
   preference: async (event) => {
     const form = await event.request.formData();
     const session = await sessionStore().current();
@@ -49,7 +49,7 @@ export const actions: Actions = {
       session: session.id,
       person: event.locals.personId,
       game,
-      fact: form.get('fact') as TraitName,
+      trait: form.get('trait') as TraitName,
       value
     });
     redirect(303, value === 'just-right' ? `/pick/${game}` : '/pick');

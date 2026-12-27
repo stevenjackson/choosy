@@ -12,19 +12,19 @@ export const d1VoteStore = (db: D1Database): VoteStore => ({
       .run();
   },
 
-  async recordPreference({ session, person, game, fact, value }) {
+  async recordPreference({ session, person, game, trait, value }) {
     await db
       .prepare(
         'INSERT INTO votes (id, session, person, game, fact, value) VALUES (?, ?, ?, ?, ?, ?)'
       )
-      .bind(crypto.randomUUID(), session, person, game, fact, value)
+      .bind(crypto.randomUUID(), session, person, game, trait, value)
       .run();
   },
 
   async forSession(session) {
     const { results } = await db
       .prepare(
-        'SELECT id, person, game, fact, value, time FROM votes WHERE session = ? ORDER BY time, rowid'
+        'SELECT id, person, game, fact AS trait, value, time FROM votes WHERE session = ? ORDER BY time, rowid'
       )
       .bind(session)
       .all<Omit<Vote, 'time'> & { time: string }>();

@@ -16,9 +16,9 @@ import {
 } from './traits/playtime';
 
 // Should delegate
-// The answers that can be given about a fact of this game.
-export function optionsOf(fact: TraitName, game: GameSummary): TraitOption[] {
-  switch (fact) {
+// The answers that can be given about a trait of this game.
+export function optionsOf(trait: TraitName, game: GameSummary): TraitOption[] {
+  switch (trait) {
     case 'playtime': {
       const own = playtimeBucket(game);
       return [
@@ -36,13 +36,13 @@ export function optionsOf(fact: TraitName, game: GameSummary): TraitOption[] {
 
 // Which answers to offer, and how many games each one would move toward.
 export function availableOptions<V extends string = string>(
-  fact: TraitName,
+  trait: TraitName,
   game: GameSummary,
   candidates: GameCandidate[],
   personId: string
 ): TraitDirection<V>[] {
   const notVoted = (game: GameCandidate) => !game.votes.some((vote) => vote.person === personId);
-  return optionsOf(fact, game).map(({ value, direction, matches }) => {
+  return optionsOf(trait, game).map(({ value, direction, matches }) => {
     const fits = candidates.filter(matches);
     const left = fits.filter(notVoted);
     return { value: value as V, direction, fits: fits.length, left: left.length };
@@ -70,22 +70,22 @@ export function fits({ session, games, votes }: RecommendationInput): GameCandid
 // maybe should own, certainly should delegate
 export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
   const pool = fits(input);
-  const facts: TraitPrompt[] = [
+  const traits: TraitPrompt[] = [
     {
-      fact: 'playtime',
+      trait: 'playtime',
       value: estimatedMinutes(game),
       options: availableOptions<PlaytimeOption>('playtime', game, pool, input.personId)
     }
   ];
   // Team mode only when the game has one set.
   if (game.teamMode) {
-    facts.push({
-      fact: 'teamMode',
+    traits.push({
+      trait: 'teamMode',
       value: game.teamMode,
       options: availableOptions<TeamMode>('teamMode', game, pool, input.personId)
     });
   }
-  return facts;
+  return traits;
 }
 
 // should not own, playtime should probably have it's own "trait" file
@@ -93,7 +93,7 @@ export function traitsFor(game: GameSummary, input: RecommendationInput): TraitP
 // Shorter and Longer count from the first step past the answer's own bucket; Just right counts every step either way.
 // Votes that aren't playtime answers are never missed.
 function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]): number {
-  if (vote.fact !== 'playtime') return 0;
+  if (vote.trait !== 'playtime') return 0;
   const said = games.find((game) => game.id === vote.game);
   if (!said) return 0;
   const options = TIME_OPTIONS as readonly number[];
@@ -109,7 +109,7 @@ function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]):
 // How far a game misses one team mode answer. 0 when it has the answered mode, half the penalty when it has none set, the full penalty when it has a different one.
 // Votes that aren't team mode answers are never missed.
 function teamModeMiss(candidate: GameSummary, vote: Vote): number {
-  if (vote.fact !== 'teamMode') return 0;
+  if (vote.trait !== 'teamMode') return 0;
   if (candidate.teamMode === vote.value) return 0;
   if (candidate.teamMode === undefined) return TRAITS.teamMode.missPenalty / 2;
   return TRAITS.teamMode.missPenalty;
@@ -124,7 +124,7 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
 }
 
 //should OWN
-// How far a game misses all of this person's fact answers, added up across every fact.
+// How far a game misses all of this person's trait answers, added up across every trait.
 function totalMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
   return mine.reduce(
     (sum, vote) => sum + playtimeMiss(candidate, vote, games) + teamModeMiss(candidate, vote),

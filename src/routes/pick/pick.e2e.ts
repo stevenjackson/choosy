@@ -7,7 +7,7 @@ const startSession = async (page: Page) => {
   await expect(page).toHaveURL(/\/pick\/\d+$/);
 };
 
-// Opens the playtime fact. It's a link, so this works before the page has hydrated.
+// Opens the playtime trait. It's a link, so this works before the page has hydrated.
 const openPlaytime = async (page: Page) => {
   await page.getByRole('link', { name: /Shorter, longer\?/ }).click();
   await expect(page.getByRole('button', { name: 'Just right', exact: true })).toBeVisible();

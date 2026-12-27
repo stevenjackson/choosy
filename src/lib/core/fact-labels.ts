@@ -19,13 +19,13 @@ const TEAM_MODE_LABELS: Record<TeamMode, string> = {
   'free-for-all': 'Free-for-all'
 };
 
-export function factLabels(fact: TraitPrompt): FactLabels {
-  switch (fact.fact) {
+export function factLabels(trait: TraitPrompt): FactLabels {
+  switch (trait.trait) {
     case 'playtime':
       return {
-        value: timeLabel(Math.round(fact.value)),
+        value: timeLabel(Math.round(trait.value)),
         prompt: 'Shorter, longer?',
-        options: fact.options.map((o) => ({
+        options: trait.options.map((o) => ({
           value: o.value,
           label: PLAYTIME_LABELS[o.value],
           ...directionStatus(o)
@@ -33,9 +33,9 @@ export function factLabels(fact: TraitPrompt): FactLabels {
       };
     case 'teamMode':
       return {
-        value: TEAM_MODE_LABELS[fact.value],
+        value: TEAM_MODE_LABELS[trait.value],
         prompt: 'Another way?',
-        options: fact.options.map((o) => ({ value: o.value, label: TEAM_MODE_LABELS[o.value] }))
+        options: trait.options.map((o) => ({ value: o.value, label: TEAM_MODE_LABELS[o.value] }))
       };
   }
 }
