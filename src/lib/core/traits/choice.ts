@@ -1,4 +1,4 @@
-import type { GameSummary } from '#lib/core/game';
+import type { GameSummary, Vote } from '#lib/core/game';
 
 // The answers about a game's choice trait: every value but the game's own. matches says whether a game has that value.
 export function choiceOptions(
@@ -14,9 +14,25 @@ export function choiceOptions(
     }));
 }
 
+// How far a game misses one choice trait answer. 0 when it has the answered value, half the penalty when it has none set, the full penalty when it has a different one.
+// Votes that aren't answers to this trait are never missed.
+export function calculateChoiceMiss(
+  candidate: GameSummary,
+  vote: Vote,
+  trait: keyof GameSummary,
+  missPenalty: number
+): number {
+  if (vote.trait !== trait) return 0;
+  if (candidate[trait] === vote.value) return 0;
+  if (candidate[trait] === undefined) return missPenalty / 2;
+  return missPenalty;
+}
+
 // The label for a choice trait's value: the label its own config gives that answer.
-export const choiceValueLabel = (trait: { labels: Record<string, string> }, value: string): string =>
-  trait.labels[value];
+export const choiceValueLabel = (
+  trait: { labels: Record<string, string> },
+  value: string
+): string => trait.labels[value];
 
 export type ParseResult<V> = { ok: true; value: V | undefined } | { ok: false; problem: string };
 

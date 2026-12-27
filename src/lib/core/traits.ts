@@ -1,6 +1,11 @@
-import type { GameSummary } from './game';
-import { choiceOptions, choiceValueLabel } from './traits/choice';
-import { estimatedMinutes, playtimeOptions, playtimeValueLabel } from './traits/playtime';
+import type { GameSummary, Vote } from './game';
+import { calculateChoiceMiss, choiceOptions, choiceValueLabel } from './traits/choice';
+import {
+  calculatePlaytimeMiss,
+  estimatedMinutes,
+  playtimeOptions,
+  playtimeValueLabel
+} from './traits/playtime';
 
 export const TRAITS = {
   playtime: {
@@ -81,7 +86,6 @@ type TraitMatcher = {
 
 export type TeamMode = AnswerOf<'teamMode'>;
 
-
 // The traits this game has a value for, with that value.
 export function gameTraits(game: GameSummary): TraitValue[] {
   const found: TraitValue[] = [];
@@ -91,7 +95,7 @@ export function gameTraits(game: GameSummary): TraitValue[] {
     } else {
       const value = game[trait];
       if (value === undefined) continue;
-      found.push({ trait, value } as TraitValue);
+      found.push({ trait, value });
     }
   }
   return found;
@@ -104,7 +108,22 @@ export function alternateOptions(traitName: TraitName, game: GameSummary): Trait
     case 'playtime':
       return playtimeOptions(game);
     case 'choice':
-      if(traitName == 'playtime') throw new Error("inconceivable");
+      if (traitName == 'playtime') throw new Error('inconceivable');
       return choiceOptions(traitName, trait, game);
+  }
+}
+
+// How far a game misses one of a person's answers. 0 for a yes/no vote on the game, or when it does what the answer asked.
+export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]): number {
+  if (vote.trait === null) return 0;
+
+  const traitName = vote.trait;
+  const trait = TRAITS[traitName];
+  switch (trait.kind) {
+    case 'playtime':
+      return calculatePlaytimeMiss(candidate, vote, games);
+    case 'choice':
+      if (traitName == 'playtime') throw new Error('inconceivable');
+      return calculateChoiceMiss(candidate, vote, traitName, TRAITS[traitName].missPenalty);
   }
 }

@@ -1,7 +1,6 @@
 import type { GameCandidate, GameSummary, Vote } from './game';
 import { fitsSetup, type Setup } from './setup';
-import { gameTraits, TRAITS, alternateOptions, type TraitPrompt } from './traits';
-import { playtimeBucket, TIME_OPTIONS } from './traits/playtime';
+import { gameTraits, alternateOptions, traitMiss, type TraitPrompt } from './traits';
 
 export type RecommendationInput = {
   personId: string;
@@ -40,34 +39,6 @@ export function traitsFor(game: GameSummary, input: RecommendationInput): TraitP
   return traits;
 }
 
-// should not own, playtime should probably have it's own "trait" file
-// How many setup time steps a game misses one playtime answer by. 0 means it does what the answer asked.
-// Shorter and Longer count from the first step past the answer's own bucket; Just right counts every step either way.
-// Votes that aren't playtime answers are never missed.
-function playtimeMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]): number {
-  if (vote.trait !== 'playtime') return 0;
-  const said = games.find((game) => game.id === vote.game);
-  if (!said) return 0;
-  const options = TIME_OPTIONS as readonly number[];
-  const c = options.indexOf(playtimeBucket(candidate));
-  const s = options.indexOf(playtimeBucket(said));
-  if (vote.value === 'just-right') return Math.abs(c - s);
-  if (vote.value === 'shorter') return Math.max(0, c - s + 1);
-  if (vote.value === 'longer') return Math.max(0, s - c + 1);
-  return 0;
-}
-
-//should not own - this should be generizable as a calculateChoiceMiss function
-// How far a game misses one team mode answer. 0 when it has the answered mode, half the penalty when it has none set, the full penalty when it has a different one.
-// Votes that aren't team mode answers are never missed.
-function teamModeMiss(candidate: GameSummary, vote: Vote): number {
-  if (vote.trait !== 'teamMode') return 0;
-  if (candidate.teamMode === vote.value) return 0;
-  if (candidate.teamMode === undefined) return TRAITS.teamMode.missPenalty / 2;
-  return TRAITS.teamMode.missPenalty;
-}
-
-//should OWN
 // This person's votes, oldest first.
 function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
   return votes
@@ -77,10 +48,7 @@ function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
 
 // How far a game misses all of this person's trait answers, added up across every trait.
 function totalMiss(candidate: GameSummary, mine: Vote[], games: GameSummary[]): number {
-  return mine.reduce(
-    (sum, vote) => sum + playtimeMiss(candidate, vote, games) + teamModeMiss(candidate, vote),
-    0
-  );
+  return mine.reduce((sum, vote) => sum + traitMiss(candidate, vote, games), 0);
 }
 
 // Every game this person could be shown next, best tier first. Games in the same tier are equally good.
