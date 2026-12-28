@@ -1,8 +1,21 @@
 <script lang="ts">
-  import { timeLabel } from '#lib/core/setup';
+  import { estimatedMinutes, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
+
+  const LABELS = {
+    best: 'Your best match',
+    group: 'Matches group',
+    'long-shot': 'Long shot'
+  } as const;
+
+  let selectedId = $state<number | null>(null);
+  const selected = $derived(data.champions.find((card) => card.game.id === selectedId) ?? null);
+
+  const pick = (id: number) => {
+    selectedId = selectedId === id ? null : id;
+  };
 </script>
 
 <svelte:head>
@@ -17,6 +30,36 @@
   </div>
 
   <h1>Who fights for you?</h1>
+
+  <ul class="cards">
+    {#each data.champions as card (card.game.id)}
+      <li class={['card', card.kind, { open: selectedId === card.game.id }]}>
+        <button
+          type="button"
+          class="pick"
+          aria-expanded={selectedId === card.game.id}
+          onclick={() => pick(card.game.id)}
+        >
+          <span class="label">{LABELS[card.kind]}</span>
+          <h2>{card.game.name}</h2>
+        </button>
+        {#if selectedId === card.game.id}
+          <div class="details">
+            {#if card.game.pitch}
+              <p class="pitch">{card.game.pitch}</p>
+            {/if}
+            <p class="time">{timeLabel(estimatedMinutes(card.game))}</p>
+          </div>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+
+  <div class="footer">
+    <button type="button" class="tap" disabled>
+      {selected ? `Send in ${selected.game.name}` : 'Tap a game'}
+    </button>
+  </div>
 </main>
 
 <style>
@@ -48,5 +91,78 @@
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
+  }
+
+  .cards {
+    list-style: none;
+    margin: 1.5rem -1.25rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card {
+    background: #664f99;
+  }
+  .pick {
+    display: block;
+    width: 100%;
+    padding: 1.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .details {
+    padding: 0 1.25rem 1.25rem;
+  }
+  .pitch {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .time {
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .card.group {
+    background: #243656;
+  }
+  .label {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1a2b;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  h2 {
+    margin: 0.75rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+  .tap {
+    width: 100%;
+    min-height: 64px;
+    border: 0;
+    border-radius: 12px;
+    background: #1d1a2b;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.375rem;
+    font-weight: 900;
+    cursor: default;
   }
 </style>
