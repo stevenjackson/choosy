@@ -52,6 +52,6 @@ export const actions: Actions = {
       trait: form.get('trait') as TraitName,
       value
     });
-    redirect(303, value === 'just-right' ? `/pick/${game}` : '/pick');
+    redirect(303, value === 'just-right' ? `/scout/${game}` : '/pick');
   }
 };

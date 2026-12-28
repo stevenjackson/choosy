@@ -4,7 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 const startSession = async (page: Page) => {
   await page.goto('/new?players=4&time=60');
   await page.getByRole('button', { name: /Start with/ }).click();
-  await expect(page).toHaveURL(/\/pick\/\d+$/);
+  await expect(page).toHaveURL(/\/scout\/\d+$/);
 };
 
 // Opens the playtime trait. It's a link, so this works before the page has hydrated.
@@ -34,7 +34,7 @@ test('picking shorter loads a new game', async ({ page }) => {
   await gameWithShorter(page);
   const before = await page.locator('h1.title').textContent();
   await page.getByRole('button', { name: 'Shorter', exact: true }).click();
-  await expect(page).toHaveURL(/\/pick\/\d+$/);
+  await expect(page).toHaveURL(/\/scout\/\d+$/);
   await expect(page.locator('h1.title')).not.toHaveText(before ?? '');
 });
 
@@ -50,6 +50,6 @@ test('just right stays on the same game', async ({ page }) => {
 test('nope brings up another pick', async ({ page }) => {
   await startSession(page);
   await page.getByRole('button', { name: 'Nope' }).click();
-  await expect(page).toHaveURL(/\/pick\/\d+$/);
+  await expect(page).toHaveURL(/\/scout\/\d+$/);
   await expect(page.locator('h1.title')).not.toBeEmpty();
 });

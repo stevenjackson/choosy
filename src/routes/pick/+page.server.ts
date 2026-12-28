@@ -13,5 +13,5 @@ export const load: PageServerLoad = async ({ locals }) => {
   const game = makeRecommendation({ personId: locals.personId, session, games, votes });
   // Nothing left to suggest for this person: go see where the group landed.
   if (!game) redirect(303, '/leaders');
-  redirect(303, `/pick/${game.id}`);
+  redirect(303, `/scout/${game.id}`);
 };

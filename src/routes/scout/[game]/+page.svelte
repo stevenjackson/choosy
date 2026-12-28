@@ -49,7 +49,7 @@
           <TraitButton
             value={labels.value}
             prompt={labels.prompt}
-            href={resolve(`/pick/[game]?trait=${name}`, { game: String(data.game.id) })}
+            href={resolve(`/scout/[game]?trait=${name}`, { game: String(data.game.id) })}
           />
         {/each}
       </div>
