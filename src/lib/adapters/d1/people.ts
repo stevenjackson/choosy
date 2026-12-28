@@ -12,6 +12,13 @@ export const d1PeopleStore = (db: D1Database): PeopleStore => ({
     return row ? { id: row.id, name: row.name, email: row.email ?? undefined } : null;
   },
 
+  async names() {
+    const { results } = await db
+      .prepare('SELECT id, name FROM people')
+      .all<{ id: string; name: string }>();
+    return new Map(results.map(({ id, name }) => [id, name]));
+  },
+
   async create(person: Person) {
     await db
       .prepare('INSERT INTO people (id, name, email) VALUES (?, ?, ?) ON CONFLICT (id) DO NOTHING')

@@ -241,6 +241,28 @@ describe('makeRecommendation', () => {
     };
     expect(tierIds(answered)).toEqual([[2], [3, 4]]);
   });
+
+  it('reads just right on team mode as the mode of the game it was tapped on', () => {
+    const games = [
+      game(1, { teamMode: 'co-op' }), // just right was tapped here
+      game(2, { teamMode: 'free-for-all' }),
+      game(3, { teamMode: 'co-op' }),
+      game(4, { teamMode: 'teams' })
+    ];
+    const answered = {
+      ...input(games),
+      votes: [vote(1, { trait: 'teamMode', value: 'just-right' })]
+    };
+    expect(tierIds(answered)).toEqual([[3], [2, 4]]);
+  });
+
+  it('learns nothing from just right on a game that has left the catalog', () => {
+    const answered = {
+      ...input([game(2, { teamMode: 'co-op' }), game(3, { teamMode: 'teams' })]),
+      votes: [vote(1, { trait: 'teamMode', value: 'just-right' })]
+    };
+    expect(tierIds(answered)).toEqual([[2, 3]]);
+  });
 });
 
 describe('recommended players', () => {

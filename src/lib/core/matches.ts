@@ -1,8 +1,7 @@
-import type { GameSummary, Vote } from './game';
+import type { GameSummary } from './game';
+import { voteLikelihood } from './likelihood';
 import type { RecommendationInput } from './recommend';
 import { fitsSetup } from './setup';
-import { similarity } from './similarity';
-import { traitMiss } from './traits';
 
 export type Match = {
   game: GameSummary;
@@ -17,25 +16,6 @@ export type Matches = {
   // How many games are still in the running. Every game that fits when there are no votes, near 1 when we're sure.
   gamesInPlay: number;
 };
-
-// All starting guesses, to tune against real sessions.
-// Even a game nothing like their ideal gets a Yes this often, so one vote never rules a game out.
-const YES_FLOOR = 0.05;
-// How much more often a game gets a Yes when it's exactly their ideal.
-const YES_RANGE = 0.9;
-// What a game keeps for each step it misses a trait answer by.
-const KEPT_PER_MISS = 0.5;
-
-// How well a vote is explained if this game is what the person wants. From 0 to 1.
-function voteLikelihood(ideal: GameSummary, vote: Vote, games: GameSummary[]): number {
-  if (vote.trait !== null) return KEPT_PER_MISS ** traitMiss(ideal, vote, games);
-
-  const shown = games.find((game) => game.id === vote.game);
-  // The game has left the catalog, so the vote can't tell us anything.
-  if (!shown) return 1;
-  const chanceOfYes = YES_FLOOR + YES_RANGE * similarity(ideal, shown);
-  return vote.value === 'yes' ? chanceOfYes : 1 - chanceOfYes;
-}
 
 // How many equally likely games would be this uncertain (2 to the power of the entropy).
 function effectiveCount(shares: number[]): number {
