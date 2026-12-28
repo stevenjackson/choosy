@@ -80,21 +80,46 @@ Two pure functions in `core`:
 
 Other people's votes steer your cards but don't filter them. If they did, whoever voted first would decide what everyone else gets to see.
 
-| Your cards | Chosen by                                                               |
-| ---------- | ----------------------------------------------------------------------- |
-| 1 to 3     | You only. Varied games, to learn quickly.                               |
-| 4 to 7     | Your fit, minus a penalty for games someone else would probably dislike |
-| 8 onward   | Mostly top group games you haven't reacted to                           |
+What picks your next card depends on how much you've voted and how much other people have:
+
+| Your cards | Others' votes                         | Chosen by                                                         |
+| ---------- | ------------------------------------- | ----------------------------------------------------------------- |
+| 1 to 3     | Ignored                               | You only. Varied games, to learn quickly.                         |
+| 4 onward   | None yet                              | Your fit                                                          |
+| 4 onward   | Some                                  | Your fit, minus a penalty for games others would probably dislike |
+| 8 onward   | Someone else has used 3 or more cards | Mostly top group games you haven't reacted to                     |
+
+If more than one row applies, use the lowest one. See [Other people's votes](#other-peoples-votes).
 
 **Aim for about 10 cards each.** After the 10th, the app suggests Leaders, but anyone can keep going. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
 
 Ten cards don't have to find one person's perfect game. They have to put the games that fit in a rough order for the group.
 
 - **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
-- **Before card 8, only dislikes carry over.** Sharing likes too early would push everyone toward the first Yes.
-- **The penalty grows with evidence.** One tap is a hint. Several in the same direction are a real limit.
-- **"Please no" removes the game** from everyone's cards.
+- **"Please no" removes the game** from everyone's cards, including the first 3.
 - **Cards never say who influenced them.**
+
+### Other people's votes
+
+**When.** Your first 3 cards ignore everyone else, so we learn what you like before the group affects what you see. From card 4, we use whatever votes exist each time we pick a card. Nobody waits for anyone.
+
+**How.** Other people's answers add to the total miss (rule 2 below), at half weight:
+
+`total = your miss + 0.5 × average miss of the others who have voted`
+
+- **Your last tap still comes first.** Others' votes never change rule 1.
+- **Half weight is for cards only.** In the ranking, everyone counts equally.
+- **It's an average,** so a big group doesn't drown you out.
+- **The penalty grows with evidence.** One tap is a hint. Several in the same direction are a real limit.
+- **Only dislikes carry over** until you reach the top group games. Sharing likes too early would push everyone toward the first Yes.
+
+**If you vote first,** there is nothing to add, so your cards follow your own fit, even past card 8. When others vote later, Leaders updates. If you've already finished, the app offers a few catch-up cards: top group games you haven't reacted to. They're optional.
+
+**If you disagree,** cards don't settle it. Say you want Work together and someone else wants Free-for-all:
+
+- You keep getting mostly Work together games. Their answer counts equally against all of those, so it doesn't change their order. Their other answers, like playtime, do.
+- Once you reach the top group games, one card is the best Free-for-all game for your other answers. A Yes means your preference is soft. A Nope suggests the split is real.
+- If the split remains, Leaders says so and shows the best game from each side. The group decides.
 
 ### Fact answers
 
@@ -118,11 +143,10 @@ Just right misses by the number of steps away, in either direction. Say the Just
 | Game                     | Misses by |
 | ------------------------ | --------- |
 | Work together            | 0         |
-| No team mode set         | 1         |
 | In teams or Free-for-all | 2         |
 
 - **A different choice misses by 2,** so the wrong team mode counts as much as being 2 time steps off. This is a starting guess, hardcoded for now. Later it could be set per fact, because some choices matter more than others.
-- **A game with no value set misses by half that.** We don't know that it's wrong, so it goes between a match and a mismatch.
+- **A game with no value set uses the fact's default,** set in `TRAITS`, and is scored like any other game. The default is only for scoring: cards don't show it, and the edit form stays blank.
 - **Just right** means the value of the game it was tapped on.
 
 **1. Your last tap comes first.** If your latest vote is a fact answer, the games that miss it by the least come first:
@@ -130,11 +154,11 @@ Just right misses by the number of steps away, in either direction. Say the Just
 - **Shorter** prefers lower time buckets.
 - **Longer** prefers higher time buckets.
 - **Just right** prefers the same bucket, then the nearest either way.
-- **A choice** prefers games with that value, then games with none set, then the rest.
+- **A choice** prefers games with that value, then the rest.
 
 Shorter and Longer are offered whenever any game that fits the session lies that way, even if you've voted on all of those. The answer still says what you like. When no unvoted game is left in that direction, the next card is the nearest miss.
 
-**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. The lowest total comes first. Pick at random among games that tie on both rules.
+**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. From card 4, add other people's misses at half weight. The lowest total comes first. Pick at random among games that tie on both rules.
 
 **Example.** You tap Shorter on a 1 hour game and get a 45 min one. You tap Longer:
 
@@ -148,7 +172,6 @@ Shorter and Longer are offered whenever any game that fits the session lies that
 | 45 min, Work together   | 0           | 0          |
 | 1 hour, Work together   | 0           | 1          |
 | 4+ hours, Work together | 0           | 5          |
-| 45 min, none set        | 1           | 1          |
 | 45 min, Free-for-all    | 2           | 2          |
 
 - The table is in the order the games come up. Rule 1 puts every Work together game first, even the 4+ hours one, because your own answer wins.
@@ -174,7 +197,7 @@ Shorter and Longer are offered whenever any game that fits the session lies that
 - Each person's scores are put on the same scale, so more votes don't mean more say.
 - The result blends average fit with the least happy person's fit.
 - People who haven't voted are left out, which treats them as fine with anything.
-- If the group is split on something, Leaders should say so.
+- If the group is split on something, Leaders says so and shows the best game from each side.
 
 ### Tuning cards and ranking
 
