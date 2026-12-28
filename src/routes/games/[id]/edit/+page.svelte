@@ -26,6 +26,11 @@
       <input type="text" name="name" value={data.game.name} />
     </label>
 
+    <label>
+      Pitch
+      <textarea name="pitch">{data.game.pitch ?? ''}</textarea>
+    </label>
+
     <div class="row">
       <label>
         Min players
@@ -36,6 +41,16 @@
         <input type="number" name="maxPlayers" min="1" value={data.game.maxPlayers} />
       </label>
     </div>
+
+    <label>
+      Recommended players
+      <input
+        type="number"
+        name="recommendedMinPlayers"
+        min="1"
+        value={data.game.recommendedMinPlayers ?? ''}
+      />
+    </label>
 
     <div class="row">
       <label>
@@ -90,7 +105,8 @@
     flex: 1;
     font-weight: 700;
   }
-  input {
+  input,
+  textarea {
     box-sizing: border-box;
     width: 100%;
     min-height: 48px;
@@ -100,6 +116,11 @@
     background: #ffffff;
     font: inherit;
     font-weight: 500;
+  }
+  textarea {
+    min-height: 96px;
+    padding: 0.7rem 0.9rem;
+    resize: vertical;
   }
   .row {
     display: flex;

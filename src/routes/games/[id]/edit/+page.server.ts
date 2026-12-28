@@ -44,7 +44,22 @@ const readEdit = (id: number, form: FormData): EditResult => {
 
   const teamMode = parseChoice(parseString(form.get('teamMode')), TRAITS.teamMode);
   if (!teamMode.ok) return { ok: false, problem: teamMode.problem };
-  return { ok: true, game: { ...game, teamMode: teamMode.value } };
+
+  // Both are optional: blank means nobody has set it.
+  const pitch = parseString(form.get('pitch'));
+  const recommended = parseString(form.get('recommendedMinPlayers'));
+  const recommendedMinPlayers = recommended === '' ? undefined : Number(recommended);
+  if (
+    recommendedMinPlayers !== undefined &&
+    (!Number.isInteger(recommendedMinPlayers) || recommendedMinPlayers < 1)
+  ) {
+    return { ok: false, problem: 'Recommended players must be a whole number.' };
+  }
+
+  return {
+    ok: true,
+    game: { ...game, teamMode: teamMode.value, pitch: pitch || undefined, recommendedMinPlayers }
+  };
 };
 
 export const load: PageServerLoad = async ({ params }) => {
