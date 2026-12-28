@@ -46,69 +46,79 @@ const input = (votes: Vote[] = [], games = library, players = 4): Recommendation
   votes
 });
 
+const SURE = 1;
+const EVEN_ODDS = 0.5;
+const LONG_SHOT = 0;
+
 describe('createHunch', () => {
   it('is null when no unvoted game fits the session', () => {
-    expect(createHunch(input([], []), 'yes')).toBeNull();
+    expect(createHunch(input([], []), SURE)).toBeNull();
   });
 
   it('is null when every game that fits has been voted on', () => {
     const votes = library.map((g) => vote(g));
-    expect(createHunch(input(votes), 'yes')).toBeNull();
+    expect(createHunch(input(votes), SURE)).toBeNull();
   });
 
   it('never picks a game the person has already voted on', () => {
     const votes = [vote(season1), vote(season2)];
-    for (const direction of ['yes', 'no'] as const) {
-      const hunch = createHunch(input(votes), direction);
+    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
+      const hunch = createHunch(input(votes), confidence);
       expect([season1.id, season2.id]).not.toContain(hunch?.game.id);
     }
   });
 
   it('never picks a game that does not fit the player count', () => {
     const solo = game(5, 'Solo Puzzle', 30, 2, 'free-for-all', { minPlayers: 1, maxPlayers: 1 });
-    for (const direction of ['yes', 'no'] as const) {
-      expect(createHunch(input([], [solo, risk], 4), direction)?.game.id).toBe(risk.id);
+    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
+      expect(createHunch(input([], [solo, risk], 4), confidence)?.game.id).toBe(risk.id);
     }
   });
 
   it('gives a chance from 0 to 1', () => {
-    for (const direction of ['yes', 'no'] as const) {
-      const { chance } = createHunch(input([vote(season1)]), direction) ?? { chance: NaN };
+    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
+      const { chance } = createHunch(input([vote(season1)]), confidence) ?? { chance: NaN };
       expect(chance).toBeGreaterThanOrEqual(0);
       expect(chance).toBeLessThanOrEqual(1);
     }
   });
 
-  it('takes the likeliest Yes for direction yes, and the least likely for direction no', () => {
+  it('picks a surer game for higher confidence and a longer shot for lower', () => {
     const votes = [vote(season1)];
-    const yesHunch = createHunch(input(votes), 'yes');
-    const noHunch = createHunch(input(votes), 'no');
-    expect(yesHunch?.chance).toBeGreaterThan(noHunch?.chance ?? Infinity);
+    const sure = createHunch(input(votes), 0.9)?.chance ?? NaN;
+    const middling = createHunch(input(votes), 0.6)?.chance ?? NaN;
+    const unsure = createHunch(input(votes), 0.4)?.chance ?? NaN;
+    expect(sure).toBeGreaterThanOrEqual(middling);
+    expect(middling).toBeGreaterThanOrEqual(unsure);
   });
 
   it('guesses yes at even odds or better, and no below that', () => {
-    const hunch = createHunch(input([vote(season1)]), 'yes');
-    expect(hunch).not.toBeNull();
-    expect(hunch?.guess).toBe((hunch?.chance ?? 0) >= 0.5 ? 'yes' : 'no');
-
-    const low = createHunch(input([vote(season1)]), 'no');
-    expect(low?.guess).toBe((low?.chance ?? 0) >= 0.5 ? 'yes' : 'no');
+    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
+      const hunch = createHunch(input([vote(season1)]), confidence);
+      expect(hunch?.guess).toBe((hunch?.chance ?? 0) >= 0.5 ? 'yes' : 'no');
+    }
   });
 
-  it('picks the game most like the one they said Yes to, for direction yes', () => {
+  it('picks the game most like the one they said Yes to, when sure', () => {
     // Season 2 is the closest match to Season 1 among the games left to vote on.
-    const hunch = createHunch(input([vote(season1)]), 'yes');
+    const hunch = createHunch(input([vote(season1)]), SURE);
     expect(hunch?.game.id).toBe(season2.id);
   });
 
-  it('gives the same hunch for the same votes', () => {
+  it('returns the game without anyone’s votes attached', () => {
+    const hunch = createHunch(input([vote(season2, { person: 'p2' })]), SURE);
+    expect(hunch && 'votes' in hunch.game).toBe(false);
+  });
+
+  it('gives the same hunch for the same votes and confidence', () => {
     const votes = [vote(season1), vote(risk, { value: 'no' })];
-    expect(createHunch(input(votes), 'yes')).toEqual(createHunch(input(votes), 'yes'));
-    expect(createHunch(input(votes), 'no')).toEqual(createHunch(input(votes), 'no'));
+    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
+      expect(createHunch(input(votes), confidence)).toEqual(createHunch(input(votes), confidence));
+    }
   });
 
   it("ignores other people's votes", () => {
     const others = [vote(season1, { person: 'p2' })];
-    expect(createHunch(input(others), 'yes')).toEqual(createHunch(input([]), 'yes'));
+    expect(createHunch(input(others), SURE)).toEqual(createHunch(input([]), SURE));
   });
 });

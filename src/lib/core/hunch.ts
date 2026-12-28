@@ -4,10 +4,6 @@ import { matchesFor } from './matches';
 import { unvotedFits, type RecommendationInput } from './recommend';
 import type { Vote } from './votes';
 
-// Which end of this person's list the hunch comes from.
-// 'yes' takes the game they're most likely to say Yes to. 'no' takes the one they're least likely to.
-export type HunchDirection = 'yes' | 'no';
-
 export type Hunch = {
   game: GameSummary;
   // The yes or no to seal in the envelope: Yes when the chance is at least even.
@@ -43,17 +39,18 @@ function chancesOfYes(input: RecommendationInput): Map<number, number> {
   return chances;
 }
 
-// The hunch for this person, from the games they haven't voted on. Null when none are left.
-// Nothing is random: the same votes always give the same hunch.
-export function createHunch(input: RecommendationInput, direction: HunchDirection): Hunch | null {
+// The hunch for this person: the unvoted game whose chance of Yes is closest to confidence (0 to 1).
+// 1 gives a sure thing, 0.5 a coin flip. Ties go to the game with the name that sorts first.
+// Nothing is random: the same votes and confidence always give the same hunch.
+export function createHunch(input: RecommendationInput, confidence: number): Hunch | null {
   const candidates = unvotedFits(input);
   if (candidates.length === 0) return null;
 
   const chances = chancesOfYes(input);
-  const ranked = [...candidates].sort(
-    (a, b) => (chances.get(b.id) ?? 0) - (chances.get(a.id) ?? 0) || a.name.localeCompare(b.name)
-  );
-  const picked = direction === 'yes' ? ranked[0] : ranked[ranked.length - 1];
+  const distance = (game: GameSummary) => Math.abs((chances.get(game.id) ?? 0) - confidence);
+  const picked = [...candidates].sort(
+    (a, b) => distance(a) - distance(b) || a.name.localeCompare(b.name)
+  )[0];
   const chance = chances.get(picked.id) ?? 0;
   // Candidates carry everyone's votes for the game; the hunch only needs the game itself.
   const game = input.games.find((g) => g.id === picked.id) ?? picked;

@@ -88,7 +88,7 @@ Tune against real sessions, not against guesses. ARCHITECTURE.md's simulation pl
 | Round            | Uses                        | Picks                                                 |
 | ---------------- | --------------------------- | ----------------------------------------------------- |
 | Scout            | Your votes only             | The next card, to learn what you like                 |
-| Hunch            | Your votes only             | Games it expects a Yes to, and one it expects a No to |
+| Hunch            | Your votes only             | One sure Yes, then two games that teach it the most   |
 | Champion         | Your votes, then everyone's | Three games to choose from                            |
 | Finale           | Everyone's votes            | The wildcard, and who goes on the trapdoor            |
 | King of the hill | The one voter's votes       | Five games, weakest match first                       |
@@ -194,8 +194,21 @@ Shorter and Longer are offered whenever any game that fits the session lies that
 ## Hunch
 
 - Score every unseen game by how alike it is to the games you probably want.
-- Pick two near the top, where the guess is Yes, and one near the bottom, where the guess is No. Shuffle them.
+- Play three envelopes. The first tests what we learned, and the other two are there to learn more:
+
+| Envelope | Pick                                          | Guess |
+| -------- | --------------------------------------------- | ----- |
+| 1        | The game we're surest you'd say Yes to        | Yes   |
+| 2        | The most informative game that leans Yes      | Yes   |
+| 3        | The most informative game that leans No       | No    |
+
+- **The sure one comes first.** If it's wrong, that's a big surprise, and there are two envelopes left to recover.
+- **Most informative** means the lowest expected games left. For each unseen game, work out the games left after a Yes and after a Nope, then average the two, weighted by the chance of each answer. Being close to 50/50 isn't enough, because such a game might not separate anything useful.
+- **Leans Yes** means a chance of 50% or more. If no unseen game leans the way we need, take the most informative one and guess whichever way it leans.
+- Envelopes 2 and 3 sometimes swap, so people can't spot where the No is. The votes decide the swap, not chance.
+- Pick them one at a time, so each one learns from the last answer. Nothing is random: the same votes give the same game and guess.
 - The answers are ordinary votes and update your fit straight away.
+- Save each guess with the chance of a Yes behind it, to compare with the answer. See [Learning from guesses](#learning-from-guesses).
 - The sentence about what you want names the value of each fact that your votes raised the most, compared with how common it is on the shelf. Skip values with less than 15% of the total, so a rare one doesn't win on a fluke.
 
 ## Champion
@@ -239,9 +252,24 @@ Both walk down the fit list. **Pick for us** takes the top game. Each re-roll ta
 
 - All the numbers above are starting guesses.
 - **How many Scout cards and Hunch envelopes?** With random answers in the prototype, about 47 of 122 games were left after Scout and 36 after Hunch. People with real preferences should narrow it faster.
+- **Do informative envelopes beat sure ones?** Compare one sure and two informative against two sure Yeses and one sure No. Use the same simulated people, and check games left and how well the winner suits them.
 - Test with simulated people who have known tastes. Check how well the winner suits them, and how happy the least happy person is.
 - Simulate groups that disagree, such as one person who wants light games and one who wants heavy.
 - Check that the order people vote in doesn't change the winner.
+
+## Learning from guesses
+
+Hunch and Scout only involve one person, so a miss points at how we read that person's votes, not at the group. Things to look for:
+
+- **Is the chance honest?** Of the games we gave a 70% chance, about 70% should get a Yes.
+- **Which misses were confident?** Those are the most useful. Look at what the games have in common, such as a team mode or a length.
+- **Is a fact missing?** If misses share something we don't score yet, like meanness or theme, that's the next fact to add.
+- **Do later guesses beat earlier ones?** If not, more Scout cards aren't helping.
+
+Two cautions:
+
+- **Three guesses a session is very little,** and two of them are close calls on purpose, so expect plenty of misses. Judge them against their saved chance, not by how many were right. Scout helps: replay its Yes and Nope votes in order and work out the chance before each one. That needs nothing extra stored.
+- **To test a change,** replay old votes through the new version and compare. The saved chance shows what the old version believed.
 
 ## Open questions
 

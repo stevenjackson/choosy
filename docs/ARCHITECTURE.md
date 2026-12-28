@@ -99,7 +99,7 @@ migrations/
 | `people`       | id, name, email                                                                                  |
 | `sessions`     | id, player count, minutes available, who started it, started, finale started, ended, chosen game |
 | `votes`        | id, session, person, game, fact, value, time, undone                                             |
-| `dealt`        | session, person, round, position, game, guess, time                                              |
+| `guesses`      | session, person, game, guess, chance, time                                                       |
 | `champions`    | session, person, game, time                                                                      |
 | `finale_games` | session, game, person, fall order                                                                |
 | `finale_taps`  | session, person, game, kind (save, let it fall), time                                            |
@@ -122,14 +122,17 @@ migrations/
   );
   ```
 
-- **Scout and Hunch both write to `votes`.** "I'd play it" is a `yes` and "Not for me" is a `no`, with the same weight as in Scout. The algorithm doesn't know or care which round a vote came from.
+- **Scout and Hunch both write to `votes`.** "I'd play it" is a `yes` and "Not for me" is a `no`, with the same weight as in Scout. Fit doesn't know or care which round a vote came from.
 - **People have their own id.** Email is only how we look them up, so a person can use several devices.
 - **`played` outlives sessions.** Nobody should have to answer it twice.
 
 ### Rounds
 
-- **`dealt` remembers every game we put in front of someone:** Scout cards, Hunch envelopes, champion choices and king of the hill games. Reloading the page shows the same games again. It also tells us which games a person has seen.
-- **`guess` is only for Hunch:** the yes or no sealed in the envelope. Save it when the envelope is dealt, so the app can't change its mind. Comparing it with the vote tells us how often the app is right.
+- **`guesses` has one row per answered hunch.** `guess` is the yes or no sealed in the envelope. `chance` is how likely the app thought a Yes was, from 0 to 1.
+- **A guess and its vote are saved together,** when the person answers. Match them up by session, person and game. If the vote is undone, ignore the guess too.
+- **Loading a page never saves a guess.** The next hunch is worked out from the person's votes with nothing random, so a reload shows the same game with the same guess.
+- **Guesses tell us which votes came from Hunch.** Scout is finished based on the other votes only, so a surprising hunch answer can't send someone back to Scout.
+- **This is the one place we store a score.** It's a record of what the app believed at the time, which we'd lose once the algorithm changes. Fit never reads it.
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet.
 - **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. An empty person means the wildcard.
 - **Rejected games** are the ones the group re-rolled.
@@ -238,4 +241,5 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 - **When does a session end?** "We're playing this" ends it now, but next courses mean the group may come back after the first game.
 - **Who can tap "Let it fall"?** If anyone can, one person can drop a game before someone else saves it. Leaning toward dropping early only when everyone with a save has tapped it.
+- **Do Champion and king of the hill need to remember what they offered?** Someone else's vote could change your three champion choices on a reload. Decide when we build Champion.
 - **What if someone joins late,** after the session has gone to king of the hill, or after the finale has started?
