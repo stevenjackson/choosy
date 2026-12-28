@@ -147,7 +147,7 @@ describe('nextHunch', () => {
     expect(second).toEqual(createHunch(input(votes), 0.6));
   });
 
-  it('then gives a 40% hunch, and stops after three', () => {
+  it('then gives a 40% hunch, then coin flips once the round is past three', () => {
     const first = createHunch(input(), SURE);
     if (!first) throw new Error('expected a first hunch');
     const votes1 = [vote(first.game)];
@@ -158,8 +158,9 @@ describe('nextHunch', () => {
     if (!third) throw new Error('expected a third hunch');
     expect(third).toEqual(createHunch(input(votes2), 0.4));
 
+    const votes3 = [...votes2, vote(third.game)];
     const done = [guessOf(first), guessOf(second), guessOf(third)];
-    expect(nextHunch({ ...input(votes2), guesses: done })).toBeNull();
+    expect(nextHunch({ ...input(votes3), guesses: done })).toEqual(createHunch(input(votes3), 0.5));
   });
 
   it("counts only this person's guesses", () => {

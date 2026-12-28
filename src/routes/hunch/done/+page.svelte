@@ -29,7 +29,6 @@
         )} each send one too.
       </p>
       <button class="deal" type="button">Deal me three</button>
-      <a class="more" href="/hunch">Wait! I'd like more guesses</a>
     </div>
   </main>
 {:else}
@@ -83,21 +82,6 @@
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.4;
-  }
-
-  .more {
-    min-height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    border: 2px solid #ffffff;
-    background: transparent;
-    color: #ffffff;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
   }
 
   .deal {

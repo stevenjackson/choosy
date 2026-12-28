@@ -77,14 +77,21 @@ const HUNCH_CONFIDENCES: readonly number[] = [1, 0.6, 0.4];
 // How many hunches a person gets in the round, so a page can show that many progress marks.
 export const HUNCH_COUNT = HUNCH_CONFIDENCES.length;
 
+// How many progress marks a page shows once this many guesses are taken and another hunch is still to come:
+// the round's count, or one more than the guesses taken when they've asked for more (0/3, 3/4, 4/5).
+export function hunchTotal(guesses: Guess[], person: string): number {
+  const taken = guesses.filter((guess) => guess.person === person).length;
+  return Math.max(HUNCH_COUNT, taken + 1);
+}
+
 export type NextHunchInput = RecommendationInput & { guesses: Guess[] };
 
 // The next hunch for this person in the round: the confidence is picked by how many guesses they've had so far.
-// Null once they've had them all.
+// Null only when no games are left to guess on.
 export function nextHunch({ guesses, ...input }: NextHunchInput): Hunch | null {
   const taken = guesses.filter((guess) => guess.person === input.personId).length;
-  const confidence: number | undefined = HUNCH_CONFIDENCES[taken];
-  if (confidence === undefined) return null;
+  // Past the round's own confidences, extra hunches are coin flips: the game they teach us the most about.
+  const confidence: number = HUNCH_CONFIDENCES[taken] ?? EVEN;
   return createHunch(input, confidence);
 }
 

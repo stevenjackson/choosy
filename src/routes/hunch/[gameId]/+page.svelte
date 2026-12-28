@@ -40,7 +40,7 @@
       {/each}
     </div>
     <p class="caption">
-      {answered.length ? `Called ${hits} of ${answered.length}` : 'Three guesses to prove it'}
+      {answered.length ? `Called ${hits} of ${data.total}` : 'Three guesses to prove it'}
     </p>
   </div>
 
@@ -105,11 +105,15 @@
     </div>
 
     {#if form}
-      <!-- The whole panel is the link, so the tap doesn't have to land on the words. -->
-      <a class={['reveal', { miss: !called }]} href={resolve('/pick')}>
+      <div class={['reveal', { miss: !called }]}>
         <h2>{called ? 'Called it' : 'You surprised me'}</h2>
-        <span class="next">{lastEnvelope ? 'Move on' : 'Next envelope'}</span>
-      </a>
+        <div class="next-row">
+          {#if lastEnvelope}
+            <a class="more" href={resolve('/hunch')}>One more guess</a>
+          {/if}
+          <a class="next" href={resolve('/pick')}>{lastEnvelope ? 'Move on' : 'Next envelope'}</a>
+        </div>
+      </div>
     {:else}
       <div class="answers">
         <button type="submit" name="choice" value="no" class="nope">Not for me</button>
@@ -144,12 +148,14 @@
 
   .progress {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.625rem;
     margin: 1.5rem 1.25rem 0;
   }
   .marks {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(10, 18px);
     gap: 0.5rem;
   }
   .mark {
@@ -222,11 +228,30 @@
     font-size: 2rem;
     font-weight: 900;
   }
+  .next-row {
+    align-self: stretch;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .next-row a {
+    flex: 1;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
   .next {
+    background: #2d2658;
+    color: #ffffff;
+  }
+  .more {
+    background: #ffffff;
     color: #1d1a2b;
-    font-size: 1.125rem;
-    font-weight: 500;
-    text-decoration: underline;
+    border: 2px solid #1d1a2b;
   }
 
   .info {

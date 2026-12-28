@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
-import { HUNCH_COUNT, hunchForGame } from '#lib/core/hunch';
+import { hunchForGame, hunchTotal } from '#lib/core/hunch';
 import type { RecommendationInput } from '#lib/core/recommend';
 import { personVotes } from '#lib/core/votes';
 import type { Choice } from '#lib/ports/votes';
@@ -32,7 +32,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
     setup: session,
     hunch: { game: hunch.game, guess: hunch.guess, chance: hunch.chance },
     marks,
-    total: HUNCH_COUNT
+    total: hunchTotal(guesses, locals.personId)
   };
 };
 

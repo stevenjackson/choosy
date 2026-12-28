@@ -1,7 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { voters } from '#lib/core/voters';
-import { HUNCH_COUNT } from '#lib/core/hunch';
 import { matchesFor } from '#lib/core/matches';
 import type { RecommendationInput } from '#lib/core/recommend';
 import { personVotes } from '#lib/core/votes';
@@ -28,7 +27,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   return {
     gamesLeft: Math.round(matchesFor(input).gamesInPlay),
     called,
-    total: HUNCH_COUNT,
+    total: guesses.length,
     others: voters(votes, names).filter((voter) => voter.id !== locals.personId)
   };
 };
