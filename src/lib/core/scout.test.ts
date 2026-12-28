@@ -50,16 +50,18 @@ describe('scoutDone', () => {
     expect(scoutDone(input(catalog(40)))).toBe(false);
   });
 
-  it('is done after 3 cards when 30 games or fewer are left', () => {
-    // A 5 game catalog is never more than 5 games left, so 3 cards is enough.
-    const games = catalog(5);
-    expect(scoutDone(input(games, yesOn(1, 2, 3)))).toBe(true);
+  it('is not done after 3 cards when games left are more than a third of those that fit', () => {
+    // 27 fit and all 27 are still in play after 3 cards, well over a third (9).
+    const games = catalog(27);
+    const votes = yesOn(1, 2, 3);
+    expect(matchesFor(input(games, votes)).gamesInPlay).toBeGreaterThan(27 / 3);
+    expect(scoutDone(input(games, votes))).toBe(false);
   });
 
-  it('is not done after 3 cards when more than 30 games are left', () => {
-    const games = catalog(40);
+  it('is not done after 3 cards with 5 games in play, since a third of 5 is under 2', () => {
+    const games = catalog(5);
     const votes = yesOn(1, 2, 3);
-    expect(matchesFor(input(games, votes)).gamesInPlay).toBeGreaterThan(30);
+    expect(matchesFor(input(games, votes)).gamesInPlay).toBeGreaterThan(5 / 3);
     expect(scoutDone(input(games, votes))).toBe(false);
   });
 

@@ -120,7 +120,7 @@ Two scores do most of the work.
 
 Each card is the best unvoted game by the rules below. Avoid games from the same family as one already shown.
 
-Stop after 3 cards if 30 games or fewer are left, and after 5 cards regardless. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
+Stop after 3 cards if games left are a third of the games that fit the session or fewer, and after 5 cards regardless. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
 
 ### Fact answers
 
