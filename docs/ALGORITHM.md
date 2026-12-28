@@ -225,6 +225,11 @@ Deal three different games, leaving out any you said Nope to:
 
 **Lineup:** everyone's champions, plus the wildcard. The wildcard is the highest group fit among games that nobody sent and you haven't seen.
 
+**When people send the same game:**
+
+- It's one entry in the lineup, under all their names, so the finale runs with fewer games.
+- If everyone sends the same game, it wins and there's no finale. If anyone said I'm easy, the finale still runs, because they have a save to spend.
+
 **Who goes on the trapdoor:**
 
 1. The wildcard goes first.
@@ -232,7 +237,7 @@ Deal three different games, leaving out any you said Nope to:
 3. A saved game is safe. When every game left is safe, they all stop being safe.
 4. The last game standing wins.
 
-Each person has one save and can't use it on their own champion. The finale always ends, because saves run out.
+Each person has one save and can't use it on a game that only they sent. If two or more people sent it, any of them can save it, because someone else already wants it. The finale always ends, because saves run out.
 
 **The wildcard wins a lot, on purpose.** In simulations it won about half the time, and usually won once someone saved it. It has the strongest fit of the games people haven't seen, so that's the algorithm doing its job.
 

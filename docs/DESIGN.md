@@ -68,7 +68,8 @@ Each round has its own background, layout and main action, so it's obvious you'v
 - After that, the game with the lowest group fit goes on the trapdoor. Each game gets a short countdown (7 seconds in the prototype).
 - The trapdoor says what the game does to the evening: **Takes the whole evening** or **Leaves room for more**. People should know that before they spend a save.
 - **Each person has one save** for the whole finale. A saved game is safe until every other game left has been saved or dropped.
-- **You can't save your own champion.** Someone else has to want it too, so talk them into it.
+- **You can't save a game only you sent.** Someone else has to want it too, so talk them into it. If two or more people sent the same game, any of them can save it.
+- **If everyone sends the same game, it wins** and there's no finale. If anyone said I'm easy, the finale still runs.
 - **Let it fall** skips the rest of the countdown.
 - The last game standing wins.
 - **There's no veto.** Champions are picked at different times, so a veto would mean throwing out a game someone already sent. Dislikes count in softer ways: a Nope lowers a game's group fit, which puts it on the trapdoor sooner, and the group can re-roll any winner.

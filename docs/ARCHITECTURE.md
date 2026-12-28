@@ -101,7 +101,7 @@ migrations/
 | `votes`        | id, session, person, game, fact, value, time, undone                                             |
 | `guesses`      | session, person, game, guess, chance, time                                                       |
 | `champions`    | session, person, game, time                                                                      |
-| `finale_games` | session, game, person, fall order                                                                |
+| `finale_games` | session, game, is wildcard, fall order                                                           |
 | `finale_taps`  | session, person, game, kind (save, let it fall), time                                            |
 | `hill_picks`   | session, person, kept game, beaten game, time                                                    |
 | `rejected`     | session, person, game, time                                                                      |
@@ -134,7 +134,7 @@ migrations/
 - **Guesses tell us which votes came from Hunch.** Scout is finished based on the other votes only, so a surprising hunch answer can't send someone back to Scout.
 - **This is the one place we store a score.** It's a record of what the app believed at the time, which we'd lose once the algorithm changes. Fit never reads it.
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet.
-- **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. An empty person means the wildcard.
+- **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. Each game has one row, however many people sent it. Who sent it comes from `champions`, counting only rows from before the finale started.
 - **Rejected games** are the ones the group re-rolled.
 - **Next courses aren't stored.** They're computed from the winner, the finale and the rejected games.
 
@@ -143,7 +143,7 @@ migrations/
 - Each phone refreshes about once a second during the finale and shows the result.
 - **The server's clock decides** whether a save was in time.
 - **If two people save the same game at once,** the first one counts and the other keeps their save.
-- A save on your own champion, or on a game that isn't on the trapdoor, is ignored.
+- A save on a game that only you sent, or on a game that isn't on the trapdoor, is ignored.
 
 ## Getting games in
 
