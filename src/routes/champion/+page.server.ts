@@ -1,10 +1,11 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import { dealChampions } from '#lib/core/champion';
 import type { RecommendationInput } from '#lib/core/recommend';
-import type { PageServerLoad } from './$types';
+import type { ChampionPick, NoPick } from '#lib/ports/champions';
+import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ locals, url }) => {
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
 
@@ -12,5 +13,42 @@ export const load: PageServerLoad = async ({ locals }) => {
   const votes = await voteStore().forSession(session.id);
   const input: RecommendationInput = { personId: locals.personId, session, games, votes };
 
-  return { setup: session, champions: dealChampions(input) };
+  // Games already dealt, from earlier "Deal three more" taps, carried in the URL as ids.
+  const seen = parseIds(url.searchParams.get('skip'));
+  const skip = games.filter((game) => seen.includes(game.id));
+
+  return { setup: session, seen, champions: dealChampions(input, skip) };
+};
+
+// Comma-separated game ids from a URL or form, e.g. "3,17,40". Anything that isn't a whole number is dropped.
+function parseIds(raw: string | null): number[] {
+  return (raw ?? '')
+    .split(',')
+    .map(Number)
+    .filter((id) => Number.isInteger(id) && id > 0);
+}
+
+// Saves the champion the person picked. No game means "I'm easy". Nothing is checked against the deal.
+export const actions: Actions = {
+  submit: async ({ request, locals }) => {
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const form = await request.formData();
+    const game = form.get('game');
+    const pick: ChampionPick | NoPick = game
+      ? { game: Number(game), kind: form.get('kind') as ChampionPick['kind'] }
+      : null;
+
+    await championStore().record(session.id, locals.personId, pick);
+    redirect(303, '/finale');
+  },
+
+  // Deals three more, skipping every game shown so far. The ids travel in the URL.
+  redeal: async ({ request }) => {
+    const form = await request.formData();
+    const raw = form.get('seen');
+    const seen = parseIds(typeof raw === 'string' ? raw : null);
+    redirect(303, `/champion?skip=${seen.join(',')}`);
+  }
 };

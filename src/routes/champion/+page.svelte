@@ -55,11 +55,32 @@
     {/each}
   </ul>
 
-  <div class="footer">
-    <button type="button" class="tap" disabled>
+  {#if data.champions.length === 0}
+    <p class="empty">Nothing left to deal. Send in "I'm easy" to sit this one out.</p>
+  {/if}
+
+  <form class="footer" method="POST" action="?/submit">
+    <input type="hidden" name="game" value={selected?.game.id ?? ''} />
+    <input type="hidden" name="kind" value={selected?.kind ?? ''} />
+    <button type="submit" class="tap" disabled={!selected}>
       {selected ? `Send in ${selected.game.name}` : 'Tap a game'}
     </button>
-  </div>
+  </form>
+
+  {#if data.champions.length > 0}
+    <form class="redeal" method="POST" action="?/redeal">
+      <input
+        type="hidden"
+        name="seen"
+        value={[...data.seen, ...data.champions.map((card) => card.game.id)].join(',')}
+      />
+      <button type="submit" class="easy-button">Deal three more</button>
+    </form>
+  {/if}
+
+  <form class="easy" method="POST" action="?/submit">
+    <button type="submit" class="easy-button">I'm easy</button>
+  </form>
 </main>
 
 <style>
@@ -164,5 +185,27 @@
     font-size: 1.375rem;
     font-weight: 900;
     cursor: default;
+  }
+  .redeal,
+  .empty {
+    margin: 1.5rem 0 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .easy {
+    margin-top: 0.75rem;
+  }
+  .easy-button {
+    width: 100%;
+    min-height: 56px;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 900;
+    cursor: pointer;
   }
 </style>

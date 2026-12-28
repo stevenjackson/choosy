@@ -100,10 +100,9 @@ migrations/
 | `sessions`     | id, player count, minutes available, who started it, started, finale started, ended, chosen game |
 | `votes`        | id, session, person, game, fact, value, time, undone                                             |
 | `guesses`      | session, person, game, guess, chance, time                                                       |
-| `champions`    | session, person, game, time                                                                      |
+| `champions`    | session, person, game, kind (best, group, long-shot, hill), time                                 |
 | `finale_games` | session, game, is wildcard, fall order                                                           |
 | `finale_taps`  | session, person, game, kind (save, let it fall), time                                            |
-| `hill_picks`   | session, person, kept game, beaten game, time                                                    |
 | `rejected`     | session, person, game, time                                                                      |
 | `played`       | person, game, has played it                                                                      |
 
@@ -133,7 +132,8 @@ migrations/
 - **Loading a page never saves a guess.** The next hunch is worked out from the person's votes with nothing random, so a reload shows the same game with the same guess.
 - **Guesses tell us which votes came from Hunch.** Scout is finished based on the other votes only, so a surprising hunch answer can't send someone back to Scout.
 - **This is the one place we store a score.** It's a record of what the app believed at the time, which we'd lose once the algorithm changes. Fit never reads it.
-- **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet.
+- **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet. `kind` is which card they picked, or `hill` for a king of the hill winner.
+- **What Champion and king of the hill offered isn't stored.** Deal three more passes the first three in the link. King of the hill runs on the client and saves only the winner, so a reload starts it over.
 - **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. Each game has one row, however many people sent it. Who sent it comes from `champions`, counting only rows from before the finale started.
 - **Rejected games** are the ones the group re-rolled.
 - **Next courses aren't stored.** They're computed from the winner, the finale and the rejected games.
@@ -241,5 +241,4 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 - **When does a session end?** "We're playing this" ends it now, but next courses mean the group may come back after the first game.
 - **Who can tap "Let it fall"?** If anyone can, one person can drop a game before someone else saves it. Leaning toward dropping early only when everyone with a save has tapped it.
-- **Do Champion and king of the hill need to remember what they offered?** Someone else's vote could change your three champion choices on a reload. Decide when we build Champion.
 - **What if someone joins late,** after the session has gone to king of the hill, or after the finale has started?

@@ -52,7 +52,7 @@ The winner uses its time first. The rest of the evening can hold more games:
 
 A next course fits when `setup + estimate ≤ left`. Each one we add takes its setup and estimate off what's left.
 
-- **Order:** the finale's dropped games, last to fall first, then the group's fit list. For one voter, use the games that lost on the hill, last to lose first, then their own fit list.
+- **Order:** the finale's dropped games, last to fall first, then the group's fit list. For one voter, use their own fit list.
 - **Up to three courses.** From the fit list, skip games from the same family as one already on the menu, so it isn't three kinds of Pandemic.
 - **Never offer** a game the group rejected with a re-roll.
 - **The trapdoor label** uses the same check. If no other game fits after this one, it says "Takes the whole evening". Otherwise it says "Leaves room for more".
