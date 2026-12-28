@@ -14,7 +14,7 @@
   <title>Hunches done · Choosy</title>
 </svelte:head>
 
-{#if true || data.others.length > 0}
+{#if data.others.length > 0}
   <main class="screen">
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
@@ -32,7 +32,21 @@
     </div>
   </main>
 {:else}
-  <main class="screen">TODO</main>
+  <main class="screen king">
+    <div class="count">
+      <p class="number">{data.gamesLeft}</p>
+      <p class="caption">games left. I called {data.called} of {data.total}.</p>
+    </div>
+
+    <div class="turn">
+      <h1>King of the hill</h1>
+      <p class="body">
+        Five games, two at a time. Tap the one you would rather play. Whoever is left on the hill is
+        tonight's game.
+      </p>
+      <button class="deal" type="button">Start the climb</button>
+    </div>
+  </main>
 {/if}
 
 <style>
@@ -93,5 +107,14 @@
     font-size: 1.375rem;
     font-weight: 900;
     cursor: pointer;
+  }
+
+  .king {
+    background: #c5dfe8;
+    color: #1d1a2b;
+  }
+  .king .deal {
+    background: #1d1a2b;
+    color: #ffffff;
   }
 </style>
