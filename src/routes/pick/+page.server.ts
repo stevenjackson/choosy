@@ -1,8 +1,8 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
 import type { RecommendationInput } from '#lib/core/recommend';
-import { nextScoutGame, scoutDone } from '#lib/core/scout';
-import { hunchDone, nextHunch } from '#lib/core/hunch';
+import { scoutDone } from '#lib/core/scout';
+import { hunchDone } from '#lib/core/hunch';
 import type { PageServerLoad } from './$types';
 
 // Picks a game for this person and sends them to its page
@@ -24,7 +24,11 @@ export const load: PageServerLoad = async ({ locals }) => {
   // Present hunches
   } else if (!hunchDone({ ...input, guesses })) {
     redirect(303, `/hunch`);
+  // Hunches done
+  //TODO else if  !(votingDone(input)
   } else {
-    redirect(303, '/leaders');
+    redirect(303, '/hunch/done');
+  // } else {
+  //   redirect(303, '/leaders');
   }
 };
