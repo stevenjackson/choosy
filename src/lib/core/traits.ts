@@ -1,4 +1,4 @@
-import type { GameSummary, Vote } from './game';
+import type { GameSummary, GameVote, Vote } from './game';
 import { calculateChoiceMiss, choiceOptions, choiceValueLabel } from './traits/choice';
 import { estimatedMinutes, timeLabel, TIME_OPTIONS } from './setup';
 import { calculateScaleMiss, scaleBucket, scaleOptions } from './traits/scale';
@@ -96,12 +96,9 @@ function isChoiceTrait(name: TraitName): name is ChoiceTraitName {
 }
 
 // The name and config of a choice trait. Only called once the switch has said the kind is 'choice'.
-function choiceTrait(name: TraitName): {
-  name: ChoiceTraitName;
-  trait: (typeof TRAITS)[ChoiceTraitName];
-} {
+function choiceTrait(name: TraitName) {
   if (!isChoiceTrait(name)) throw new Error('inconceivable');
-  return { name, trait: TRAITS[name] };
+  return { ...TRAITS[name], name };
 }
 
 export function traitLabels(trait: TraitPrompt): TraitLabels {
@@ -136,8 +133,7 @@ export function alternateOptions(traitName: TraitName, game: GameSummary): Trait
   const trait = TRAITS[traitName];
   switch (trait.kind) {
     case 'choice': {
-      const { name, trait: choice } = choiceTrait(traitName);
-      return choiceOptions(name, choice, game);
+      return choiceOptions(choiceTrait(traitName), game);
     }
     case 'scale':
       return scaleOptions(trait, game);
@@ -148,14 +144,14 @@ export function alternateOptions(traitName: TraitName, game: GameSummary): Trait
 export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary[]): number {
   if (vote.trait === null) return 0;
 
+  const gameVote: GameVote = { game: games.find((game) => game.id === vote.game), vote };
   const traitName = vote.trait;
   const trait = TRAITS[traitName];
   switch (trait.kind) {
     case 'choice': {
-      const { name, trait: choice } = choiceTrait(traitName);
-      return calculateChoiceMiss(candidate, vote, name, choice);
+      return calculateChoiceMiss(choiceTrait(traitName), candidate, gameVote);
     }
     case 'scale':
-      return calculateScaleMiss(trait, candidate, vote, games);
+      return calculateScaleMiss(trait, candidate, gameVote);
   }
 }

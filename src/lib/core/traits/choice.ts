@@ -1,37 +1,44 @@
-import type { GameSummary, Vote } from '#lib/core/game';
+import type { GameSummary, GameVote } from '#lib/core/game';
 
 // The answers about a game's choice trait: every value but the game's own. matches says whether a game has that value.
 export function choiceOptions(
-  key: keyof GameSummary,
-  trait: { values: readonly string[] },
+  choice: { name: keyof GameSummary; values: readonly string[] },
   game: GameSummary
 ) {
-  return trait.values
-    .filter((value) => value !== game[key])
+  return choice.values
+    .filter((value) => value !== game[choice.name])
     .map((value) => ({
       value,
-      matches: (other: GameSummary) => other[key] === value
+      matches: (other: GameSummary) => other[choice.name] === value
     }));
 }
 
 // The parts of a choice trait's config that scoring reads.
 export type ChoiceMissConfig = {
+  name: keyof GameSummary;
   missPenalty: number;
   scoringDefault: string | undefined;
 };
 
 // How far a game misses one choice trait answer. 0 when it has the answered value, the full penalty when it has a different one.
 // A game with no value set is scored as having scoringDefault, so it is never special-cased.
+// Just right asks for the value of the game it was tapped on. If that game has left the catalog, nothing misses it.
 // Votes that aren't answers to this trait are never missed.
 export function calculateChoiceMiss(
+  choice: ChoiceMissConfig,
   candidate: GameSummary,
-  vote: Vote,
-  trait: keyof GameSummary,
-  choice: ChoiceMissConfig
+  gameVote: GameVote
 ): number {
-  if (vote.trait !== trait) return 0;
-  const value = candidate[trait] ?? choice.scoringDefault;
-  if (value === vote.value) return 0;
+  const { vote } = gameVote;
+  if (vote.trait !== choice.name) return 0;
+  const valueOf = (other: GameSummary) => other[choice.name] ?? choice.scoringDefault;
+
+  let wanted: ReturnType<typeof valueOf> = vote.value;
+  if (vote.value === 'just-right') {
+    if (!gameVote.game) return 0;
+    wanted = valueOf(gameVote.game);
+  }
+  if (valueOf(candidate) === wanted) return 0;
   return choice.missPenalty;
 }
 

@@ -1,4 +1,4 @@
-import type { GameSummary, Vote } from '#lib/core/game';
+import type { GameSummary, GameVote } from '#lib/core/game';
 
 // What a scale trait needs to know: its steps in order, which answer words mean lower and higher,
 // and how to read a game's value. A game with no value returns undefined.
@@ -56,12 +56,11 @@ export function scaleOptions(config: ScaleConfig, game: GameSummary) {
 export function calculateScaleMiss(
   config: ScaleConfig,
   candidate: GameSummary,
-  vote: Vote,
-  games: GameSummary[]
+  gameVote: GameVote
 ): number {
   const value = config.valueOf(candidate) ?? config.scoringDefault;
-  const said = games.find((game) => game.id === vote.game);
-  const saidValue = said && (config.valueOf(said) ?? config.scoringDefault);
+  const { vote } = gameVote;
+  const saidValue = gameVote.game && (config.valueOf(gameVote.game) ?? config.scoringDefault);
   if (value === undefined || saidValue === undefined) return 0;
   const answer =
     vote.value === config.answers.lower
