@@ -8,6 +8,7 @@ export type GameSummary = {
   minMinutes: number;
   maxMinutes: number;
   teamMode?: TeamMode;
+  pitch?: string;
 };
 
 export type Vote = {

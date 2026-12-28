@@ -37,7 +37,7 @@
         <button type="button" class="how" disabled>How it plays</button>
       </div>
 
-      <p class="pitch">A short, snappy description goes here.</p>
+      <p class="pitch">{data.game.pitch ?? "It's a secret to everybody"}</p>
     </div>
 
     {#if open}
