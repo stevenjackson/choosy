@@ -1,0 +1,6072 @@
+[
+  {
+    "bgg_id": 13,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "pitch",
+    "value": "Trade, build, and argue about sheep."
+  },
+  {
+    "bgg_id": 13,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "tags",
+    "value": "map-routes,luck"
+  },
+  {
+    "bgg_id": 13,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "meanness",
+    "value": "5"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "pitch",
+    "value": "Take over the world, or be stuck defending Asia."
+  },
+  {
+    "bgg_id": 181,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "tags",
+    "value": "fighting,map-routes,luck"
+  },
+  {
+    "bgg_id": 181,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "pitch",
+    "value": "Lay tiles to grow a landscape, then sneak into someone's city."
+  },
+  {
+    "bgg_id": 822,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 822,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "pitch",
+    "value": "Finish ten sets and runs in order. You will get stuck on one."
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "tags",
+    "value": "luck"
+  },
+  {
+    "bgg_id": 1258,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "pitch",
+    "value": "Grab the jewels and hang on while the bridge tries to throw you off."
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "tags",
+    "value": "dexterity"
+  },
+  {
+    "bgg_id": 3945,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "meanness",
+    "value": "5"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "pitch",
+    "value": "Conquer Middle-earth before the Ring's journey ends."
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "tags",
+    "value": "fighting,map-routes,luck"
+  },
+  {
+    "bgg_id": 4324,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "pitch",
+    "value": "Collect train cards, claim routes, and hope nobody takes yours."
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 9209,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "pitch",
+    "value": "Claim train routes across Europe, with tunnels to surprise you."
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 14996,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "complexity",
+    "value": "2.4"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "pitch",
+    "value": "Race around the world curing four diseases before they spread."
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 30549,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "pitch",
+    "value": "Talk to the castle animals and find out who stole the magic ring."
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 33643,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "complexity",
+    "value": "2.9"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "pitch",
+    "value": "Ten frantic minutes to plan, then watch your ship fall apart."
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "tags",
+    "value": "real-time"
+  },
+  {
+    "bgg_id": 38453,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "complexity",
+    "value": "1.6"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "pitch",
+    "value": "Defend your castle together while monsters pour out of the woods."
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 43443,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "pitch",
+    "value": "Finish the sentence in the worst possible way."
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "recommended_min_players",
+    "value": "6"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 50381,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "pitch",
+    "value": "Out-trade one rival for silk, spices, and camels."
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 54043,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "complexity",
+    "value": "3.5"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "pitch",
+    "value": "World War II in Europe on one enormous map."
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "setup_minutes",
+    "value": "45"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 61692,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "pitch",
+    "value": "Grab four treasures and fly out before the island sinks."
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 65244,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "pitch",
+    "value": "Grow bamboo faster than a hungry panda can eat it."
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 70919,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "pitch",
+    "value": "Shuffle two factions into one team. Yes, zombie pirates."
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 122522,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "pitch",
+    "value": "Some of Arthur's knights are traitors. Argue until you find them."
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "recommended_min_players",
+    "value": "7"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "tags",
+    "value": "bluffing"
+  },
+  {
+    "bgg_id": 128882,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "pitch",
+    "value": "One card in hand, one card drawn. Outguess everyone else."
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "tags",
+    "value": "bluffing"
+  },
+  {
+    "bgg_id": 129622,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "complexity",
+    "value": "1.4"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "pitch",
+    "value": "Claim to be anyone you like. Just don't get caught."
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "recommended_min_players",
+    "value": "5"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "tags",
+    "value": "bluffing"
+  },
+  {
+    "bgg_id": 131357,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "pitch",
+    "value": "Link up a clockwork city with gears, dice, and little robots."
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 131682,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "pitch",
+    "value": "Pick a card, pass the hand, grab the best sushi."
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 133473,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "pitch",
+    "value": "Dig up a flying machine before the sun and sand finish you."
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 136063,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "complexity",
+    "value": "2.6"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "pitch",
+    "value": "Jump into other people's bodies to fix time. Fail, and go again."
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "tags",
+    "value": "mystery,adventure"
+  },
+  {
+    "bgg_id": 146508,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "pitch",
+    "value": "Collect gems to buy cards that help you buy better cards."
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 148228,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "complexity",
+    "value": "3.2"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "pitch",
+    "value": "Explore uncharted seas in a world your group changes for good."
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "setup_minutes",
+    "value": "20"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "tags",
+    "value": "campaign,adventure,fighting"
+  },
+  {
+    "bgg_id": 148261,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "pitch",
+    "value": "The captain is dead. Fix the ship before the aliens get in."
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 159503,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "complexity",
+    "value": "2.8"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "pitch",
+    "value": "Save the world for a year, and live with every choice you make."
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "tags",
+    "value": "campaign,map-routes"
+  },
+  {
+    "bgg_id": 161936,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "complexity",
+    "value": "4.1"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "pitch",
+    "value": "You are the angry island. Drive the invaders off."
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "setup_minutes",
+    "value": "20"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 162886,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "complexity",
+    "value": "3.3"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "pitch",
+    "value": "Make Mars livable, and make sure your company gets the credit."
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 167791,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "pitch",
+    "value": "Two dwarves dig for gold and block each other's tunnels."
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 168215,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "pitch",
+    "value": "Draw cards until somebody explodes. Try not to be somebody."
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "tags",
+    "value": "silly-card-game,luck"
+  },
+  {
+    "bgg_id": 172225,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "pitch",
+    "value": "Build a civilization by drafting cards your rival wanted."
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 173346,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "pitch",
+    "value": "Flick penguins through doorways while the hall monitor chases them."
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "tags",
+    "value": "dexterity"
+  },
+  {
+    "bgg_id": 177524,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "pitch",
+    "value": "Keep the Enterprise in one piece while enemies close in."
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 193737,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "pitch",
+    "value": "Get through the Labyrinth and reach Toby before time runs out."
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 198447,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "complexity",
+    "value": "2.6"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "pitch",
+    "value": "Fight disease in 1848 with railroads and clean water."
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 198928,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "pitch",
+    "value": "Go through seven years of Hogwarts, building your deck as you go."
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "tags",
+    "value": "deckbuilder,campaign"
+  },
+  {
+    "bgg_id": 199042,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "complexity",
+    "value": "2.8"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "pitch",
+    "value": "Build a woodland town and fill it with charming critters."
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 199792,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "pitch",
+    "value": "Send history's great minds to invent things and grab the credit."
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 200785,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "pitch",
+    "value": "Collect magical books and shelve them in perfect order."
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 201825,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "complexity",
+    "value": "2.6"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "pitch",
+    "value": "Read the clues, roam London, and still lose to Sherlock."
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 204305,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "pitch",
+    "value": "One night, one vote, and you might not be who you were at bedtime."
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "recommended_min_players",
+    "value": "6"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "tags",
+    "value": "bluffing"
+  },
+  {
+    "bgg_id": 204431,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "pitch",
+    "value": "Head west together. Somebody will die of dysentery."
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "tags",
+    "value": "adventure,luck"
+  },
+  {
+    "bgg_id": 205322,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "complexity",
+    "value": "1.6"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "pitch",
+    "value": "Roll dice, collect coins, and buy your way to a bigger city."
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "tags",
+    "value": "engine-builder,luck"
+  },
+  {
+    "bgg_id": 205494,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "complexity",
+    "value": "1.4"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "pitch",
+    "value": "You cut the pizza, but everyone else picks first."
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 208895,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "pitch",
+    "value": "Rob a shopping mall together, against the clock, in silence."
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "tags",
+    "value": "real-time"
+  },
+  {
+    "bgg_id": 209778,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "pitch",
+    "value": "Get a video game hero through every level, with very few hints."
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 211940,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "pitch",
+    "value": "Build spaceships to escape a station whose computer wants you dead."
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 217353,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "pitch",
+    "value": "Your patients are dice. Heal them before they roll over and die."
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 218121,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "complexity",
+    "value": "3.2"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "pitch",
+    "value": "The plague won decades ago. Explore and rebuild what's left."
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "tags",
+    "value": "campaign,map-routes"
+  },
+  {
+    "bgg_id": 221107,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "complexity",
+    "value": "1.6"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "pitch",
+    "value": "Win more tricks than your rival, but don't get greedy."
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "tags",
+    "value": "trick-taking"
+  },
+  {
+    "bgg_id": 221965,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "complexity",
+    "value": "2.9"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "pitch",
+    "value": "Work a string of linked cases, with real online research."
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "tags",
+    "value": "mystery,campaign"
+  },
+  {
+    "bgg_id": 223321,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "complexity",
+    "value": "3.9"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "pitch",
+    "value": "Build mills and canals, then watch rivals burn your coal."
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 224517,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "pitch",
+    "value": "Draft pretty tiles, and stick someone else with the leftovers."
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 230802,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "pitch",
+    "value": "You've searched Lima and Cairo. Time is running out, gumshoes!"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 232944,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "pitch",
+    "value": "Plan the perfect 1950s suburb, one house number at a time."
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 233867,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "pitch",
+    "value": "Build an army of unicorns and wreck everyone else's."
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 234190,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "complexity",
+    "value": "1.4"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "pitch",
+    "value": "The rules and the goal keep changing. So does the Doctor."
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 235365,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "pitch",
+    "value": "Brew a potion from a bag of luck. Stop before it blows up."
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "tags",
+    "value": "luck"
+  },
+  {
+    "bgg_id": 244521,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "pitch",
+    "value": "Play your cards in order, together, without a word."
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 244992,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "pitch",
+    "value": "Wire up a rocket in a lightning storm and blast off together."
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "tags",
+    "value": "adventure,tile-building"
+  },
+  {
+    "bgg_id": 245271,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "pitch",
+    "value": "Fly between planets, win over the locals, and take control."
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 249689,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "pitch",
+    "value": "Build the weirdest meal you can and ruin everyone else's."
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 249816,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "pitch",
+    "value": "Wake up lost in a strange world and explore your way home."
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 251198,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "complexity",
+    "value": "1.0"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "pitch",
+    "value": "Say the words, spot the match, and slap the pile first."
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "recommended_min_players",
+    "value": "5"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "tags",
+    "value": "real-time,dexterity,silly-card-game"
+  },
+  {
+    "bgg_id": 253664,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "pitch",
+    "value": "Find the Elder Signs, dodge Cthulhu, and trust the wrong friend."
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "recommended_min_players",
+    "value": "5"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "tags",
+    "value": "bluffing"
+  },
+  {
+    "bgg_id": 253786,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "pitch",
+    "value": "Learn better spells and stun your classmate before they stun you."
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "tags",
+    "value": "deckbuilder,fighting"
+  },
+  {
+    "bgg_id": 254192,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "complexity",
+    "value": "2.4"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "pitch",
+    "value": "Play the villain, chase your own evil goal, and trip up the others."
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 256382,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "complexity",
+    "value": "1.4"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "pitch",
+    "value": "Lock the school gates before the zombies take over."
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "tags",
+    "value": "campaign"
+  },
+  {
+    "bgg_id": 256952,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "pitch",
+    "value": "Four adventurers, one treasure, and a very quick brawl."
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "tags",
+    "value": "fighting,silly-card-game"
+  },
+  {
+    "bgg_id": 260300,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "complexity",
+    "value": "2.5"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "pitch",
+    "value": "Hold back the invading tribes before Rome falls. Again."
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "tags",
+    "value": "map-routes,fighting"
+  },
+  {
+    "bgg_id": 260428,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "pitch",
+    "value": "Bet on a race where the camels ride on each other."
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "recommended_min_players",
+    "value": "5"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "tags",
+    "value": "luck"
+  },
+  {
+    "bgg_id": 260605,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "pitch",
+    "value": "Lead one civilization after another through all of history."
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 264647,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "pitch",
+    "value": "Everyone gets the same resources. Not everyone has room for them."
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 265736,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "pitch",
+    "value": "An escape room in a deck of cards, with the clock running."
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 266121,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "complexity",
+    "value": "2.5"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "pitch",
+    "value": "Fill a nature reserve with birds that set each other off."
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 266192,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "pitch",
+    "value": "Sneak into a shady company, poke at everything, and get out."
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 267814,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "complexity",
+    "value": "1.2"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "pitch",
+    "value": "One of you is the slasher. Everyone else, find the car keys."
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 269001,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "pitch",
+    "value": "Flip a card, cross off squares, and dig up the treasure."
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 270673,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "pitch",
+    "value": "Tilt the board together to steer a knight past the holes."
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "tags",
+    "value": "dexterity"
+  },
+  {
+    "bgg_id": 271785,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "complexity",
+    "value": "2.5"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "pitch",
+    "value": "Be a scoundrel. Take jobs, dodge debts, and get famous."
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "tags",
+    "value": "adventure,luck"
+  },
+  {
+    "bgg_id": 271896,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "pitch",
+    "value": "Scan the sky, use logic, and find the hidden planet first."
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 279537,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "pitch",
+    "value": "A whole escape room on your kitchen table."
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 279911,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "pitch",
+    "value": "Roll dice in a hurry to fly supplies where they're needed."
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "tags",
+    "value": "real-time,luck"
+  },
+  {
+    "bgg_id": 280789,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "complexity",
+    "value": "2.4"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "pitch",
+    "value": "Rescue oddly shaped cats and squeeze them all onto your boat."
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 281259,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "pitch",
+    "value": "Roll dice, rally the heroes, and hold off Voldemort together."
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "tags",
+    "value": "fighting,luck"
+  },
+  {
+    "bgg_id": 283211,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "pitch",
+    "value": "Win exactly the right tricks without showing anyone your hand."
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "tags",
+    "value": "trick-taking"
+  },
+  {
+    "bgg_id": 284083,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "pitch",
+    "value": "Run a frantic hospital where every job runs on a sand timer."
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "tags",
+    "value": "real-time,dexterity"
+  },
+  {
+    "bgg_id": 284217,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "complexity",
+    "value": "3.6"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "pitch",
+    "value": "Hire on as mercenaries for a long campaign of tactical fights."
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "tags",
+    "value": "campaign,adventure,fighting"
+  },
+  {
+    "bgg_id": 291457,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "pitch",
+    "value": "Big-headed wizards battle it out on a tiny map."
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 292031,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "complexity",
+    "value": "2.5"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "pitch",
+    "value": "Crack a modern crime in one evening, with help from the internet."
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 293531,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "pitch",
+    "value": "Build a city from odd-shaped tiles, and see it change every game."
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "tags",
+    "value": "tile-building,campaign"
+  },
+  {
+    "bgg_id": 295486,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "pitch",
+    "value": "Heroes team up, and each card you play helps the next player."
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 298047,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "pitch",
+    "value": "Travel the globe, see the sights, and beat the others there."
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 300442,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "pitch",
+    "value": "A silent ghost sends you visions. Work out what on earth they mean."
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 301767,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "pitch",
+    "value": "All the panic of Pandemic, in half an hour."
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 301919,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "complexity",
+    "value": "2.3"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "pitch",
+    "value": "Plan together, fight together, and defend the Amazons' island."
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 302193,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "pitch",
+    "value": "Describe one exact color using only a word or two."
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "recommended_min_players",
+    "value": "6"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 302520,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "complexity",
+    "value": "2.5"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "pitch",
+    "value": "Build an airline, then sell your routes to Pan Am for a profit."
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "tags",
+    "value": "map-routes"
+  },
+  {
+    "bgg_id": 303057,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "complexity",
+    "value": "2.4"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "pitch",
+    "value": "Aliens are coming down. Hold them off alone, one die at a time."
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "recommended_min_players",
+    "value": "1"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "tags",
+    "value": "fighting,campaign"
+  },
+  {
+    "bgg_id": 306735,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "pitch",
+    "value": "Shuffle the line of Pop-Tarts and eat the good ones first."
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 313536,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "pitch",
+    "value": "Assemble cards, gain powers. Maleficent!"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "tags",
+    "value": "silly-card-game"
+  },
+  {
+    "bgg_id": 313539,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "complexity",
+    "value": "3.0"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "pitch",
+    "value": "Cold War spies chase a deadly secret in a story that changes."
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "tags",
+    "value": "campaign,map-routes"
+  },
+  {
+    "bgg_id": 314040,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "pitch",
+    "value": "A small town full of suspects. Whodunnit?"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 315954,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "complexity",
+    "value": "3.1"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "pitch",
+    "value": "Grow a tech tree together, then race each other into space."
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 317985,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "pitch",
+    "value": "Solve murders by searching one enormous city map."
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 318977,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "complexity",
+    "value": "1.0"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "pitch",
+    "value": "Peek into the mouse house by flashlight, then try to remember it."
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 319754,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "pitch",
+    "value": "Win exactly the right tricks, now underwater and still not talking."
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "tags",
+    "value": "trick-taking"
+  },
+  {
+    "bgg_id": 324856,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "complexity",
+    "value": "1.4"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "pitch",
+    "value": "Win missions as a team, but one agent is secretly working against you."
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "tags",
+    "value": "trick-taking,bluffing"
+  },
+  {
+    "bgg_id": 324914,
+    "trait": "team_mode",
+    "value": "teams"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "pitch",
+    "value": "Dodge meteors, predators, and heartbreak. Outlive the others."
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "tags",
+    "value": "silly-card-game,luck"
+  },
+  {
+    "bgg_id": 325414,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "pitch",
+    "value": "Slide fruit baskets around your island to harvest and trade."
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 325698,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "complexity",
+    "value": "1.0"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "pitch",
+    "value": "Guess which bizarre facts are real. More of them than you think."
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 327897,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "pitch",
+    "value": "Build the perfect hand in a society that is anything but fair."
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 329465,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "complexity",
+    "value": "3.8"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "pitch",
+    "value": "Build a modern zoo that funds itself and saves some animals."
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "tags",
+    "value": "engine-builder"
+  },
+  {
+    "bgg_id": 342942,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "complexity",
+    "value": "1.6"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "pitch",
+    "value": "Roll fast, dodge faster, and beat the boss before time runs out."
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "tags",
+    "value": "real-time,campaign,adventure,luck"
+  },
+  {
+    "bgg_id": 344338,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "pitch",
+    "value": "Explore, gear up, and save the castle from the Beast."
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "tags",
+    "value": "adventure"
+  },
+  {
+    "bgg_id": 347137,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "complexity",
+    "value": "1.8"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "pitch",
+    "value": "Tour all of history and see the best bits in order."
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 353288,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "complexity",
+    "value": "1.0"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "pitch",
+    "value": "Find out who really paid attention to all those Disney movies."
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "complexity",
+    "value": "2.2"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "pitch",
+    "value": "Jedi race across the galaxy to hold off a droid army."
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "tags",
+    "value": "map-routes,fighting"
+  },
+  {
+    "bgg_id": 370913,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "complexity",
+    "value": "2.1"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "pitch",
+    "value": "Empire against Rebels, and your deck gets stronger as you fight."
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "tags",
+    "value": "deckbuilder,fighting"
+  },
+  {
+    "bgg_id": 374173,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "complexity",
+    "value": "1.9"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "pitch",
+    "value": "Play through the story together, one page of the book at a time."
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "tags",
+    "value": "adventure,campaign"
+  },
+  {
+    "bgg_id": 379005,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "pitch",
+    "value": "Everyone has a secret suspect. Be first to work out your own."
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "tags",
+    "value": "mystery"
+  },
+  {
+    "bgg_id": 380887,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "pitch",
+    "value": "Finish classic Disney films before the villains wreck them."
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 382229,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "complexity",
+    "value": "1.0"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "pitch",
+    "value": "Spot matching toppings faster than everyone and shout about it."
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "tags",
+    "value": "real-time,silly-card-game"
+  },
+  {
+    "bgg_id": 390151,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "complexity",
+    "value": "1.7"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "meanness",
+    "value": "2"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "pitch",
+    "value": "Run a cozy café staffed by capybaras and win over the regulars."
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 406498,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "complexity",
+    "value": "1.1"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "party_game",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "pitch",
+    "value": "Draw a card, keep a card, grab power."
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "setup_minutes",
+    "value": "1"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "tags",
+    "value": "silly-card-game,bluffing"
+  },
+  {
+    "bgg_id": 411404,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "pitch",
+    "value": "Stack up tiny landscapes that make animals want to move in."
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "tags",
+    "value": "tile-building"
+  },
+  {
+    "bgg_id": 414317,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "pitch",
+    "value": "Hamlet, Shakespeare, and a fairy queen settle it with a fight."
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "setup_minutes",
+    "value": "5"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "tags",
+    "value": "fighting"
+  },
+  {
+    "bgg_id": 415945,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "complexity",
+    "value": "1.5"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "meanness",
+    "value": "4"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "pitch",
+    "value": "Two giant monsters, one city, and a fistful of dice."
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "tags",
+    "value": "fighting,luck"
+  },
+  {
+    "bgg_id": 422484,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "complexity",
+    "value": "3.9"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "meanness",
+    "value": "3"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "pitch",
+    "value": "Command as a famous captain, with a deck that plays like them."
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "recommended_min_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "setup_minutes",
+    "value": "10"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "tags",
+    "value": "deckbuilder"
+  },
+  {
+    "bgg_id": 422541,
+    "trait": "team_mode",
+    "value": "free-for-all"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "dice",
+    "value": "yes"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "pitch",
+    "value": "DC heroes fight zombies, and some of the zombies are DC heroes."
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "setup_minutes",
+    "value": "15"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "tags",
+    "value": "adventure,fighting"
+  },
+  {
+    "bgg_id": 422898,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "complexity",
+    "value": "1.3"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "pitch",
+    "value": "Slack off together, and don't let the senior officers catch you."
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "recommended_min_players",
+    "value": "4"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "setup_minutes",
+    "value": "3"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "tags",
+    "value": "silly-card-game,luck"
+  },
+  {
+    "bgg_id": 426512,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "pitch",
+    "value": "Take the Ring from the Shire, one card trick at a time."
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "tags",
+    "value": "trick-taking,campaign"
+  },
+  {
+    "bgg_id": 429293,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "complexity",
+    "value": "1.6"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "pitch",
+    "value": "Talk it over, then place your cards around a clock in silence."
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 440540,
+    "trait": "team_mode",
+    "value": "co-op"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "complexity",
+    "value": "2.0"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "dice",
+    "value": "no"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "meanness",
+    "value": "1"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "party_game",
+    "value": "no"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "pitch",
+    "value": "The fellowship is broken. The card tricks carry on."
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "recommended_min_players",
+    "value": "3"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "setup_minutes",
+    "value": "2"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "tags",
+    "value": "trick-taking,campaign"
+  },
+  {
+    "bgg_id": 448271,
+    "trait": "team_mode",
+    "value": "co-op"
+  }
+]
