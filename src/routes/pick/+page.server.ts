@@ -12,17 +12,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  const guesses = await guessStore().forSession(session.id);
+  const guesses = await guessStore().forPerson(session.id, locals.personId);
   const input: RecommendationInput = { personId: locals.personId, session, games, votes };
 
   // Scout first
   if (!scoutDone(input)) {
-    const game = nextScoutGame(input)!;
-    redirect(303, `/scout/${game.id}`);
+    redirect(303, `/scout`);
+  // Scout done
+  } else if (guesses.length === 0) {
+    redirect(303, '/scout/done');
   // Present hunches
   } else if (!hunchDone({ ...input, guesses })) {
-    const hunch = nextHunch({ ...input, guesses })!;
-    redirect(303, `/hunch/${hunch.game.id}`);
+    redirect(303, `/hunch`);
   } else {
     redirect(303, '/leaders');
   }

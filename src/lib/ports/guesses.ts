@@ -5,4 +5,6 @@ export interface GuessStore {
   record(session: string, guess: Guess): Promise<void>;
   // Every guess in a session, from everyone.
   forSession(session: string): Promise<Guess[]>;
+  // One person's guesses in a session.
+  forPerson(session: string, person: string): Promise<Guess[]>;
 }
