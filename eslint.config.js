@@ -67,7 +67,7 @@ export default defineConfig(
             {
               regex: '^(?!\\./(?!\\.\\.)|#lib/core/)',
               message:
-                'Core may only import from core. Take the data as an argument and let the route load it, like makeRecommendation(person, games).'
+                'Core may only import from core. Take the data as an argument and let the route load it, like nextScoutGame(input).'
             }
           ]
         }

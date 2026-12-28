@@ -88,13 +88,3 @@ export function recommendationTiers(input: RecommendationInput): GameCandidate[]
   });
   return tiers;
 }
-
-// Picks at random from the best tier. Null once this person has voted on every game that fits.
-export function makeRecommendation(
-  input: RecommendationInput,
-  random: () => number = Math.random
-): GameCandidate | null {
-  const [best] = recommendationTiers(input);
-  if (!best) return null;
-  return best[Math.floor(random() * best.length)];
-}

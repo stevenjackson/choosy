@@ -1,5 +1,6 @@
 import { matchesFor } from './matches';
-import { unvotedFits, type RecommendationInput } from './recommend';
+import type { GameCandidate } from './game';
+import { recommendationTiers, unvotedFits, type RecommendationInput } from './recommend';
 import { cardCount } from './votes';
 
 // Scout ends early once this many cards are used up, and only if few enough games are left.
@@ -14,4 +15,14 @@ export function scoutDone(input: RecommendationInput): boolean {
   const cards = cardCount(input.votes, input.personId);
   if (cards >= CARDS_TO_END) return true;
   return cards >= CARDS_TO_NARROW && matchesFor(input).gamesInPlay <= NARROW_GAMES_LEFT;
+}
+
+// Picks the next game to scout: at random from the best tier. Null once this person has voted on every game that fits.
+export function nextScoutGame(
+  input: RecommendationInput,
+  random: () => number = Math.random
+): GameCandidate | null {
+  const [best] = recommendationTiers(input);
+  if (!best) return null;
+  return best[Math.floor(random() * best.length)];
 }
