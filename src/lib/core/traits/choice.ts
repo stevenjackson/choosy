@@ -14,18 +14,25 @@ export function choiceOptions(
     }));
 }
 
-// How far a game misses one choice trait answer. 0 when it has the answered value, half the penalty when it has none set, the full penalty when it has a different one.
+// The parts of a choice trait's config that scoring reads.
+export type ChoiceMissConfig = {
+  missPenalty: number;
+  scoringDefault: string | undefined;
+};
+
+// How far a game misses one choice trait answer. 0 when it has the answered value, the full penalty when it has a different one.
+// A game with no value set is scored as having scoringDefault, so it is never special-cased.
 // Votes that aren't answers to this trait are never missed.
 export function calculateChoiceMiss(
   candidate: GameSummary,
   vote: Vote,
   trait: keyof GameSummary,
-  missPenalty: number
+  choice: ChoiceMissConfig
 ): number {
   if (vote.trait !== trait) return 0;
-  if (candidate[trait] === vote.value) return 0;
-  if (candidate[trait] === undefined) return missPenalty / 2;
-  return missPenalty;
+  const value = candidate[trait] ?? choice.scoringDefault;
+  if (value === vote.value) return 0;
+  return choice.missPenalty;
 }
 
 // The label for a choice trait's value: the label its own config gives that answer.

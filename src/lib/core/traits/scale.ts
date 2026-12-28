@@ -6,6 +6,8 @@ export type ScaleConfig = {
   steps: readonly number[];
   answers: { lower: string; higher: string };
   valueOf: (game: GameSummary) => number | undefined;
+  // The value scoring assumes for a game with no value set. Display and editing still show it blank.
+  scoringDefault?: number;
 };
 
 // A scale trait's steps, in order, e.g. playtime's setup time options or complexity's levels.
@@ -50,16 +52,16 @@ export function scaleOptions(config: ScaleConfig, game: GameSummary) {
   ];
 }
 
-// How far a game misses a scale answer, in steps. A game with no value set misses by 0, since we don't know it's wrong.
+// How far a game misses a scale answer, in steps. A game with no value set scores as scoringDefault; with none, it misses by 0, since we don't know it's wrong.
 export function calculateScaleMiss(
   config: ScaleConfig,
   candidate: GameSummary,
   vote: Vote,
   games: GameSummary[]
 ): number {
-  const value = config.valueOf(candidate);
+  const value = config.valueOf(candidate) ?? config.scoringDefault;
   const said = games.find((game) => game.id === vote.game);
-  const saidValue = said && config.valueOf(said);
+  const saidValue = said && (config.valueOf(said) ?? config.scoringDefault);
   if (value === undefined || saidValue === undefined) return 0;
   const answer =
     vote.value === config.answers.lower

@@ -20,6 +20,7 @@ export const TRAITS = {
     steps: [2, 3, 4, 5],
     answers: { lower: 'simpler', higher: 'heavier' },
     valueOf: (game: GameSummary) => game.complexity,
+    scoringDefault: 3,
     prompt: 'Simpler, heavier?',
     labels: { simpler: 'Simpler', heavier: 'Heavier' },
     stepLabels: { 2: 'Light', 3: 'Medium', 4: 'Complex', 5: 'Heavy' } as Record<number, string>,
@@ -32,6 +33,8 @@ export const TRAITS = {
     label: 'Team Mode',
     values: ['co-op', 'teams', 'free-for-all'],
     missPenalty: 2,
+    // Scoring assumes this answer for a game with no value set. Display and editing still show it blank.
+    scoringDefault: 'free-for-all',
     prompt: 'Another way?',
     labels: { 'co-op': 'Work together', teams: 'In teams', 'free-for-all': 'Free-for-all' },
     valueLabel(value: string) {
@@ -150,7 +153,7 @@ export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary
   switch (trait.kind) {
     case 'choice': {
       const { name, trait: choice } = choiceTrait(traitName);
-      return calculateChoiceMiss(candidate, vote, name, choice.missPenalty);
+      return calculateChoiceMiss(candidate, vote, name, choice);
     }
     case 'scale':
       return calculateScaleMiss(trait, candidate, vote, games);

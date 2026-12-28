@@ -92,8 +92,9 @@ describe('complexity trait', () => {
     expect(traitMiss(game(3, { complexity: 1.5 }), answer, games)).toBe(0);
   });
 
-  it('misses no steps for a game with no complexity value', () => {
+  it('scores a game with no complexity value as Medium (3)', () => {
     const games = [game(1, { complexity: 2.3 }), game(2)];
-    expect(traitMiss(game(2), complexityVote(1, 'heavier'), games)).toBe(0);
+    // game 1 buckets to Medium, so "heavier" is one step past an unset game scored as Medium
+    expect(traitMiss(game(2), complexityVote(1, 'heavier'), games)).toBe(1);
   });
 });
