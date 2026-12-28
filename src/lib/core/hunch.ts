@@ -74,6 +74,9 @@ export function hunchForGame(input: RecommendationInput, gameId: number): Hunch 
 // The length of this array is how many hunches a person gets.
 const HUNCH_CONFIDENCES: readonly number[] = [1, 0.6, 0.4];
 
+// How many hunches a person gets in the round, so a page can show that many progress marks.
+export const HUNCH_COUNT = HUNCH_CONFIDENCES.length;
+
 export type NextHunchInput = RecommendationInput & { guesses: Guess[] };
 
 // The next hunch for this person in the round: the confidence is picked by how many guesses they've had so far.

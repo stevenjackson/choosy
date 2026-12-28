@@ -1,7 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
-import { hunchForGame } from '#lib/core/hunch';
+import { HUNCH_COUNT, hunchForGame } from '#lib/core/hunch';
 import type { RecommendationInput } from '#lib/core/recommend';
+import { personVotes } from '#lib/core/votes';
 import type { Choice } from '#lib/ports/votes';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -17,11 +18,27 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
   const hunch = hunchForGame(input, Number(params.gameId));
   if (!hunch) redirect(303, '/pick');
-  return { setup: session, hunch: { game: hunch.game, guess: hunch.guess, chance: hunch.chance } };
+
+  // One mark per envelope already answered: true when the guess matched the person's Yes or No.
+  const guesses = await guessStore().forPerson(session.id, locals.personId);
+  const marks = guesses.map((guess) => {
+    const vote = personVotes(votes, locals.personId).find(
+      (candidate) => candidate.game === guess.game && candidate.trait === null
+    );
+    return vote?.value === guess.guess;
+  });
+
+  return {
+    setup: session,
+    hunch: { game: hunch.game, guess: hunch.guess, chance: hunch.chance },
+    marks,
+    total: HUNCH_COUNT
+  };
 };
 
 export const actions: Actions = {
-  // Records the person's answer as a vote, and the sealed guess as a guess. Then picks again.
+  // Records the person's answer as a vote, and the sealed guess as a guess. Returns both so the page can open the envelope.
+  // Stays on this game: "Next envelope" picks again.
   answer: async (event) => {
     const form = await event.request.formData();
     const session = await sessionStore().current();
@@ -29,19 +46,21 @@ export const actions: Actions = {
 
     const game = Number(event.params.gameId);
     const person = event.locals.personId;
+    const choice = form.get('choice') as Choice;
+    const guess = form.get('guess') as Choice;
 
     await voteStore().record({
       session: session.id,
       person,
       game,
-      choice: form.get('choice') as Choice
+      choice
     });
     await guessStore().record(session.id, {
       person,
       game,
-      guess: form.get('guess') as Choice,
+      guess,
       chance: Number(form.get('chance'))
     });
-    redirect(303, '/pick');
+    return { choice, guess };
   }
 };

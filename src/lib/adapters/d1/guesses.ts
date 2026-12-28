@@ -19,7 +19,9 @@ export const d1GuessStore = (db: D1Database): GuessStore => ({
 
   async forPerson(session, person) {
     const { results } = await db
-      .prepare('SELECT person, game, guess, chance FROM guesses WHERE session = ? AND person = ?')
+      .prepare(
+        'SELECT person, game, guess, chance FROM guesses WHERE session = ? AND person = ? ORDER BY time, rowid'
+      )
       .bind(session, person)
       .all<Guess>();
     return results.map(({ person, game, guess, chance }) => ({ person, game, guess, chance }));

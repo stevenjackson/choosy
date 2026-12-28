@@ -1,9 +1,25 @@
 <script lang="ts">
-  import Cover from '#lib/components/Cover.svelte';
+  import { enhance } from '$app/forms';
+  import { resolve } from '$app/paths';
   import { timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
-  const { data }: PageProps = $props();
+  const { data, form }: PageProps = $props();
+
+  // Set once the person has answered: the action returns what they said and what was sealed.
+  const called = $derived(form !== null && form !== undefined && form.choice === form.guess);
+
+  // One mark per envelope answered, the one just given included (the page isn't reloaded after it).
+  const answered = $derived(form ? [...data.marks, called] : data.marks);
+  const hits = $derived(answered.filter(Boolean).length);
+  // After the last envelope, the round is over: pick decides where that leads.
+  const lastEnvelope = $derived(answered.length >= data.total);
+  const dots = $derived(
+    Array.from({ length: data.total }, (_, i) => {
+      if (i >= answered.length) return 'pending';
+      return answered[i] ? 'hit' : 'miss';
+    })
+  );
 </script>
 
 <svelte:head>
@@ -17,25 +33,89 @@
     </span>
   </div>
 
-  <h2>Sealed envelope</h2>
-
-  <form method="POST" action="?/answer" class="hunch">
-    <div class="card">
-      <div class="art">
-        <div class="cover"><Cover name={data.hunch.game.name} /></div>
-        <h1 class="title">{data.hunch.game.name}</h1>
-      </div>
-      <p class="pitch">{data.hunch.game.pitch ?? "It's a secret to everybody"}</p>
+  <div class="progress">
+    <div class="marks">
+      {#each dots as mark, i (i)}
+        <span aria-hidden="true" class={['mark', mark]}></span>
+      {/each}
     </div>
+    <p class="caption">
+      {answered.length ? `Called ${hits} of ${answered.length}` : 'Three guesses to prove it'}
+    </p>
+  </div>
 
+  <!-- Stays on the page after submit: the action returns the answer, and the envelope opens with it. -->
+  <form
+    method="POST"
+    action="?/answer"
+    class="hunch"
+    {@attach enhance(() => async ({ update }) => {
+      await update({ reset: false, invalidateAll: false });
+    })}
+  >
     <!-- The guess is sealed: it's sent back on submit, never shown. -->
     <input type="hidden" name="guess" value={data.hunch.guess} />
     <input type="hidden" name="chance" value={data.hunch.chance} />
 
-    <div class="answers">
-      <button type="submit" name="choice" value="no" class="nope">Not for me</button>
-      <button type="submit" name="choice" value="yes" class="yes">I'd play it</button>
+    <div class="envelope">
+      <svg
+        viewBox="0 0 300 250"
+        role="img"
+        aria-label={form
+          ? `Opened envelope. The guess was ${form.guess}`
+          : 'Sealed envelope holding my guess'}
+      >
+        <rect x="20" y="90" width="260" height="150" rx="12" fill="#4A3373" />
+        <!-- The card starts inside and pops up past the pocket when opened. -->
+        <g class={['card', { up: form }]}>
+          <rect x="50" y="100" width="200" height="126" rx="10" fill="#FFFFFF" />
+          <text
+            x="150"
+            y="156"
+            text-anchor="middle"
+            font-family="Rubik, sans-serif"
+            font-size="46"
+            font-weight="900"
+            fill="#1D1A2B"
+          >
+            {form ? (form.guess === 'yes' ? 'Yes' : 'No') : ''}
+          </text>
+        </g>
+        <path
+          d="M20 102 L150 186 L280 102 V228 Q280 240 268 240 H32 Q20 240 20 228 Z"
+          fill="#F4A7A0"
+        />
+        <path
+          d="M22 236 L128 172 M278 236 L172 172"
+          stroke="#C97A78"
+          stroke-width="3"
+          fill="none"
+        />
+        <!-- The flap and seal are only there while sealed. -->
+        {#if !form}
+          <path d="M20 100 Q20 90 32 90 H268 Q280 90 280 100 L150 186 Z" fill="#FFC2BC" />
+          <circle cx="150" cy="178" r="17" fill="#C8402F" />
+        {/if}
+      </svg>
     </div>
+
+    <div class="info">
+      <h1 class="title">{data.hunch.game.name}</h1>
+      <p class="pitch">{data.hunch.game.pitch ?? "It's a secret to everybody"}</p>
+    </div>
+
+    {#if form}
+      <!-- The whole panel is the link, so the tap doesn't have to land on the words. -->
+      <a class={['reveal', { miss: !called }]} href={resolve('/pick')}>
+        <h2>{called ? 'Called it' : 'You surprised me'}</h2>
+        <span class="next">{lastEnvelope ? 'Move on' : 'Next envelope'}</span>
+      </a>
+    {:else}
+      <div class="answers">
+        <button type="submit" name="choice" value="no" class="nope">Not for me</button>
+        <button type="submit" name="choice" value="yes" class="yes">I'd play it</button>
+      </div>
+    {/if}
   </form>
 </main>
 
@@ -45,104 +125,148 @@
     min-height: min(100dvh, 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.8125rem;
+    background: #674f97;
+    color: #ffffff;
   }
 
   .top {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.25rem 0;
   }
   .badge {
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 0.875rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.55);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
   }
 
-  h2 {
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 1.5rem 1.25rem 0;
+  }
+  .marks {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .mark {
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+  }
+  .mark.hit {
+    background: #ffffff;
+  }
+  .mark.miss {
+    background: #1d1a2b;
+  }
+  .caption {
     margin: 0;
-    font-size: 1.0625rem;
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: 1rem;
+    font-weight: 500;
   }
 
   .hunch {
     display: flex;
     flex-direction: column;
     flex: 1;
-    gap: 0.8125rem;
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    background: #ffffff;
-    border-radius: 24px;
-    box-shadow: 0 8px 0 rgb(29 26 43 / 0.18);
-    overflow: hidden;
   }
 
-  .art {
+  .envelope {
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex: 1;
-    min-height: 220px;
+    padding: 2rem 2.5rem;
   }
-  .cover {
-    position: absolute;
-    inset: 0;
+  .envelope svg {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+  }
+  /* The card sits inside the envelope until it's opened, then pops up past the pocket. */
+  .card {
+    transition: transform 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .card.up {
+    transform: translateY(-84px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+
+  .reveal {
+    display: flex;
+    text-decoration: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1.25rem 2rem;
+    background: #ffffff;
+    color: #1d1a2b;
+    text-align: center;
+  }
+  .reveal.miss {
+    background: #ffc531;
+  }
+  .reveal h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 900;
+  }
+  .next {
+    color: #1d1a2b;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  .info {
+    padding: 0 1.25rem 1.5rem;
+    text-align: center;
   }
   .title {
-    position: absolute;
-    top: 1rem;
-    left: 1.125rem;
-    right: 1.125rem;
     margin: 0;
-    color: #ffffff;
-    font-size: 2.375rem;
+    font-size: 2.25rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
-    text-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
   }
-
   .pitch {
-    margin: 0;
-    padding: 0.875rem 1rem;
+    margin: 0.75rem 0 0;
     font-size: 1.0625rem;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.4;
   }
 
   .answers {
     display: flex;
-    gap: 0.625rem;
   }
   .answers button {
-    min-height: 64px;
+    min-height: 120px;
     border: 0;
-    border-radius: 999px;
     font: inherit;
+    font-weight: 900;
     cursor: pointer;
   }
   .answers .nope {
     flex: 1;
-    background: #ffffff;
-    color: #1d1a2b;
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-  .answers .yes {
-    flex: 2;
-    background: #1d1a2b;
+    background: #2d2658;
     color: #ffffff;
     font-size: 1.5rem;
-    font-weight: 900;
+  }
+  .answers .yes {
+    flex: 1;
+    background: #ffffff;
+    color: #1d1a2b;
+    font-size: 1.5rem;
   }
 </style>
