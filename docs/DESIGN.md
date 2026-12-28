@@ -4,6 +4,8 @@ Choosy helps a group pick a board game. Each person reacts to real games on thei
 
 Prototype: [canvas](https://claude.ai/artifact/GbbF18gUF53iceaXuJzDGp), artboard **A2. Tap the facts**
 
+Phases prototype: [Choosy: road to the finale](https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux)
+
 ## Principles
 
 - **A game is an example, not just a candidate.** With about 120 games, most votes teach the app about traits (length, meanness), not about that one game.
@@ -11,14 +13,94 @@ Prototype: [canvas](https://claude.ai/artifact/GbbF18gUF53iceaXuJzDGp), artboard
 - **Work for people who haven't played it.** A box cover alone isn't enough.
 - **Voting is optional.** Nobody has to play Choosy to play the board game.
 - **Ask a little at a time.** Three facts per card, never the full list.
-- **No real-time pressure.** People join, vote and leave whenever they like.
+- **No real-time pressure before the finale.** People join, vote and leave whenever they like. The finale is the one timed part, and it only starts when someone starts it.
+- **Build to something.** Each round asks a different question, looks different and asks for fewer decisions than the last.
+- **Good enough wins.** We're finding a game that suits tonight, not the best game ever. Anyone can say "Pick for us" at any point.
 
 ## Flow
 
 1. **Setup:** the first person sets player count and time available.
-2. **Cards:** each person reacts to games, for as long as they like.
-3. **Leaders:** anyone can check the ranking and vote directly, at any point.
-4. **Final:** someone taps "We're playing this".
+2. **Scout:** react to games, so the app learns what you like.
+3. **Hunch:** the app guesses your answers, to test what it learned.
+4. **Champion:** send one game to the finale. With one voter, king of the hill replaces this and the finale.
+5. **Finale:** the group watches games drop out, and each person can save one.
+6. **Winner:** play it, or re-roll. If there's time left, it comes with next courses.
+
+**Pick for us** skips from any round straight to a winner.
+
+## Phases
+
+Each round has its own background, layout and main action, so it's obvious you've moved on. Between Scout, Hunch and Champion, a full screen shows how many games are left and introduces the next round.
+
+| Round            | Background           | Layout                          | Main action                 |
+| ---------------- | -------------------- | ------------------------------- | --------------------------- |
+| Scout            | Marigold             | One card under a shelf of games | Nope and Yes                |
+| Hunch            | Purple               | A sealed envelope               | Not for me and I'd play it  |
+| Champion         | Brick red            | Three stacked posters           | Send in the game you picked |
+| Finale           | Ink                  | A trapdoor and a countdown      | Save it                     |
+| King of the hill | Sky blue             | Two games on a green hill       | Tap the game to keep        |
+| Winner           | The game's own cover | Full screen                     | We're playing this          |
+
+### Scout
+
+- The card from [Cards](#cards), with the shelf above it. Spines fall as games stop fitting.
+- Ends when the app is confident enough, with a limit on cards. The prototype stops after 3 to 5 cards. Just right doesn't count as a card.
+
+### Hunch
+
+- The app says what it thinks you want: "I think you want a free-for-all, with some rules to chew on, for 30 to 45 minutes."
+- It shows a game with its guess sealed in an envelope. You answer, then the envelope opens.
+- Your answers count as normal votes, so a wrong guess improves the match.
+- The prototype plays three envelopes. At least one is a game it expects you to turn down.
+
+### Champion
+
+- You're dealt three games: your best match, one that suits everyone, and a long shot you haven't seen.
+- The one you pick goes to the finale under your name.
+- **Deal three more** is for "not these". It works once, so nobody ends up browsing the whole list.
+- **I'm easy** is for "I don't mind". You send no champion but keep your save, so you help decide whose game survives. The finale runs with one fewer game.
+- If everyone is easy, skip the finale and go straight to **Pick for us**.
+
+### Finale
+
+- The lineup is everyone's champions plus a wildcard: a strong group match that you haven't seen. It can win often, and that's fine: nobody has seen every game, so finding one the group likes better is the point.
+- **The wildcard goes on the trapdoor first.** Nobody chose it, so someone has to spend a save to keep it.
+- After that, the game with the lowest group fit goes on the trapdoor. Each game gets a short countdown (7 seconds in the prototype).
+- The trapdoor says what the game does to the evening: **Takes the whole evening** or **Leaves room for more**. People should know that before they spend a save.
+- **Each person has one save** for the whole finale. A saved game is safe until every other game left has been saved or dropped.
+- **You can't save your own champion.** Someone else has to want it too, so talk them into it.
+- **Let it fall** skips the rest of the countdown.
+- The last game standing wins.
+- **There's no veto.** Champions are picked at different times, so a veto would mean throwing out a game someone already sent. Dislikes count in softer ways: a Nope lowers a game's group fit, which puts it on the trapdoor sooner, and the group can re-roll any winner.
+
+### King of the hill (one voter)
+
+Saves need other people. With one voter, this replaces Champion and Finale. A table sharing one tablet counts as one voter.
+
+- Scout and Hunch work the same as with a group.
+- The app picks five good matches, at least two of them games the voter hasn't seen.
+- Two games face off. Tap the one you'd rather play. It holds the hill, and the next challenger arrives.
+- The strongest match comes last, so it builds up. Four taps give a winner.
+- There's no countdown, so a table can argue first.
+- Each game says how much of the evening it leaves.
+- Next courses and re-rolls work the same. The fit list is the one voter's own.
+
+### Winner
+
+- **We're playing this** ends the session.
+- **Re-roll** is unlimited. Each one moves to the next game down the group's fit list, and a rejected game doesn't come back.
+- **Pick for us** uses the same list, starting at the top.
+- Once you've chosen, it suggests two similar games in case the box is missing.
+
+### Next courses
+
+The winner is the main course. If it leaves time over, the app fills the rest of the evening, so a 15 minute winner doesn't end a 2 hour night.
+
+- The winner takes its time first. Only games that fit the time left are offered.
+- Fill from the finale's dropped games, last to fall first, then from the group's fit list. Losing the finale can still mean getting played.
+- Count setup time between games, or the evening won't really fit.
+- If nothing else fits, the winner stands alone. That's also when the trapdoor says **Takes the whole evening**.
+- Re-rolling the winner works out the courses again. Rejected games don't come back as courses.
 
 ## Screens
 
@@ -51,15 +133,15 @@ Top to bottom:
 ### Leaders
 
 - Top five games. The first is large, with **We're playing this**.
-- Every game has **Yes** and **Please no**. Tap a game for its sheet, which can also pick it.
+- Every game has **Yes**. Tap a game for its sheet, which can also pick it.
 - Can include games nobody has seen yet, if they fit what people said.
-- Shows who said Yes. A "Please no" shows only as "Someone said please no".
+- Shows who said Yes.
 - **Back to cards** and **Undo**.
 
-### Final
+### Winner screen
 
 - Large cover, pitch, who can teach it.
-- **Change our minds** returns to Leaders. **New session** starts again.
+- **Re-roll** moves to the next best game. **New session** starts again.
 
 ## Fact buttons
 
@@ -85,19 +167,14 @@ Tapping a fact swaps the row for its answers.
 | Nope                  | Not this. Counts half if you haven't played it. |
 | Shorter, Meaner, etc. | Next card goes that way. After that, a lean.    |
 | Just right            | Lean toward this value.                         |
-| Please no             | Strong objection. Sinks the game for the group. |
 | No votes              | Fine with anything.                             |
 
 ## Choosing the next card
 
-- **Cards 1 to 3:** varied games, based only on you, to learn quickly.
-- **Cards 4 to 7:** your best fits, steering away from games someone else would probably dislike.
-- **Card 8 onward:** mostly the group's top games that you haven't reacted to.
-- **After card 10:** suggest stopping, with "That's enough to go on", **See leaders** and **Keep going**. Just right doesn't count as a card.
-- **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
-- **"Please no" removes a game** from everyone's cards.
+- **Rounds, not card counts,** decide what a card is for. Scout learns what you like, Hunch tests it, and other people's tastes come in at Champion.
+- **Your own answer always wins.** Tap Deeper and you get a deeper game.
 - **Cards never say who influenced them.**
-- The prototype doesn't do group steering yet. It uses only your own votes. Details are in [ALGORITHM.md](ALGORITHM.md#cards-and-ranking).
+- **Other people never affect your Scout or Hunch.** Details are in [ALGORITHM.md](ALGORITHM.md#rounds).
 - **The next card obeys your tap.** Tap Longer and the next game is longer, whatever you said before.
 - **After that, answers are leans, not limits.** Games that miss your answers by a little come up later, and games that miss by a lot come up last. None are removed. Details are in [ALGORITHM.md](ALGORITHM.md#fact-answers).
 - **Ranges are inferred, not shown.** "Nicer than Root" and "Meaner than Wingspan" together make a range.
@@ -120,7 +197,7 @@ Tapping a fact swaps the row for its answers.
 | White         | `#FFFFFF` | Cards, secondary buttons                      |
 | Lilac grey    | `#ECEAF2` | Quiet buttons and tags on white               |
 | Pale marigold | `#FFE9A8` | "Just right"                                  |
-| Brick red     | `#C8402F` | Active "Please no"                            |
+| Brick red     | `#C8402F` | Champion background                           |
 
 - **Type:** Rubik. 900 for titles and game names, 700 for buttons, 400 to 500 for body. Nothing below 13px.
 - **Shape:** 24px corners on cards, 18px on fact buttons, full pills for actions.
@@ -136,6 +213,12 @@ Tapping a fact swaps the row for its answers.
 
 ## Open questions
 
+- **How many Scout cards and Hunch envelopes?** 3 to 5 and 3 are guesses. With random answers in the prototype, about 47 of 122 games were left after Scout and 36 after Hunch. Tune with real votes.
+- **When do we decide there's only one voter?** The obvious moment is the end of Hunch. What if a second person joins after that?
+- **Does the finale need everyone together?** The prototype assumes so. If someone has left, does their champion still compete?
+- **Is leaving out "Please no" OK?** If groups keep re-rolling because one person can't stand the winner, we need something stronger.
+- **Does Leaders still have a place?** The phases prototype doesn't have it.
+- **Do people try to beat the Hunch?** If they answer to fool the app, the votes stop being useful.
 - **Two taps for a direction:** does it feel slow compared with one?
 - **Leaders reorder as you vote:** should rows hold still until you leave the screen?
 - **Who knows which games:** the prototype assumes you know a game unless you say otherwise. Better to record it once per person, outside a session?
@@ -152,4 +235,3 @@ Tapping a fact swaps the row for its answers.
 
 - **Your picks:** a private list of your own fact answers, each with Remove. Add it if people ask why they're seeing a game.
 - **This or that:** a single head-to-head round to settle a close finish.
-- **Several short games** to fill a longer evening.

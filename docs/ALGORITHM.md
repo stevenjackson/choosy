@@ -1,6 +1,6 @@
-# Choosy algorithm: time and fit
+# Choosy algorithm: time, fit and rounds
 
-How we decide whether a game fits a session, and which game to show next. This file covers two things: time, which everything else depends on, and the card and ranking algorithm.
+How we decide whether a game fits a session, which game to show next, and how the group gets to a winner. The rounds themselves are described in [DESIGN.md](DESIGN.md#phases).
 
 ## Why this is hard
 
@@ -33,7 +33,7 @@ Anything between min and max is a fair guess. The midpoint is the default, so it
 
 **When nobody in the session knows the game,** multiply the estimate by **1.25**, because a first play usually takes longer. Teaching time must fit too (see DESIGN.md). The setup screen has no group, so its count leaves this out.
 
-## Fit
+## Fitting the session
 
 A game fits a session when:
 
@@ -44,12 +44,26 @@ The top time option, 4+ hours, has no upper limit.
 
 **Fit is a hard limit.** Games that don't fit fade from the setup shelf and never reach a card.
 
+## Time left for next courses
+
+The winner uses its time first. The rest of the evening can hold more games:
+
+`left = time we have − estimate(winner)`
+
+A next course fits when `setup + estimate ≤ left`. Each one we add takes its setup and estimate off what's left.
+
+- **Order:** the finale's dropped games, last to fall first, then the group's fit list. For one voter, use the games that lost on the hill, last to lose first, then their own fit list.
+- **Up to three courses.** From the fit list, skip games from the same family as one already on the menu, so it isn't three kinds of Pandemic.
+- **Never offer** a game the group rejected with a re-roll.
+- **The trapdoor label** uses the same check. If no other game fits after this one, it says "Takes the whole evening". Otherwise it says "Leaves room for more".
+- **4+ hours counts as 4 hours here,** because "no limit" has nothing to subtract from.
+
 ## Corrections
 
 - Games with bad data get fixed in `game_traits`, not in the import. Example: The Magical World of Disney Trivia has 0 minutes in the export.
 - A game with 0 minutes fits every time option, so it has to be corrected or excluded before it reaches the shelf.
 
-## Tuning
+## Tuning time
 
 Two numbers decide most of the fit behaviour: the position between min and max (0.5) and the first-play multiplier (1.25). Counts depend on both. For 4 players and 60 minutes:
 
@@ -62,64 +76,51 @@ Two numbers decide most of the fit behaviour: the position between min and max (
 
 Tune against real sessions, not against guesses. ARCHITECTURE.md's simulation plan applies here too: check that fit doesn't quietly hide games people would like.
 
-## Open questions
+## Open questions about time
 
 - Should we rate complexity as how much each player has to keep track of, instead of using BoardGameGeek's number? Spirit Island is rated as more complex than Terraforming Mars, but can feel simpler to play.
 - Does "4+ hours" really mean no limit, or should 4+ be a separate question (for example, "Is this a whole-evening game?")?
 - Should the first-play multiplier apply per game or per person? Someone who knows a game shouldn't be penalised because someone else doesn't.
 - How should solo games fit groups? A 1-player-only game never appears for a group of 2 or more, and that's correct for the setup, but worth confirming.
 
-## Cards and ranking
+## Rounds
 
-Two pure functions in `core`:
+| Round            | Uses                        | Picks                                                 |
+| ---------------- | --------------------------- | ----------------------------------------------------- |
+| Scout            | Your votes only             | The next card, to learn what you like                 |
+| Hunch            | Your votes only             | Games it expects a Yes to, and one it expects a No to |
+| Champion         | Your votes, then everyone's | Three games to choose from                            |
+| Finale           | Everyone's votes            | The wildcard, and who goes on the trapdoor            |
+| King of the hill | The one voter's votes       | Five games, weakest match first                       |
+| Winner           | Everyone's votes            | The next game down the fit list                       |
 
-- `nextCard(person, votes, games, session)` returns a game, its three facts and the "why" line.
-- `rankGames(votes, games, session)` returns the leaders.
+**Other people never affect your Scout or Hunch.** Otherwise whoever voted first would decide what everyone else gets to see. Their tastes come in at Champion. Nobody waits for anyone before the finale.
 
-### Picking cards
+## Fit
 
-Other people's votes steer your cards but don't filter them. If they did, whoever voted first would decide what everyone else gets to see.
+Two scores do most of the work.
 
-What picks your next card depends on how much you've voted and how much other people have:
+**Your fit** is how likely a game is to be what you want, given all your votes. Each vote multiplies a game's score by how well that game explains the vote:
 
-| Your cards | Others' votes                         | Chosen by                                                         |
-| ---------- | ------------------------------------- | ----------------------------------------------------------------- |
-| 1 to 3     | Ignored                               | You only. Varied games, to learn quickly.                         |
-| 4 onward   | None yet                              | Your fit                                                          |
-| 4 onward   | Some                                  | Your fit, minus a penalty for games others would probably dislike |
-| 8 onward   | Someone else has used 3 or more cards | Mostly top group games you haven't reacted to                     |
+- **Fact answer:** half for every step the game misses it by.
+- **Yes:** higher the more alike the game is to the one you said Yes to.
+- **Nope:** the reverse. No single vote rules a game out.
 
-If more than one row applies, use the lowest one. See [Other people's votes](#other-peoples-votes).
+**Group fit** combines everyone's:
 
-**Aim for about 10 cards each.** After the 10th, the app suggests Leaders, but anyone can keep going. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
+1. Divide each person's scores by their own best score, so more votes don't mean more say.
+2. Blend the average with the least happy person's score: `0.7 × average + 0.3 × lowest`.
 
-Ten cards don't have to find one person's perfect game. They have to put the games that fit in a rough order for the group.
+- People who haven't voted are left out, which treats them as fine with anything.
+- **The fit list** is every game that fits the session, best group fit first. It includes games nobody has seen. For one voter it's their own fit.
 
-- **Your own answer always wins.** Tap Deeper and you get a deeper game. The group only affects how big the step is.
-- **"Please no" removes the game** from everyone's cards, including the first 3.
-- **Cards never say who influenced them.**
+**Games left** is how many equally likely games would leave us this unsure. It starts at every game that fits the session and falls as we learn. It's the number on the screens between rounds. It never goes back up on screen, even if a surprising vote makes us less sure.
 
-### Other people's votes
+## Scout
 
-**When.** Your first 3 cards ignore everyone else, so we learn what you like before the group affects what you see. From card 4, we use whatever votes exist each time we pick a card. Nobody waits for anyone.
+Each card is the best unvoted game by the rules below. Avoid games from the same family as one already shown.
 
-**How.** Other people's answers add to the total miss (rule 2 below), at half weight:
-
-`total = your miss + 0.5 × average miss of the others who have voted`
-
-- **Your last tap still comes first.** Others' votes never change rule 1.
-- **Half weight is for cards only.** In the ranking, everyone counts equally.
-- **It's an average,** so a big group doesn't drown you out.
-- **The penalty grows with evidence.** One tap is a hint. Several in the same direction are a real limit.
-- **Only dislikes carry over** until you reach the top group games. Sharing likes too early would push everyone toward the first Yes.
-
-**If you vote first,** there is nothing to add, so your cards follow your own fit, even past card 8. When others vote later, Leaders updates. If you've already finished, the app offers a few catch-up cards: top group games you haven't reacted to. They're optional.
-
-**If you disagree,** cards don't settle it. Say you want Work together and someone else wants Free-for-all:
-
-- You keep getting mostly Work together games. Their answer counts equally against all of those, so it doesn't change their order. Their other answers, like playtime, do.
-- Once you reach the top group games, one card is the best Free-for-all game for your other answers. A Yes means your preference is soft. A Nope suggests the split is real.
-- If the split remains, Leaders says so and shows the best game from each side. The group decides.
+Stop after 3 cards if 30 games or fewer are left, and after 5 cards regardless. Yes, Nope and a direction each use up a card. Just right doesn't, because you stay on the same one.
 
 ### Fact answers
 
@@ -158,7 +159,7 @@ Just right misses by the number of steps away, in either direction. Say the Just
 
 Shorter and Longer are offered whenever any game that fits the session lies that way, even if you've voted on all of those. The answer still says what you like. When no unvoted game is left in that direction, the next card is the nearest miss.
 
-**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. From card 4, add other people's misses at half weight. The lowest total comes first. Pick at random among games that tie on both rules.
+**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. The lowest total comes first. Pick at random among games that tie on both rules.
 
 **Example.** You tap Shorter on a 1 hour game and get a 45 min one. You tap Longer:
 
@@ -181,28 +182,70 @@ Shorter and Longer are offered whenever any game that fits the session lies that
 
 - Repeated answers add up. Three taps on Shorter outweigh one on Work together.
 - Conflicting answers settle around a middle instead of leaving no games.
-- There is always another card until you've voted on every game that fits the session. That's a safety net. People should normally stop at about 10.
+- There is always another card until you've voted on every game that fits the session. That's a safety net. Scout normally ends long before that.
 - Votes must be read in order, because rule 1 depends on the latest one.
 
 ### Yes and Nope
 
-- **Yes** moves similar games up, across all their facts. Compare each game to the person's closest Yes, not to an average. Someone who likes a 20 min game and a 3 hour game isn't asking for 90 min.
+- **Yes** moves similar games up, across all their facts.
 - **Nope** moves very similar games down a little. It's the weakest signal, because we don't know what the person disliked.
 - **Fact answers** say the most, because they name the fact and the direction.
 
-### Ranking
+## Hunch
 
-- Player count and time are hard limits.
-- Rank every game that fits the session, including ones nobody has seen. After 10 cards each, the best game for the group may not have come up.
-- Each person's scores are put on the same scale, so more votes don't mean more say.
-- The result blends average fit with the least happy person's fit.
-- People who haven't voted are left out, which treats them as fine with anything.
-- If the group is split on something, Leaders says so and shows the best game from each side.
+- Score every unseen game by how alike it is to the games you probably want.
+- Pick two near the top, where the guess is Yes, and one near the bottom, where the guess is No. Shuffle them.
+- The answers are ordinary votes and update your fit straight away.
+- The sentence about what you want names the value of each fact that your votes raised the most, compared with how common it is on the shelf. Skip values with less than 15% of the total, so a rare one doesn't win on a fluke.
 
-### Tuning cards and ranking
+## Champion
+
+Deal three different games, leaving out any you said Nope to:
+
+1. **Your best match:** your highest fit.
+2. **Suits everyone:** the highest group fit.
+3. **Long shot:** the highest total of your fit and group fit, among games you haven't seen that aren't too close to your best match.
+
+**Deal three more** does the same again without the first three. **I'm easy** sends nothing. If everyone is easy, there's no finale, and the winner is the top of the fit list.
+
+## Finale
+
+**Lineup:** everyone's champions, plus the wildcard. The wildcard is the highest group fit among games that nobody sent and you haven't seen.
+
+**Who goes on the trapdoor:**
+
+1. The wildcard goes first.
+2. After that, the lowest group fit among games that aren't safe.
+3. A saved game is safe. When every game left is safe, they all stop being safe.
+4. The last game standing wins.
+
+Each person has one save and can't use it on their own champion. The finale always ends, because saves run out.
+
+**The wildcard wins a lot, on purpose.** In simulations it won about half the time, and usually won once someone saved it. It has the strongest fit of the games people haven't seen, so that's the algorithm doing its job.
+
+## King of the hill
+
+For one voter, instead of Champion and Finale.
+
+- Take three of their best matches, then their two best among games they haven't seen. Leave out any they said Nope to, and avoid two from the same family.
+- Order them weakest match first, so the strongest arrives last.
+- The game they tap holds the hill against the next one. Four taps give a winner.
+
+## Re-rolls and Pick for us
+
+Both walk down the fit list. **Pick for us** takes the top game. Each re-roll takes the next one that hasn't been rejected. Nothing is random, so the same votes always give the same order.
+
+## Tuning rounds and fit
 
 - All the numbers above are starting guesses.
-- Test them by simulating groups that disagree, such as one person who wants light games and one who wants heavy.
-- Compare no steering, soft steering and strict filtering.
-- Check that 10 cards each is enough: give simulated people known tastes, then see how well the top five suits them.
-- Measure how happy the least happy person is, and whether voting order changes the winner.
+- **How many Scout cards and Hunch envelopes?** With random answers in the prototype, about 47 of 122 games were left after Scout and 36 after Hunch. People with real preferences should narrow it faster.
+- Test with simulated people who have known tastes. Check how well the winner suits them, and how happy the least happy person is.
+- Simulate groups that disagree, such as one person who wants light games and one who wants heavy.
+- Check that the order people vote in doesn't change the winner.
+
+## Open questions
+
+- **One score or two?** Scout ranks cards by adding up misses, while fit multiplies likelihoods. They use the same misses for fact answers, but could disagree about Yes and Nope. Should Scout use fit for rule 2 as well?
+- **What counts as a family?** The prototype uses the first word of the name. Real data would be better.
+- **"You haven't seen" for the wildcard:** the prototype checks one person. In a real group, should it be a game nobody has seen, or one most people haven't?
+- **When do we decide there's only one voter?** See [DESIGN.md](DESIGN.md#open-questions).

@@ -20,7 +20,7 @@ Worker (SvelteKit)       pages and API
    ├─ core               picks cards, ranks games
    └─ adapters           D1, R2, Access
         │
-        ├─ D1            games, people, sessions, votes
+        ├─ D1            games, people, sessions, votes, rounds
         └─ R2            box covers and photos
 ```
 
@@ -34,18 +34,19 @@ Worker (SvelteKit)       pages and API
 
 ## Decisions
 
-| Decision                        | Why                                                                               | Instead of                              |
-| ------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
-| SvelteKit                       | Suits a small, touch-heavy app, and a good way to learn Svelte                    | React, plain Svelte with a separate API |
-| Cloudflare Workers              | Runs pages and API together. Cloudflare recommends it over Pages for new projects | Pages, AWS Lambda                       |
-| D1                              | SQL, generous free tier, built into Workers                                       | DynamoDB, S3                            |
-| Cloudflare Access               | Tells us who each user is, with no login code to write                            | Building our own auth                   |
-| Games in D1                     | Rating games and adding photos should work from a phone                           | JSON file in the repo                   |
-| Separate family and demo copies | Nothing done to the public demo can reach family data                             | One app with optional login             |
-| Game editing inside Choosy      | Same login and database, less to run                                              | A separate app                          |
-| R2 for images                   | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
-| Server picks cards              | It needs everyone's votes                                                         | Picking on the phone                    |
-| Refresh every few seconds       | Nothing here needs to be instant                                                  | WebSockets                              |
+| Decision                          | Why                                                                               | Instead of                              |
+| --------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
+| SvelteKit                         | Suits a small, touch-heavy app, and a good way to learn Svelte                    | React, plain Svelte with a separate API |
+| Cloudflare Workers                | Runs pages and API together. Cloudflare recommends it over Pages for new projects | Pages, AWS Lambda                       |
+| D1                                | SQL, generous free tier, built into Workers                                       | DynamoDB, S3                            |
+| Cloudflare Access                 | Tells us who each user is, with no login code to write                            | Building our own auth                   |
+| Games in D1                       | Rating games and adding photos should work from a phone                           | JSON file in the repo                   |
+| Separate family and demo copies   | Nothing done to the public demo can reach family data                             | One app with optional login             |
+| Game editing inside Choosy        | Same login and database, less to run                                              | A separate app                          |
+| R2 for images                     | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
+| Server picks cards                | It needs everyone's votes                                                         | Picking on the phone                    |
+| Refresh every few seconds         | Only the finale is timed, and refreshing every second is enough for it            | WebSockets                              |
+| Finale worked out from saved taps | Every phone computes the same trapdoor from the start time and the taps           | A server process running the countdown  |
 
 ## Code layout
 
@@ -68,12 +69,12 @@ migrations/
 
 ## Ports
 
-| Port           | Does                                         | Real adapter                         | Test and local adapter             |
-| -------------- | -------------------------------------------- | ------------------------------------ | ---------------------------------- |
-| `GameCatalog`  | List games, save our ratings and corrections | D1                                   | In-memory                          |
-| `ImageStore`   | Save and fetch images                        | R2                                   | In-memory                          |
-| `SessionStore` | Sessions, votes, people, games played        | D1                                   | In-memory                          |
-| `Identity`     | Who is making this request?                  | Access (family), alias cookie (demo) | Alias cookie, or a fixed fake user |
+| Port           | Does                                                                  | Real adapter                         | Test and local adapter             |
+| -------------- | --------------------------------------------------------------------- | ------------------------------------ | ---------------------------------- |
+| `GameCatalog`  | List games, save our ratings and corrections                          | D1                                   | In-memory                          |
+| `ImageStore`   | Save and fetch images                                                 | R2                                   | In-memory                          |
+| `SessionStore` | Sessions, votes, people, games played, and what happens in each round | D1                                   | In-memory                          |
+| `Identity`     | Who is making this request?                                           | Access (family), alias cookie (demo) | Alias cookie, or a fixed fake user |
 
 - Name methods for what the app does (`recordVote`, `currentSession`), not generic database operations. That keeps a move to DynamoDB realistic.
 - Stop at four ports until something needs a fifth.
@@ -93,13 +94,18 @@ migrations/
 
 ### People and sessions
 
-| Table         | Holds                                                                            |
-| ------------- | -------------------------------------------------------------------------------- |
-| `people`      | id, name, email                                                                  |
-| `sessions`    | id, player count, minutes available, who started it, started, ended, chosen game |
-| `votes`       | id, session, person, game, fact, value, time, undone                             |
-| `cards_shown` | session, person, game, time                                                      |
-| `played`      | person, game, has played it                                                      |
+| Table          | Holds                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| `people`       | id, name, email                                                                                  |
+| `sessions`     | id, player count, minutes available, who started it, started, finale started, ended, chosen game |
+| `votes`        | id, session, person, game, fact, value, time, undone                                             |
+| `dealt`        | session, person, round, position, game, guess, time                                              |
+| `champions`    | session, person, game, time                                                                      |
+| `finale_games` | session, game, person, fall order                                                                |
+| `finale_taps`  | session, person, game, kind (save, let it fall), time                                            |
+| `hill_picks`   | session, person, kept game, beaten game, time                                                    |
+| `rejected`     | session, person, game, time                                                                      |
+| `played`       | person, game, has played it                                                                      |
 
 - **Store what people did, not scores.** For example: Mo, Root, meanness, "nicer". Scores are always computed, so we can change the algorithm and replay old sessions.
 - **Undo marks a vote as undone** instead of deleting it.
@@ -107,7 +113,7 @@ migrations/
 
   ```ts
   type Vote = { session: string; person: string; game: number } & (
-    | { fact: null; value: 'yes' | 'no' | 'please no' }
+    | { fact: null; value: 'yes' | 'no' }
     | { fact: 'length'; value: 'shorter' | 'longer' | 'just right' }
     | { fact: 'complexity'; value: 'simpler' | 'deeper' | 'just right' }
     | { fact: 'meanness'; value: 'nicer' | 'meaner' | 'just right' }
@@ -116,8 +122,25 @@ migrations/
   );
   ```
 
+- **Scout and Hunch both write to `votes`.** "I'd play it" is a `yes` and "Not for me" is a `no`, with the same weight as in Scout. The algorithm doesn't know or care which round a vote came from.
 - **People have their own id.** Email is only how we look them up, so a person can use several devices.
 - **`played` outlives sessions.** Nobody should have to answer it twice.
+
+### Rounds
+
+- **`dealt` remembers every game we put in front of someone:** Scout cards, Hunch envelopes, champion choices and king of the hill games. Reloading the page shows the same games again. It also tells us which games a person has seen.
+- **`guess` is only for Hunch:** the yes or no sealed in the envelope. Save it when the envelope is dealt, so the app can't change its mind. Comparing it with the vote tells us how often the app is right.
+- **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet.
+- **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. An empty person means the wildcard.
+- **Rejected games** are the ones the group re-rolled.
+- **Next courses aren't stored.** They're computed from the winner, the finale and the rejected games.
+
+**Running the finale.** A pure function in `core` takes the lineup, the start time, the taps so far and the time now. It returns what's on the trapdoor, who has a save left and what has fallen.
+
+- Each phone refreshes about once a second during the finale and shows the result.
+- **The server's clock decides** whether a save was in time.
+- **If two people save the same game at once,** the first one counts and the other keeps their save.
+- A save on your own champion, or on a game that isn't on the trapdoor, is ignored.
 
 ## Getting games in
 
@@ -145,11 +168,13 @@ migrations/
 - One session is open at a time, enforced by the database.
 - Opening the app joins the open session.
 - "We're playing this" ends the session and records the game.
+- A session with one voter after Hunch goes to king of the hill. Otherwise it goes to Champion.
+- Someone starts the finale by hand. That time is saved on the session.
 - After about 12 hours without a vote, the app offers to start a new one.
 
 ## Algorithm
 
-Two pure functions in `core` pick cards and rank games. The full algorithm, including time estimates, lives in [ALGORITHM.md](ALGORITHM.md).
+Pure functions in `core` pick cards, work out fit, deal each round, run the finale and choose next courses. The full algorithm, including time estimates, lives in [ALGORITHM.md](ALGORITHM.md).
 
 ## Family and demo copies
 
@@ -206,4 +231,11 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 - **Core:** fast unit tests and group simulations, with no database or browser.
 - **Adapters:** the same test suite runs against the in-memory and D1 versions of `SessionStore` and `GameCatalog`.
+- **Finale:** test the function with made-up taps and times, including two saves at once and a save that arrives late.
 - **App:** a few browser tests for the main flow, using the fake user.
+
+## Open questions
+
+- **When does a session end?** "We're playing this" ends it now, but next courses mean the group may come back after the first game.
+- **Who can tap "Let it fall"?** If anyone can, one person can drop a game before someone else saves it. Leaning toward dropping early only when everyone with a save has tapped it.
+- **What if someone joins late,** after the session has gone to king of the hill, or after the finale has started?
