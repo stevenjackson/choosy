@@ -1,7 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { beliefsFor, type Belief } from '#lib/core/beliefs';
-import type { GameSummary, Vote } from '#lib/core/game';
+import type { GameSummary } from '#lib/core/game';
+import { personVotes, type Vote } from '#lib/core/votes';
 import { matchesFor } from '#lib/core/matches';
 import { countFitting } from '#lib/core/setup';
 import { gameTraits, traitLabels, TRAITS, type TraitName } from '#lib/core/traits';
@@ -54,14 +55,12 @@ export const load: PageServerLoad = async () => {
     return {
       id: personId,
       name: names.get(personId) ?? 'Unknown',
-      votes: votes
-        .filter((vote) => vote.person === personId)
-        .map((vote) => ({
-          id: vote.id,
-          game: gameName(vote.game),
-          trait: vote.trait,
-          label: voteLabel(vote)
-        })),
+      votes: personVotes(votes, personId).map((vote) => ({
+        id: vote.id,
+        game: gameName(vote.game),
+        trait: vote.trait,
+        label: voteLabel(vote)
+      })),
       gamesInPlay,
       facts: beliefsFor(input).map((belief) => ({
         trait: belief.trait,

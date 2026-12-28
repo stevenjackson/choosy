@@ -5,7 +5,8 @@ import {
   recommendationTiers,
   type RecommendationInput
 } from './recommend';
-import type { GameSummary, Vote } from './game';
+import type { GameSummary } from './game';
+import type { Vote } from './votes';
 
 const personId = 'p1';
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({

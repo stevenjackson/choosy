@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { GameSummary, Vote } from '#lib/core/game';
+import type { GameSummary } from '#lib/core/game';
+import type { Vote } from '#lib/core/votes';
 import { load } from './+page.server';
 import type { PageData } from './$types';
 

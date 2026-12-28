@@ -1,4 +1,5 @@
-import type { GameSummary, Vote } from './game';
+import type { GameSummary } from './game';
+import type { Vote } from './votes';
 import { similarity } from './similarity';
 import { traitMiss } from './traits';
 

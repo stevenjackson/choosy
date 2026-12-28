@@ -1,4 +1,4 @@
-import type { Vote } from '#lib/core/game';
+import type { Vote } from '#lib/core/votes';
 import type { TraitName } from '#lib/core/traits';
 
 export type Choice = 'yes' | 'no';

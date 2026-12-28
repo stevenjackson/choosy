@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { alternateOptions, gameTraits, traitLabels, traitMiss } from './traits';
 import { estimatedMinutes, TIME_OPTIONS } from './setup';
 import { scaleBucket } from './traits/scale';
-import type { GameSummary, Vote } from './game';
+import type { GameSummary } from './game';
+import type { Vote } from './votes';
 
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({
   id,

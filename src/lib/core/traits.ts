@@ -1,4 +1,5 @@
-import type { GameSummary, GameVote, Vote } from './game';
+import type { GameSummary, GameVote } from './game';
+import type { Vote } from './votes';
 import { calculateChoiceMiss, choiceOptions, choiceValueLabel } from './traits/choice';
 import { estimatedMinutes, timeLabel, TIME_OPTIONS } from './setup';
 import { calculateScaleMiss, scaleBucket, scaleOptions } from './traits/scale';

@@ -2,6 +2,7 @@ import type { GameSummary } from './game';
 import { voteLikelihood } from './likelihood';
 import type { RecommendationInput } from './recommend';
 import { fitsSetup } from './setup';
+import { personVotes } from './votes';
 
 export type Match = {
   game: GameSummary;
@@ -28,7 +29,7 @@ function effectiveCount(shares: number[]): number {
 
 // What this person seems to want, from their own votes only. Vote order doesn't matter.
 export function matchesFor(input: RecommendationInput, limit = 10): Matches {
-  const votes = input.votes.filter((vote) => vote.person === input.personId);
+  const votes = personVotes(input.votes, input.personId);
   const votedOn = new Set(votes.map((vote) => vote.game));
 
   const fitting = input.games.filter((game) => fitsSetup(game, input.session));

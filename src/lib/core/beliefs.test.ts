@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { beliefsFor } from './beliefs';
-import type { GameSummary, Vote } from './game';
+import type { GameSummary } from './game';
+import type { Vote } from './votes';
 import type { TraitName } from './traits';
 
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({

@@ -1,4 +1,5 @@
-import type { GameCandidate, GameSummary, Vote } from './game';
+import type { GameCandidate, GameSummary } from './game';
+import { gameVotes, personVotes, type Vote } from './votes';
 import { fitsSetup, type Setup } from './setup';
 import { gameTraits, alternateOptions, traitMiss, type TraitPrompt } from './traits';
 import { NUDGES } from './nudges';
@@ -12,20 +13,20 @@ export type RecommendationInput = {
 
 // The games this person could still be shown: they fit the session and they haven't voted on them.
 export function unvotedFits(input: RecommendationInput): GameCandidate[] {
-  return fits(input).filter((game) => !game.votes.some((vote) => vote.person === input.personId));
+  return fits(input).filter((game) => personVotes(game.votes, input.personId).length === 0);
 }
 
 export function fits({ session, games, votes }: RecommendationInput): GameCandidate[] {
   return games
     .filter((game) => fitsSetup(game, session))
-    .map((game) => ({ ...game, votes: votes.filter((vote) => vote.game === game.id) }));
+    .map((game) => ({ ...game, votes: gameVotes(votes, game.id) }));
 }
 
 // TODO recommendedTraitsFor to keep list at 3ish
 export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
   const pool = fits(input);
   const notVoted = (candidate: GameCandidate) =>
-    !candidate.votes.some((vote) => vote.person === input.personId);
+    personVotes(candidate.votes, input.personId).length === 0;
 
   const traits: TraitPrompt[] = [];
   for (const { trait, value } of gameTraits(game)) {
@@ -42,9 +43,7 @@ export function traitsFor(game: GameSummary, input: RecommendationInput): TraitP
 
 // This person's votes, oldest first.
 function ownVotes({ personId, votes }: RecommendationInput): Vote[] {
-  return votes
-    .filter((vote) => vote.person === personId)
-    .sort((a, b) => a.time.getTime() - b.time.getTime());
+  return personVotes(votes, personId).sort((a, b) => a.time.getTime() - b.time.getTime());
 }
 
 // How far a game misses the given trait answers, added up.
