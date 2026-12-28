@@ -6,6 +6,7 @@ import {
   playtimeOptions,
   playtimeValueLabel
 } from './traits/playtime';
+import { calculateScaleMiss, scaleBucket, scaleOptions } from './traits/scale';
 
 export const TRAITS = {
   playtime: {
@@ -14,6 +15,17 @@ export const TRAITS = {
     prompt: 'Shorter, longer?',
     labels: { shorter: 'Shorter', longer: 'Longer' },
     valueLabel: playtimeValueLabel
+  },
+  complexity: {
+    kind: 'scale',
+    values: ['simpler', 'heavier'],
+    steps: [2, 3, 4, 5],
+    prompt: 'Simpler, heavier?',
+    labels: { simpler: 'Simpler', heavier: 'Heavier' },
+    stepLabels: { 2: 'Light', 3: 'Medium', 4: 'Complex', 5: 'Heavy' } as Record<number, string>,
+    valueLabel(value: number) {
+      return this.stepLabels[scaleBucket(value, this.steps)];
+    }
   },
   teamMode: {
     kind: 'choice',
@@ -49,10 +61,10 @@ export type ChoiceTraitName = {
 // The answers a trait offers, from its TRAITS values.
 type AnswerOf<K extends TraitName> = (typeof TRAITS)[K]['values'][number];
 
-// A playtime trait's value is its minutes; a choice trait's value is one of its answers.
-type ValueOf<K extends TraitName> = (typeof TRAITS)[K] extends { kind: 'playtime' }
-  ? number
-  : AnswerOf<K>;
+// A playtime or scale trait's value is a number; a choice trait's value is one of its answers.
+type ValueOf<K extends TraitName> = (typeof TRAITS)[K] extends { kind: 'choice' }
+  ? AnswerOf<K>
+  : number;
 
 export type TraitValue = {
   [K in TraitName]: { trait: K; value: ValueOf<K> };
@@ -113,7 +125,7 @@ export function gameTraits(game: GameSummary): TraitValue[] {
     } else {
       const value = game[trait];
       if (value === undefined) continue;
-      found.push({ trait, value });
+      found.push({ trait, value } as TraitValue);
     }
   }
   return found;
@@ -129,6 +141,8 @@ export function alternateOptions(traitName: TraitName, game: GameSummary): Trait
       const { name, trait: choice } = choiceTrait(traitName);
       return choiceOptions(name, choice, game);
     }
+    case 'scale':
+      return scaleOptions(traitName, trait.steps, game);
   }
 }
 
@@ -145,5 +159,7 @@ export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary
       const { name, trait: choice } = choiceTrait(traitName);
       return calculateChoiceMiss(candidate, vote, name, choice.missPenalty);
     }
+    case 'scale':
+      return calculateScaleMiss(traitName, trait.steps, candidate, vote, games);
   }
 }

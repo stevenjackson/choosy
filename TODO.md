@@ -12,7 +12,6 @@ Build a demo version of choosy with session access
 4. **Leaders and sessions.** Ranking, direct votes, ending and restarting.
 5. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
 6. **Photos.** Uploads and a richer "How it plays".
-7. Some notion of best number of players
 8. setup time
 9. complexity
 10. party game yes/no

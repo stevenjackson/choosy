@@ -46,6 +46,9 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
   const number = (trait: string, imported: number): number =>
     own?.has(trait) ? Number(own.get(trait)) : imported;
 
+  const optionalNumber = (trait: string): number | undefined =>
+    own?.has(trait) ? Number(own.get(trait)) : undefined;
+
   return {
     id: row.id,
     name: own?.get('name') ?? row.name,
@@ -55,9 +58,8 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
     maxMinutes: number('max_minutes', row.max_minutes),
     teamMode: TRAITS.teamMode.values.find((value) => value === own?.get('team_mode')),
     pitch: own?.get('pitch'),
-    recommendedMinPlayers: own?.has('recommended_min_players')
-      ? Number(own.get('recommended_min_players'))
-      : undefined
+    recommendedMinPlayers: optionalNumber('recommended_min_players'),
+    complexity: optionalNumber('complexity')
   };
 };
 
