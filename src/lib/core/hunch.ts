@@ -84,3 +84,9 @@ export function nextHunch({ guesses, ...input }: NextHunchInput): Hunch | null {
   if (confidence === undefined) return null;
   return createHunch(input, confidence);
 }
+
+// True when this person's Hunch round is over: they've had as many guesses as there are hunches.
+export function hunchDone({ guesses, ...input }: NextHunchInput): boolean {
+  const taken = guesses.filter((guess) => guess.person === input.personId).length;
+  return taken >= HUNCH_CONFIDENCES.length;
+}
