@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { alternateOptions, gameTraits, traitLabels, traitMiss } from './traits';
+import { estimatedMinutes, TIME_OPTIONS } from './setup';
+import { scaleBucket } from './traits/scale';
 import type { GameSummary, Vote } from './game';
 
 const game = (id: number, overrides: Partial<GameSummary> = {}): GameSummary => ({
@@ -96,5 +98,14 @@ describe('complexity trait', () => {
     const games = [game(1, { complexity: 2.3 }), game(2)];
     // game 1 buckets to Medium, so "heavier" is one step past an unset game scored as Medium
     expect(traitMiss(game(2), complexityVote(1, 'heavier'), games)).toBe(1);
+  });
+});
+
+describe('playtime trait', () => {
+  it('puts a game in the smallest time option that covers its estimate', () => {
+    // Estimate is 40 minutes; 45 is the smallest setup option that covers it.
+    expect(
+      scaleBucket(estimatedMinutes(game(1, { minMinutes: 30, maxMinutes: 50 })), TIME_OPTIONS)
+    ).toBe(45);
   });
 });

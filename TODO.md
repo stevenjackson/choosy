@@ -13,8 +13,8 @@ Build a demo version of choosy with session access
 5. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
 6. **Photos.** Uploads and a richer "How it plays".
 7. setup time
-9. party game yes/no
-10. Tags on the game with abiltity to say "yes more, or no"
+8. party game yes/no
+9. Tags on the game with abiltity to say "yes more, or no"
 
 ## Not doing now
 
