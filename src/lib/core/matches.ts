@@ -27,26 +27,31 @@ function effectiveCount(shares: number[]): number {
   return 2 ** entropy;
 }
 
-// What this person seems to want, from their own votes only. Vote order doesn't matter.
-export function matchesFor(input: RecommendationInput, limit = 10): Matches {
-  const votes = personVotes(input.votes, input.personId);
-  const votedOn = new Set(votes.map((vote) => vote.game));
-
-  const fitting = input.games.filter((game) => fitsSetup(game, input.session));
-  const weighed = fitting.map((game) => ({
-    game,
-    weight: votes.reduce((product, vote) => product * voteLikelihood(game, vote, input.games), 1)
-  }));
-  if (weighed.length === 0) return { top: [], gamesInPlay: 0 };
-
+// This person's fit for every game that fits the session, best first, from their own votes only.
+// Includes games they've voted on. Vote order doesn't matter.
+export function fitFor({ personId, session, games, votes }: RecommendationInput): Match[] {
+  const own = personVotes(votes, personId);
+  const weighed = games
+    .filter((game) => fitsSetup(game, session))
+    .map((game) => ({
+      game,
+      weight: own.reduce((product, vote) => product * voteLikelihood(game, vote, games), 1)
+    }));
   const total = weighed.reduce((sum, { weight }) => sum + weight, 0);
-  const matches = weighed.map(({ game, weight }) => ({ game, share: weight / total }));
 
+  return weighed
+    .map(({ game, weight }) => ({ game, share: weight / total }))
+    .sort((a, b) => b.share - a.share || a.game.name.localeCompare(b.game.name));
+}
+
+// What this person seems to want: their best unvoted matches, and how sure we are.
+export function matchesFor(input: RecommendationInput, limit = 10): Matches {
+  const matches = fitFor(input);
+  if (matches.length === 0) return { top: [], gamesInPlay: 0 };
+
+  const votedOn = new Set(personVotes(input.votes, input.personId).map((vote) => vote.game));
   return {
-    top: matches
-      .filter(({ game }) => !votedOn.has(game.id))
-      .sort((a, b) => b.share - a.share || a.game.name.localeCompare(b.game.name))
-      .slice(0, limit),
+    top: matches.filter(({ game }) => !votedOn.has(game.id)).slice(0, limit),
     gamesInPlay: effectiveCount(matches.map(({ share }) => share))
   };
 }
