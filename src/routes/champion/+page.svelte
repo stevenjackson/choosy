@@ -59,15 +59,15 @@
     <p class="empty">Nothing left to deal. Send in "I'm easy" to sit this one out.</p>
   {/if}
 
-  <form class="footer" method="POST" action="?/submit">
-    <input type="hidden" name="game" value={selected?.game.id ?? ''} />
-    <input type="hidden" name="kind" value={selected?.kind ?? ''} />
-    <button type="submit" class="tap" disabled={!selected}>
-      {selected ? `Send in ${selected.game.name}` : 'Tap a game'}
-    </button>
-  </form>
-
   {#if data.champions.length > 0}
+    <form class="footer" method="POST" action="?/submit">
+      <input type="hidden" name="game" value={selected?.game.id ?? ''} />
+      <input type="hidden" name="kind" value={selected?.kind ?? ''} />
+      <button type="submit" class="tap" disabled={!selected}>
+        {selected ? `Send in ${selected.game.name}` : 'Tap a game'}
+      </button>
+    </form>
+
     <form class="redeal" method="POST" action="?/redeal">
       <input
         type="hidden"

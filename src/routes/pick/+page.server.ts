@@ -15,11 +15,14 @@ export const load: PageServerLoad = async ({ locals }) => {
   const guesses = await guessStore().forPerson(session.id, locals.personId);
   const input: RecommendationInput = { personId: locals.personId, session, games, votes };
 
+  // Hunches start once scouting is done, unless there were none to make
+  const startGuesses = guesses.length === 0 && !hunchDone({ ...input, guesses });
+
   // Scout first
   if (!scoutDone(input)) {
     redirect(303, `/scout`);
   // Scout done
-  } else if (guesses.length === 0) {
+  } else if (startGuesses) {
     redirect(303, '/scout/done');
   // Present hunches
   } else if (!hunchDone({ ...input, guesses })) {
