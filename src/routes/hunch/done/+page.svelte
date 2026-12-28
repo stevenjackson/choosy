@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
@@ -28,7 +29,7 @@
           data.others.map((other) => other.name)
         )} each send one too.
       </p>
-      <button class="deal" type="button">Deal me three</button>
+      <a class="deal" href={resolve('/champion')}>Deal me three</a>
     </div>
   </main>
 {:else}
@@ -44,7 +45,7 @@
         Five games, two at a time. Tap the one you would rather play. Whoever is left on the hill is
         tonight's game.
       </p>
-      <button class="deal" type="button">Start the climb</button>
+      <a class="deal" href={resolve('/king')}>Start the climb</a>
     </div>
   </main>
 {/if}
@@ -99,8 +100,12 @@
   }
 
   .deal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     min-height: 64px;
     border: 0;
+    text-decoration: none;
     background: #ffffff;
     color: #1d1a2b;
     font: inherit;
