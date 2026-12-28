@@ -1,16 +1,8 @@
-import type { Choice } from './votes';
-
-export type GuessInput = {
-  session: string;
-  person: string;
-  game: number;
-  // The yes or no sealed in the envelope.
-  guess: Choice;
-  // How likely the app thought a Yes was, from 0 to 1.
-  chance: number;
-};
+import type { Guess } from '#lib/core/guesses';
 
 export interface GuessStore {
-  // Records one hunch: the guess sealed for a person on a game in a session, with the chance behind it.
-  record(guess: GuessInput): Promise<void>;
+  // Saves one guess for a person on a game in a session.
+  record(session: string, guess: Guess): Promise<void>;
+  // Every guess in a session, from everyone.
+  forSession(session: string): Promise<Guess[]>;
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
-import { createHunch } from './hunch';
+import { createHunch, hunchForGame, nextHunch } from './hunch';
+import type { Guess } from './guesses';
 import type { RecommendationInput } from './recommend';
 import type { Vote } from './votes';
 
@@ -120,5 +121,70 @@ describe('createHunch', () => {
   it("ignores other people's votes", () => {
     const others = [vote(season1, { person: 'p2' })];
     expect(createHunch(input(others), SURE)).toEqual(createHunch(input([]), SURE));
+  });
+});
+
+const guessOf = (
+  hunch: { game: GameSummary; guess: 'yes' | 'no'; chance: number },
+  person = 'p1'
+): Guess => ({
+  person,
+  game: hunch.game.id,
+  guess: hunch.guess,
+  chance: hunch.chance
+});
+
+describe('nextHunch', () => {
+  it('starts with a sure hunch when no guesses are stored', () => {
+    expect(nextHunch({ ...input(), guesses: [] })).toEqual(createHunch(input(), SURE));
+  });
+
+  it('then gives a 60% hunch, after their votes on the first', () => {
+    const first = createHunch(input(), SURE);
+    if (!first) throw new Error('expected a first hunch');
+    const votes = [vote(first.game, { value: 'yes' })];
+    const second = nextHunch({ ...input(votes), guesses: [guessOf(first)] });
+    expect(second).toEqual(createHunch(input(votes), 0.6));
+  });
+
+  it('then gives a 40% hunch, and stops after three', () => {
+    const first = createHunch(input(), SURE);
+    if (!first) throw new Error('expected a first hunch');
+    const votes1 = [vote(first.game)];
+    const second = createHunch(input(votes1), 0.6);
+    if (!second) throw new Error('expected a second hunch');
+    const votes2 = [...votes1, vote(second.game, { value: 'no' })];
+    const third = nextHunch({ ...input(votes2), guesses: [guessOf(first), guessOf(second)] });
+    if (!third) throw new Error('expected a third hunch');
+    expect(third).toEqual(createHunch(input(votes2), 0.4));
+
+    const done = [guessOf(first), guessOf(second), guessOf(third)];
+    expect(nextHunch({ ...input(votes2), guesses: done })).toBeNull();
+  });
+
+  it("counts only this person's guesses", () => {
+    const others: Guess[] = [{ person: 'p2', game: season1.id, guess: 'yes', chance: 1 }];
+    expect(nextHunch({ ...input(), guesses: others })).toEqual(createHunch(input(), SURE));
+  });
+});
+
+describe('hunchForGame', () => {
+  it('gives the same guess and chance createHunch gave for that game', () => {
+    const picked = createHunch(input([vote(season1)]), 0.6);
+    if (!picked) throw new Error('expected a hunch');
+    expect(hunchForGame(input([vote(season1)]), picked.game.id)).toEqual(picked);
+  });
+
+  it('is null for a game the person has already voted on', () => {
+    expect(hunchForGame(input([vote(season1)]), season1.id)).toBeNull();
+  });
+
+  it('is null for a game that does not fit the player count', () => {
+    const solo = game(5, 'Solo Puzzle', 30, 2, 'free-for-all', { minPlayers: 1, maxPlayers: 1 });
+    expect(hunchForGame(input([], [solo, risk], 4), solo.id)).toBeNull();
+  });
+
+  it('is null for a game that is not in the library', () => {
+    expect(hunchForGame(input(), 999)).toBeNull();
   });
 });

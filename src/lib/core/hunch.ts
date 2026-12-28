@@ -1,4 +1,5 @@
-import type { GameSummary } from './game';
+import type { GameCandidate, GameSummary } from './game';
+import type { Guess } from './guesses';
 import { voteLikelihood } from './likelihood';
 import { matchesFor } from './matches';
 import { unvotedFits, type RecommendationInput } from './recommend';
@@ -39,6 +40,12 @@ function chancesOfYes(input: RecommendationInput): Map<number, number> {
   return chances;
 }
 
+// The hunch for a game with its chance of Yes. Candidates carry everyone's votes; the hunch only needs the game.
+function toHunch(input: RecommendationInput, candidate: GameCandidate, chance: number): Hunch {
+  const game = input.games.find((g) => g.id === candidate.id) ?? candidate;
+  return { game, guess: chance >= EVEN ? 'yes' : 'no', chance };
+}
+
 // The hunch for this person: the unvoted game whose chance of Yes is closest to confidence (0 to 1).
 // 1 gives a sure thing, 0.5 a coin flip. Ties go to the game with the name that sorts first.
 // Nothing is random: the same votes and confidence always give the same hunch.
@@ -51,9 +58,29 @@ export function createHunch(input: RecommendationInput, confidence: number): Hun
   const picked = [...candidates].sort(
     (a, b) => distance(a) - distance(b) || a.name.localeCompare(b.name)
   )[0];
-  const chance = chances.get(picked.id) ?? 0;
-  // Candidates carry everyone's votes for the game; the hunch only needs the game itself.
-  const game = input.games.find((g) => g.id === picked.id) ?? picked;
+  return toHunch(input, picked, chances.get(picked.id) ?? 0);
+}
 
-  return { game, guess: chance >= EVEN ? 'yes' : 'no', chance };
+// The hunch for one specific game, with the same guess and chance createHunch would give it.
+// Null when the game isn't one this person could be shown: it doesn't fit, or they've voted on it.
+// Lets a page show the game picked earlier, and recompute its guess, without storing anything.
+export function hunchForGame(input: RecommendationInput, gameId: number): Hunch | null {
+  const candidate = unvotedFits(input).find((game) => game.id === gameId);
+  if (!candidate) return null;
+  return toHunch(input, candidate, chancesOfYes(input).get(gameId) ?? 0);
+}
+
+// The confidence for each hunch in a round, in order: a sure thing, then two that teach us more.
+// The length of this array is how many hunches a person gets.
+const HUNCH_CONFIDENCES: readonly number[] = [1, 0.6, 0.4];
+
+export type NextHunchInput = RecommendationInput & { guesses: Guess[] };
+
+// The next hunch for this person in the round: the confidence is picked by how many guesses they've had so far.
+// Null once they've had them all.
+export function nextHunch({ guesses, ...input }: NextHunchInput): Hunch | null {
+  const taken = guesses.filter((guess) => guess.person === input.personId).length;
+  const confidence: number | undefined = HUNCH_CONFIDENCES[taken];
+  if (confidence === undefined) return null;
+  return createHunch(input, confidence);
 }
