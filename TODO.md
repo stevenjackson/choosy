@@ -18,7 +18,6 @@ Build a demo version of choosy with session access
 10. party game yes/no
 11. Tags on the game with abiltity to say "yes more, or no"
 
-
 ## Not doing now
 
 - **WebSockets or Durable Objects.** Regular refreshes are enough.

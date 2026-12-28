@@ -54,7 +54,10 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
     minMinutes: number('min_minutes', row.min_minutes),
     maxMinutes: number('max_minutes', row.max_minutes),
     teamMode: TRAITS.teamMode.values.find((value) => value === own?.get('team_mode')),
-    pitch: own?.get('pitch')
+    pitch: own?.get('pitch'),
+    recommendedMinPlayers: own?.has('recommended_min_players')
+      ? Number(own.get('recommended_min_players'))
+      : undefined
   };
 };
 

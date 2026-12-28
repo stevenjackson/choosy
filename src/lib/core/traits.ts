@@ -76,13 +76,15 @@ type TraitMatcher = {
 
 export type TeamMode = AnswerOf<'teamMode'>;
 
-
 function isChoiceTrait(name: TraitName): name is ChoiceTraitName {
   return TRAITS[name].kind === 'choice';
 }
 
 // The name and config of a choice trait. Only called once the switch has said the kind is 'choice'.
-function choiceTrait(name: TraitName): { name: ChoiceTraitName; trait: (typeof TRAITS)[ChoiceTraitName] } {
+function choiceTrait(name: TraitName): {
+  name: ChoiceTraitName;
+  trait: (typeof TRAITS)[ChoiceTraitName];
+} {
   if (!isChoiceTrait(name)) throw new Error('inconceivable');
   return { name, trait: TRAITS[name] };
 }
@@ -101,7 +103,6 @@ export function traitLabels(trait: TraitPrompt): TraitLabels {
     }))
   };
 }
-
 
 // The traits this game has a value for, with that value.
 export function gameTraits(game: GameSummary): TraitValue[] {

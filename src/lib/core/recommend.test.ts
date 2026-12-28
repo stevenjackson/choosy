@@ -243,6 +243,59 @@ describe('makeRecommendation', () => {
   });
 });
 
+describe('recommended players', () => {
+  // Solo session. Game A is the one on screen, and the person tapped Longer on it at 30 min.
+  const solo = { players: 1, minutes: 240 };
+  const shownA = game(1, { minPlayers: 1, maxPlayers: 6, minMinutes: 25, maxMinutes: 35 }); // estimate 30, bucket 30
+  const longerOnA = vote(1, { id: 'v-longer', trait: 'playtime', value: 'longer' });
+
+  it('puts a game the session is too small for behind one that is fine, even when the latest answer favours it', () => {
+    const games = [
+      shownA,
+      game(2, { minPlayers: 1, maxPlayers: 6, minMinutes: 50, maxMinutes: 70 }), // B: estimate 60, longer than 30, recommended 6 players
+      game(3, { minPlayers: 1, maxPlayers: 4, minMinutes: 15, maxMinutes: 25 }) // C: estimate 20, shorter than 30, recommended 1 player
+    ];
+    const answered = { ...input(games, solo), votes: [longerOnA] };
+    // B matches Longer (answer miss 0) but is 5 players short, so it only counts in the total: 0/5.
+    // C is shorter than Longer (answer miss 2) and fine for one player: 2/2.
+    // Latest answer comes first, so B still wins because the player miss isn't in the latest miss.
+    expect(tierIds(answered)).toEqual([[2], [3]]);
+  });
+
+  it('shows the fine-for-solo game first when both games are longer and only the player count differs', () => {
+    const games = [
+      shownA,
+      game(2, {
+        minPlayers: 1,
+        maxPlayers: 6,
+        minMinutes: 50,
+        maxMinutes: 70,
+        recommendedMinPlayers: 6
+      }), // B: 60 min, recommended 6
+      game(3, {
+        minPlayers: 1,
+        maxPlayers: 4,
+        minMinutes: 50,
+        maxMinutes: 70,
+        recommendedMinPlayers: 1
+      }) // C: 60 min, recommended 1
+    ];
+    const answered = { ...input(games, solo), votes: [longerOnA] };
+    // Both are Longer, so the answer misses 0 for each. Only the total differs: B 0/5, C 0/0.
+    expect(tierIds(answered)).toEqual([[3], [2]]);
+    expect(makeRecommendation(answered, () => 0)?.id).toBe(3);
+  });
+
+  it('counts a missing recommendation as no player miss', () => {
+    const games = [
+      shownA,
+      game(2, { minPlayers: 1, maxPlayers: 6, minMinutes: 50, maxMinutes: 70 }) // B: 60 min, no recommendation set
+    ];
+    const answered = { ...input(games, solo), votes: [longerOnA] };
+    expect(tierIds(answered)).toEqual([[2]]);
+  });
+});
+
 describe('traitsFor', () => {
   it('includes a playtime trait at the estimated minutes, offering only real neighbours', () => {
     const shown = game(1, { minMinutes: 30, maxMinutes: 50 });
