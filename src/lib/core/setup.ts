@@ -1,7 +1,22 @@
 import type { GameSummary } from './game';
-import { estimatedMinutes, OPEN_ENDED_MINUTES, TIME_OPTIONS } from './traits/playtime';
 
-export { timeLabel } from './traits/playtime';
+// The play time options, in minutes. The last one means "4+ hours".
+export const TIME_OPTIONS = [15, 20, 30, 45, 60, 90, 120, 180, 240] as const;
+
+export function estimatedMinutes(game: GameSummary): number {
+  return (game.minMinutes + game.maxMinutes) / 2;
+}
+
+// Play times at or past this many minutes read as "4+ hours".
+export const OPEN_ENDED_MINUTES = 240;
+
+export function timeLabel(minutes: number): string {
+  if (minutes >= OPEN_ENDED_MINUTES) return '4+ hours';
+  if (minutes < 60) return `${minutes} min`;
+  const hours = minutes / 60;
+  const text = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+  return hours === 1 ? '1 hour' : `${text} hours`;
+}
 
 // What the group says it has before any game is picked. Player count and time are hard limits.
 export type Setup = {

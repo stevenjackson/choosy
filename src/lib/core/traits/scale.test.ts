@@ -21,16 +21,16 @@ describe('scaleBucket', () => {
 describe('scaleMiss', () => {
   // Said bucket is 3, the second step.
   it('misses a Simpler answer by how far the game is from one step below', () => {
-    expect(scaleMiss(2, 3, 'shorter', COMPLEXITY_STEPS)).toBe(0);
-    expect(scaleMiss(3, 3, 'shorter', COMPLEXITY_STEPS)).toBe(1);
-    expect(scaleMiss(5, 3, 'shorter', COMPLEXITY_STEPS)).toBe(3);
+    expect(scaleMiss(2, 3, 'lower', COMPLEXITY_STEPS)).toBe(0);
+    expect(scaleMiss(3, 3, 'lower', COMPLEXITY_STEPS)).toBe(1);
+    expect(scaleMiss(5, 3, 'lower', COMPLEXITY_STEPS)).toBe(3);
   });
 
   it('misses a Heavier answer by how far the game is from one step above', () => {
-    expect(scaleMiss(4, 3, 'longer', COMPLEXITY_STEPS)).toBe(0);
-    expect(scaleMiss(5, 3, 'longer', COMPLEXITY_STEPS)).toBe(0);
-    expect(scaleMiss(3, 3, 'longer', COMPLEXITY_STEPS)).toBe(1);
-    expect(scaleMiss(2, 3, 'longer', COMPLEXITY_STEPS)).toBe(2);
+    expect(scaleMiss(4, 3, 'higher', COMPLEXITY_STEPS)).toBe(0);
+    expect(scaleMiss(5, 3, 'higher', COMPLEXITY_STEPS)).toBe(0);
+    expect(scaleMiss(3, 3, 'higher', COMPLEXITY_STEPS)).toBe(1);
+    expect(scaleMiss(2, 3, 'higher', COMPLEXITY_STEPS)).toBe(2);
   });
 
   it('misses a Just right answer by the steps away in either direction', () => {

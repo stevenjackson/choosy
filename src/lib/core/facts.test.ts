@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { playtimeBucket } from './traits/playtime';
+import { estimatedMinutes, TIME_OPTIONS } from './setup';
+import { scaleBucket } from './traits/scale';
 import type { GameSummary } from './game';
 
 const game = (overrides: Partial<GameSummary>): GameSummary => ({
@@ -12,9 +13,11 @@ const game = (overrides: Partial<GameSummary>): GameSummary => ({
   ...overrides
 });
 
-describe('playtimeBucket', () => {
+describe('playtime bucket', () => {
   it('puts a game in the smallest time option that covers its estimate', () => {
     // Estimate is 40 minutes; 45 is the smallest setup option that covers it.
-    expect(playtimeBucket(game({ minMinutes: 30, maxMinutes: 50 }))).toBe(45);
+    expect(
+      scaleBucket(estimatedMinutes(game({ minMinutes: 30, maxMinutes: 50 })), TIME_OPTIONS)
+    ).toBe(45);
   });
 });

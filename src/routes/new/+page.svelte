@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { PLAYER_MAX, PLAYER_MIN } from '#lib/core/setup';
-  import { TIME_OPTIONS } from '#lib/core/traits/playtime';
+  import { TIME_OPTIONS } from '#lib/core/setup';
   import Shelf from '#lib/components/Shelf.svelte';
   import Stepper from '#lib/components/Stepper.svelte';
   import TimeSlider from '#lib/components/TimeSlider.svelte';

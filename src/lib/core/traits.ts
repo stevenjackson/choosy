@@ -1,25 +1,25 @@
 import type { GameSummary, Vote } from './game';
 import { calculateChoiceMiss, choiceOptions, choiceValueLabel } from './traits/choice';
-import {
-  calculatePlaytimeMiss,
-  estimatedMinutes,
-  playtimeOptions,
-  playtimeValueLabel
-} from './traits/playtime';
+import { estimatedMinutes, timeLabel, TIME_OPTIONS } from './setup';
 import { calculateScaleMiss, scaleBucket, scaleOptions } from './traits/scale';
 
 export const TRAITS = {
   playtime: {
-    kind: 'playtime',
+    kind: 'scale',
     values: ['shorter', 'longer'],
+    steps: TIME_OPTIONS,
+    answers: { lower: 'shorter', higher: 'longer' },
+    valueOf: (game: GameSummary) => estimatedMinutes(game),
+    valueLabel: (minutes: number) => timeLabel(Math.round(minutes)),
     prompt: 'Shorter, longer?',
-    labels: { shorter: 'Shorter', longer: 'Longer' },
-    valueLabel: playtimeValueLabel
+    labels: { shorter: 'Shorter', longer: 'Longer' }
   },
   complexity: {
     kind: 'scale',
     values: ['simpler', 'heavier'],
     steps: [2, 3, 4, 5],
+    answers: { lower: 'simpler', higher: 'heavier' },
+    valueOf: (game: GameSummary) => game.complexity,
     prompt: 'Simpler, heavier?',
     labels: { simpler: 'Simpler', heavier: 'Heavier' },
     stepLabels: { 2: 'Light', 3: 'Medium', 4: 'Complex', 5: 'Heavy' } as Record<number, string>,
@@ -120,13 +120,10 @@ export function traitLabels(trait: TraitPrompt): TraitLabels {
 export function gameTraits(game: GameSummary): TraitValue[] {
   const found: TraitValue[] = [];
   for (const trait of Object.keys(TRAITS) as TraitName[]) {
-    if (trait === 'playtime') {
-      found.push({ trait: 'playtime', value: estimatedMinutes(game) });
-    } else {
-      const value = game[trait];
-      if (value === undefined) continue;
-      found.push({ trait, value } as TraitValue);
-    }
+    const config = TRAITS[trait];
+    const value = config.kind === 'scale' ? config.valueOf(game) : game[trait as keyof GameSummary];
+    if (value === undefined) continue;
+    found.push({ trait, value } as TraitValue);
   }
   return found;
 }
@@ -135,14 +132,12 @@ export function gameTraits(game: GameSummary): TraitValue[] {
 export function alternateOptions(traitName: TraitName, game: GameSummary): TraitMatcher[] {
   const trait = TRAITS[traitName];
   switch (trait.kind) {
-    case 'playtime':
-      return playtimeOptions(game);
     case 'choice': {
       const { name, trait: choice } = choiceTrait(traitName);
       return choiceOptions(name, choice, game);
     }
     case 'scale':
-      return scaleOptions(traitName, trait.steps, game);
+      return scaleOptions(trait, game);
   }
 }
 
@@ -153,13 +148,11 @@ export function traitMiss(candidate: GameSummary, vote: Vote, games: GameSummary
   const traitName = vote.trait;
   const trait = TRAITS[traitName];
   switch (trait.kind) {
-    case 'playtime':
-      return calculatePlaytimeMiss(candidate, vote, games);
     case 'choice': {
       const { name, trait: choice } = choiceTrait(traitName);
       return calculateChoiceMiss(candidate, vote, name, choice.missPenalty);
     }
     case 'scale':
-      return calculateScaleMiss(traitName, trait.steps, candidate, vote, games);
+      return calculateScaleMiss(trait, candidate, vote, games);
   }
 }
