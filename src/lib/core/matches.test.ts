@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import type { Vote } from './votes';
-import { matchesFor } from './matches';
+import { fitFor, groupFit, matchesFor } from './matches';
 import type { RecommendationInput } from './recommend';
 
 const game = (
@@ -116,5 +116,54 @@ describe('matchesFor', () => {
 
   it('holds no more than the limit', () => {
     expect(matchesFor(input([]), 2).top).toHaveLength(2);
+  });
+});
+
+describe('groupFit', () => {
+  const scoreOf = (votes: Vote[], wanted: GameSummary) =>
+    groupFit(input(votes)).find((m) => m.game.id === wanted.id)?.score ?? NaN;
+  // One person's fit as a fraction of their own best.
+  const scaled = (votes: Vote[], personId: string, wanted: GameSummary) => {
+    const matches = fitFor({ ...input(votes), personId });
+    return (matches.find((m) => m.game.id === wanted.id)?.share ?? NaN) / matches[0].share;
+  };
+
+  it('scores every game the same before any votes', () => {
+    expect(groupFit(input([])).map((m) => m.score)).toEqual([1, 1, 1, 1]);
+  });
+
+  it('is empty when no game fits', () => {
+    expect(groupFit(input([vote(risk)], []))).toEqual([]);
+  });
+
+  it("ranks games in the same order as one voter's own fit", () => {
+    const value = input([vote(season1)]);
+    expect(groupFit(value).map((m) => m.game)).toEqual(fitFor(value).map((m) => m.game));
+    expect(groupFit(value)[0].score).toBeCloseTo(1, 6);
+  });
+
+  it('blends the average with the least happy person', () => {
+    const votes = [vote(season1), vote(risk, { person: 'p2' })];
+    const a = scaled(votes, 'p1', risk);
+    const b = scaled(votes, 'p2', risk);
+    expect(a).toBeLessThan(b);
+    expect(scoreOf(votes, risk)).toBeCloseTo((0.7 * (a + b)) / 2 + 0.3 * a, 6);
+  });
+
+  it('gives a person no extra say for voting more', () => {
+    // However often p1 votes, p2's favorite keeps p2's full half of the average: 0.7 / 2.
+    const votes = [vote(season1), vote(season2), vote(rapidResponse), vote(risk, { person: 'p2' })];
+    expect(scaled(votes, 'p2', risk)).toBe(1);
+    expect(scoreOf(votes, risk)).toBeGreaterThanOrEqual(0.35);
+  });
+
+  it('includes games people have voted on', () => {
+    expect(groupFit(input([vote(season1)]))[0].game).toEqual(season1);
+  });
+
+  it('only holds games that fit the session', () => {
+    const games = groupFit(input([vote(risk)], library, 60)).map((m) => m.game);
+    expect(games).toHaveLength(3);
+    expect(games).not.toContain(risk);
   });
 });

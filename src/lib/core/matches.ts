@@ -55,3 +55,34 @@ export function matchesFor(input: RecommendationInput, limit = 10): Matches {
     gamesInPlay: effectiveCount(matches.map(({ share }) => share))
   };
 }
+
+export type GroupMatch = {
+  game: GameSummary;
+  // How well the game suits everyone, from 0 to 1. 1 means it's every voter's best fit.
+  score: number;
+};
+
+// How much the group's average counts. The rest goes to the least happy person.
+const AVERAGE_WEIGHT = 0.7;
+
+// The group's fit for every game that fits the session, best first.
+// Each voter's fit is divided by their own best, so more votes don't mean more say.
+// People who haven't voted are left out. With no votes at all, every game scores the same.
+export function groupFit(input: Omit<RecommendationInput, 'personId'>): GroupMatch[] {
+  const voterIds = [...new Set(input.votes.map((vote) => vote.person))];
+  const scoresByVoter = voterIds.map((personId) => {
+    const matches = fitFor({ ...input, personId });
+    return new Map(matches.map(({ game, share }) => [game.id, share / matches[0].share]));
+  });
+
+  return input.games
+    .filter((game) => fitsSetup(game, input.session))
+    .map((game) => {
+      const scores = scoresByVoter.map((byGame) => byGame.get(game.id) ?? 0);
+      if (scores.length === 0) return { game, score: 1 };
+      const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+      const lowest = Math.min(...scores);
+      return { game, score: AVERAGE_WEIGHT * average + (1 - AVERAGE_WEIGHT) * lowest };
+    })
+    .sort((a, b) => b.score - a.score || a.game.name.localeCompare(b.game.name));
+}

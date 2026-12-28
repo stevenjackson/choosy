@@ -216,6 +216,7 @@ Tapping a fact swaps the row for its answers.
 
 - **How many Scout cards and Hunch envelopes?** 3 to 5 and 3 are guesses. With random answers in the prototype, about 47 of 122 games were left after Scout and 36 after Hunch. Tune with real votes.
 - **When do we decide there's only one voter?** The obvious moment is the end of Hunch. What if a second person joins after that?
+- **Does anyone ever pick the long shot?** If not, deal a second game they'll probably like instead. Compare how often people send each of the three cards, and how often they tap Deal three more.
 - **Does the finale need everyone together?** The prototype assumes so. If someone has left, does their champion still compete?
 - **Is leaving out "Please no" OK?** If groups keep re-rolling because one person can't stand the winner, we need something stronger.
 - **Does Leaders still have a place?** The phases prototype doesn't have it.
