@@ -1,9 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { recommendedSession, winnerOf } from '#lib/core/winner';
+import { winnerOf } from '#lib/core/winner';
 import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
-
-const FILLER_COUNT = 3;
 
 export const load: PageServerLoad = async () => {
   const session = await sessionStore().current();
@@ -18,11 +16,5 @@ export const load: PageServerLoad = async () => {
   const winner = winnerOf(votes, champions, games);
   if (!winner) redirect(303, '/');
 
-  const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT);
-
-  return {
-    session,
-    winner,
-    picks
-  };
+  redirect(303, `/winner/${winner.game.id}?kind=${winner.kind}`);
 };
