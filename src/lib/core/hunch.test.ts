@@ -3,7 +3,7 @@ import type { GameSummary } from './game';
 import { createHunch, hunchForGame, nextHunch, type HunchAim } from './hunch';
 import { expectedGamesLeft } from './matches';
 import type { Guess } from './guesses';
-import type { RecommendationInput } from './pool';
+import type { PersonInput } from './input';
 import type { Vote } from './votes';
 
 const game = (
@@ -41,7 +41,7 @@ const vote = (shown: GameSummary, overrides: Partial<Vote> = {}): Vote => ({
   ...overrides
 });
 
-const input = (votes: Vote[] = [], games = library, players = 4): RecommendationInput => ({
+const input = (votes: Vote[] = [], games = library, players = 4): PersonInput => ({
   personId: 'p1',
   session: { players, minutes: 240 },
   games,

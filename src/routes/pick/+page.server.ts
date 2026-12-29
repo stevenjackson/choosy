@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
-import type { RecommendationInput } from '#lib/core/pool';
+import type { PersonInput } from '#lib/core/input';
 import { scoutDone } from '#lib/core/scout';
 import { hunchDone } from '#lib/core/hunch';
 import type { PageServerLoad } from './$types';
@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
   const guesses = await guessStore().forPerson(session.id, locals.personId);
-  const input: RecommendationInput = { personId: locals.personId, session, games, votes };
+  const input: PersonInput = { personId: locals.personId, session, games, votes };
 
   // Hunches start once scouting is done, unless there were none to make
   const startGuesses = guesses.length === 0 && !hunchDone({ ...input, guesses });

@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import { dealChampions } from '#lib/core/champion';
-import type { RecommendationInput } from '#lib/core/pool';
+import type { PersonInput } from '#lib/core/input';
 import type { ChampionPick, NoPick } from '#lib/core/champion';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  const input: RecommendationInput = { personId: locals.personId, session, games, votes };
+  const input: PersonInput = { personId: locals.personId, session, games, votes };
 
   // Games already dealt, from earlier "Deal three more" taps, carried in the URL as ids.
   const seen = parseIds(url.searchParams.get('skip'));

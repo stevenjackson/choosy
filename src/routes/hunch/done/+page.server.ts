@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { voters } from '#lib/core/voters';
 import { matchesFor } from '#lib/core/matches';
-import type { RecommendationInput } from '#lib/core/pool';
+import type { PersonInput } from '#lib/core/input';
 import { personVotes } from '#lib/core/votes';
 import type { PageServerLoad } from './$types';
 
@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  const input: RecommendationInput = { personId: locals.personId, session, games, votes };
+  const input: PersonInput = { personId: locals.personId, session, games, votes };
   const names = await peopleStore().names();
 
   // Called: the hunches whose sealed guess matched this person's Yes or No, as on the hunch page.

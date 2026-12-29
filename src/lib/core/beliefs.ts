@@ -1,6 +1,6 @@
 import type { GameSummary } from './game';
 import { voteLikelihood } from './likelihood';
-import type { RecommendationInput } from './pool';
+import type { PersonInput } from './input';
 import { TRAITS, type TraitName } from './traits';
 import { personVotes } from './votes';
 
@@ -71,7 +71,7 @@ function learnedOptions(options: BeliefOption[]): BeliefOption[] {
 // What this person seems to want from each trait, from their own votes only.
 // An answer about one trait moves only that trait.
 // A Yes or Nope moves them all, since we don't know which one mattered.
-export function beliefsFor({ personId, session, games, votes }: RecommendationInput): Belief[] {
+export function beliefsFor({ personId, session, games, votes }: PersonInput): Belief[] {
   const own = personVotes(votes, personId);
   const weighed = imaginaryShelf(session.minutes).map(({ game, labels }) => ({
     labels,

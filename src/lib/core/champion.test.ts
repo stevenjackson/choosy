@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bestMatch, dealChampions, longShot, suitsEveryone } from './champion';
 import type { GameSummary } from './game';
 import { fitFor, groupFit } from './matches';
-import type { RecommendationInput } from './pool';
+import type { PersonInput } from './input';
 import type { Vote } from './votes';
 
 const game = (
@@ -37,7 +37,7 @@ const vote = (shown: GameSummary, overrides: Partial<Vote> = {}): Vote => ({
   ...overrides
 });
 
-const input = (votes: Vote[], games = library, minutes = 240): RecommendationInput => ({
+const input = (votes: Vote[], games = library, minutes = 240): PersonInput => ({
   personId: 'p1',
   session: { players: 4, minutes },
   games,

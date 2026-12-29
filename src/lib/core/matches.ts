@@ -1,7 +1,7 @@
 import type { GameSummary } from './game';
 import { keptAfterMiss, voteLikelihood } from './likelihood';
 import { nudgeMiss } from './nudges';
-import type { RecommendationInput } from './pool';
+import type { GroupInput, PersonInput } from './input';
 import { fitsSetup } from './setup';
 import { personVotes, type Vote } from './votes';
 
@@ -31,7 +31,7 @@ function effectiveCount(shares: number[]): number {
 // This person's fit for every game that fits the session, best first, from their own votes only.
 // Includes games they've voted on. Vote order doesn't matter.
 // Games that miss a nudge start lower, such as one recommended for more players than the session has.
-export function fitFor({ personId, session, games, votes }: RecommendationInput): Match[] {
+export function fitFor({ personId, session, games, votes }: PersonInput): Match[] {
   const own = personVotes(votes, personId);
   const weighed = games
     .filter((game) => fitsSetup(game, session))
@@ -50,7 +50,7 @@ export function fitFor({ personId, session, games, votes }: RecommendationInput)
 }
 
 // What this person seems to want: their best unvoted matches, and how sure we are.
-export function matchesFor(input: RecommendationInput, limit = 10): Matches {
+export function matchesFor(input: PersonInput, limit = 10): Matches {
   const matches = fitFor(input);
   if (matches.length === 0) return { top: [], gamesInPlay: 0 };
 
@@ -63,7 +63,7 @@ export function matchesFor(input: RecommendationInput, limit = 10): Matches {
 
 // How many games we'd expect to have left after this person says Yes or Nope to a game.
 // The games left after each answer, averaged by how likely that answer is. Lower means we'd learn more.
-export function expectedGamesLeft(input: RecommendationInput, gameId: number): number {
+export function expectedGamesLeft(input: PersonInput, gameId: number): number {
   const yes: Vote = {
     id: 'imagined',
     person: input.personId,
@@ -100,7 +100,7 @@ const AVERAGE_WEIGHT = 0.7;
 // The group's fit for every game that fits the session, best first.
 // Each voter's fit is divided by their own best, so more votes don't mean more say.
 // People who haven't voted are left out. With no votes at all, only the nudges set games apart.
-export function groupFit(input: Omit<RecommendationInput, 'personId'>): GroupMatch[] {
+export function groupFit(input: GroupInput): GroupMatch[] {
   const voterIds = [...new Set(input.votes.map((vote) => vote.person))];
   // With no voters, score as one person who hasn't said anything.
   const scoresByVoter = (voterIds.length > 0 ? voterIds : ['nobody']).map((personId) => {

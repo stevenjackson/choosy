@@ -1,7 +1,8 @@
 import { expectedGamesLeft, matchesFor } from './matches';
 import type { GameCandidate, GameSummary } from './game';
 import { nudgeMiss } from './nudges';
-import { fits, unvotedFits, type RecommendationInput } from './pool';
+import type { PersonInput } from './input';
+import { fits, unvotedFits } from './pool';
 import { alternateOptions, gameTraits, traitMiss, type TraitPrompt } from './traits';
 import { cardCount, personVotes, type Vote } from './votes';
 
@@ -13,7 +14,7 @@ const NARROW_SHARE = 1 / 3;
 const CARDS_TO_END = 5;
 
 // True when this person's Scout round is over: nothing left to show them, or enough cards and few enough games left.
-export function scoutDone(input: RecommendationInput): boolean {
+export function scoutDone(input: PersonInput): boolean {
   if (unvotedFits(input).length === 0) return true;
   const cards = cardCount(input.votes, input.personId);
   if (cards >= CARDS_TO_END) return true;
@@ -22,7 +23,7 @@ export function scoutDone(input: RecommendationInput): boolean {
 }
 
 // This person's latest vote, by time. Undefined when they haven't voted.
-function latestVote({ votes, personId }: RecommendationInput): Vote | undefined {
+function latestVote({ votes, personId }: PersonInput): Vote | undefined {
   return personVotes(votes, personId)
     .sort((a, b) => a.time.getTime() - b.time.getTime())
     .at(-1);
@@ -41,7 +42,7 @@ function lowest<T>(items: T[], score: (item: T) => number): T[] {
 // miss, such as each player the session is short of a game's recommended minimum.
 // Of those, it's the game we'd learn the most from. Ties are random, and so is the first card.
 export function nextScoutGame(
-  input: RecommendationInput,
+  input: PersonInput,
   random: () => number = Math.random
 ): GameCandidate | null {
   const latest = latestVote(input);
@@ -55,7 +56,7 @@ export function nextScoutGame(
 
 // The facts shown on a game's Scout card, each with the other answers a person could tap.
 // TODO recommendedTraitsFor to keep list at 3ish
-export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
+export function traitsFor(game: GameSummary, input: PersonInput): TraitPrompt[] {
   const pool = fits(input);
   const notVoted = (candidate: GameCandidate) =>
     personVotes(candidate.votes, input.personId).length === 0;

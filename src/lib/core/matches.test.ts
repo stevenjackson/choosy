@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import type { Vote } from './votes';
 import { expectedGamesLeft, fitFor, groupFit, matchesFor } from './matches';
-import type { RecommendationInput } from './pool';
+import type { PersonInput } from './input';
 import { similarity } from './similarity';
 
 const game = (
@@ -39,15 +39,15 @@ const vote = (shown: GameSummary, overrides: Partial<Vote> = {}): Vote => ({
   ...overrides
 });
 
-const input = (votes: Vote[], games = library, minutes = 240): RecommendationInput => ({
+const input = (votes: Vote[], games = library, minutes = 240): PersonInput => ({
   personId: 'p1',
   session: { players: 4, minutes },
   games,
   votes
 });
 
-const topNames = (value: RecommendationInput) => matchesFor(value).top.map((m) => m.game.name);
-const shareOf = (value: RecommendationInput, wanted: GameSummary) =>
+const topNames = (value: PersonInput) => matchesFor(value).top.map((m) => m.game.name);
+const shareOf = (value: PersonInput, wanted: GameSummary) =>
   matchesFor(value).top.find((m) => m.game.id === wanted.id)?.share ?? NaN;
 
 describe('matchesFor', () => {

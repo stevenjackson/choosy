@@ -3,7 +3,8 @@ import type { Guess } from './guesses';
 import { voteLikelihood } from './likelihood';
 import { expectedGamesLeft, fitFor } from './matches';
 import { nudgeMiss } from './nudges';
-import { unvotedFits, type RecommendationInput } from './pool';
+import type { PersonInput } from './input';
+import { unvotedFits } from './pool';
 import type { Vote } from './votes';
 
 export type Hunch = {
@@ -25,7 +26,7 @@ function yesVote(person: string, game: number): Vote {
 // How likely this person is to say Yes to each game they could be shown, from 0 to 1.
 // Each game they might want is weighed by how likely it is to get a Yes from that game.
 // That includes games they've voted on: liking three co-ops says a lot about a fourth.
-function chancesOfYes(input: RecommendationInput): Map<number, number> {
+function chancesOfYes(input: PersonInput): Map<number, number> {
   const wanted = fitFor(input);
   return new Map(
     unvotedFits(input).map((candidate) => {
@@ -40,7 +41,7 @@ function chancesOfYes(input: RecommendationInput): Map<number, number> {
 }
 
 // The hunch for a game with its chance of Yes. Candidates carry everyone's votes; the hunch only needs the game.
-function toHunch(input: RecommendationInput, candidate: GameCandidate, chance: number): Hunch {
+function toHunch(input: PersonInput, candidate: GameCandidate, chance: number): Hunch {
   const game = input.games.find((g) => g.id === candidate.id) ?? candidate;
   return { game, guess: chance >= EVEN ? 'yes' : 'no', chance };
 }
@@ -53,7 +54,7 @@ export type HunchAim = 'sure' | 'leans-yes' | 'leans-no' | 'either';
 // Only considers the games that miss the nudges by the least, such as those that suit the player count.
 // When no game leans the way we want, takes the most informative one, whichever way it leans.
 // Nothing is random: the same votes and aim always give the same hunch. Ties go to the name that sorts first.
-export function createHunch(input: RecommendationInput, aim: HunchAim): Hunch | null {
+export function createHunch(input: PersonInput, aim: HunchAim): Hunch | null {
   const unvoted = unvotedFits(input);
   if (unvoted.length === 0) return null;
 
@@ -80,7 +81,7 @@ export function createHunch(input: RecommendationInput, aim: HunchAim): Hunch | 
 // The hunch for one specific game, with the same guess and chance createHunch would give it.
 // Null when the game isn't one this person could be shown: it doesn't fit, or they've voted on it.
 // Lets a page show the game picked earlier, and recompute its guess, without storing anything.
-export function hunchForGame(input: RecommendationInput, gameId: number): Hunch | null {
+export function hunchForGame(input: PersonInput, gameId: number): Hunch | null {
   const candidate = unvotedFits(input).find((game) => game.id === gameId);
   if (!candidate) return null;
   return toHunch(input, candidate, chancesOfYes(input).get(gameId) ?? 0);
@@ -100,7 +101,7 @@ export function hunchTotal(guesses: Guess[], person: string): number {
   return Math.max(HUNCH_COUNT, taken + 1);
 }
 
-export type NextHunchInput = RecommendationInput & { guesses: Guess[] };
+export type NextHunchInput = PersonInput & { guesses: Guess[] };
 
 // The next hunch for this person in the round: the aim is picked by how many guesses they've had so far.
 // Null only when no games are left to guess on.

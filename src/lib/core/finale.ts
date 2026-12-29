@@ -1,7 +1,7 @@
 import type { Champion } from './champion';
 import type { GameSummary } from './game';
 import { groupFit } from './matches';
-import type { RecommendationInput } from './pool';
+import type { GroupInput } from './input';
 import type { Vote } from './votes';
 
 // Each champion counts as a yes on its game, so the group fit sees what the group chose.
@@ -39,27 +39,21 @@ export type FinaleRow = {
 
 // The wildcard: the highest group fit among games nobody has voted on. Null when every game has a vote.
 // Champions count as votes once the caller adds them to input.votes, so a champion is never the wildcard.
-export function wildcard(input: Omit<RecommendationInput, 'personId'>): GameSummary | null {
+export function wildcard(input: GroupInput): GameSummary | null {
   const voted = new Set(input.votes.map((vote) => vote.game));
   return groupFit(input).find(({ game }) => !voted.has(game.id))?.game ?? null;
 }
 
 // The house pick: the highest group fit among games not in exclude. The caller passes the champion
 // games and the wildcard, so the house never repeats a game the group already has. Null when none is left.
-export function housePick(
-  input: Omit<RecommendationInput, 'personId'>,
-  exclude: number[]
-): GameSummary | null {
+export function housePick(input: GroupInput, exclude: number[]): GameSummary | null {
   const hidden = new Set(exclude);
   return groupFit(input).find(({ game }) => !hidden.has(game.id))?.game ?? null;
 }
 
 // Every row the finale shows: the champion games, then the wildcard and the house pick when they exist.
 // The wildcard and house pick use the group fit with champions counted as yes votes.
-export function lineup(
-  input: Omit<RecommendationInput, 'personId'>,
-  champions: Champion[]
-): FinaleRow[] {
+export function lineup(input: GroupInput, champions: Champion[]): FinaleRow[] {
   const full = { ...input, votes: [...input.votes, ...championVotes(champions, input.votes)] };
   const rows = revealChampions(champions, input.games);
 

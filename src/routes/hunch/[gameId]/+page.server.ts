@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { hunchForGame, hunchTotal } from '#lib/core/hunch';
-import type { RecommendationInput } from '#lib/core/pool';
+import type { PersonInput } from '#lib/core/input';
 import { personVotes } from '#lib/core/votes';
 import type { Choice } from '#lib/ports/votes';
 import type { Actions, PageServerLoad } from './$types';
@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  const input: RecommendationInput = { personId: locals.personId, session, games, votes };
+  const input: PersonInput = { personId: locals.personId, session, games, votes };
 
   const hunch = hunchForGame(input, Number(params.gameId));
   if (!hunch) redirect(303, '/pick');

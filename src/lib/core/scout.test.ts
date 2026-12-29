@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { expectedGamesLeft, matchesFor } from './matches';
-import type { RecommendationInput } from './pool';
+import type { PersonInput } from './input';
 import { nextScoutGame, scoutDone, traitsFor } from './scout';
 import type { Vote } from './votes';
 
@@ -19,7 +19,7 @@ const catalog = (n: number): GameSummary[] =>
     maxMinutes: 60
   }));
 
-const input = (games: GameSummary[], votes: Vote[] = [], personId = ME): RecommendationInput => ({
+const input = (games: GameSummary[], votes: Vote[] = [], personId = ME): PersonInput => ({
   personId,
   session: { players: 2, minutes: 240 },
   games,
@@ -117,10 +117,7 @@ describe('nextScoutGame', () => {
     time: new Date('2026-12-26T10:00:00Z'),
     ...overrides
   });
-  const input = (
-    games: GameSummary[],
-    session = { players: 3, minutes: 60 }
-  ): RecommendationInput => ({
+  const input = (games: GameSummary[], session = { players: 3, minutes: 60 }): PersonInput => ({
     personId,
     session,
     games,
@@ -138,7 +135,7 @@ describe('nextScoutGame', () => {
   });
 
   // Every game that could come next, whatever the random number.
-  const possible = (value: RecommendationInput) => {
+  const possible = (value: PersonInput) => {
     const ids = Array.from({ length: 50 }, (_, i) => nextScoutGame(value, () => i / 50)?.id);
     return [...new Set(ids)].sort();
   };
