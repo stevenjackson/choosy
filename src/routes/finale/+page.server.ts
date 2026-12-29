@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { lineup, type FinaleRow } from '#lib/core/finale';
+import { voters } from '#lib/core/voters';
 import {
   championStore,
   gameCatalog,
@@ -36,5 +37,8 @@ export const load: PageServerLoad = async ({ locals }) => {
     holder: holderOf(row)
   }));
 
-  return { setup: session, champions: rows };
+  const chosen = new Set(champions.map((champion) => champion.person));
+  const waiting = voters(votes, names).filter((voter) => !chosen.has(voter.id));
+
+  return { setup: session, champions: rows, waiting };
 };
