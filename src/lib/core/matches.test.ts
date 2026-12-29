@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import type { Vote } from './votes';
 import { fitFor, groupFit, matchesFor } from './matches';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 
 const game = (
   id: number,

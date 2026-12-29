@@ -1,26 +1,8 @@
 import type { GameCandidate, GameSummary } from './game';
-import { gameVotes, personVotes, type Vote } from './votes';
-import { fitsSetup, type Setup } from './setup';
+import { fits, unvotedFits, type RecommendationInput } from './pool';
+import { personVotes, type Vote } from './votes';
 import { gameTraits, alternateOptions, traitMiss, type TraitPrompt } from './traits';
 import { NUDGES } from './nudges';
-
-export type RecommendationInput = {
-  personId: string;
-  session: Setup;
-  games: GameSummary[];
-  votes: Vote[];
-};
-
-// The games this person could still be shown: they fit the session and they haven't voted on them.
-export function unvotedFits(input: RecommendationInput): GameCandidate[] {
-  return fits(input).filter((game) => personVotes(game.votes, input.personId).length === 0);
-}
-
-export function fits({ session, games, votes }: RecommendationInput): GameCandidate[] {
-  return games
-    .filter((game) => fitsSetup(game, session))
-    .map((game) => ({ ...game, votes: gameVotes(votes, game.id) }));
-}
 
 // TODO recommendedTraitsFor to keep list at 3ish
 export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {

@@ -1,6 +1,6 @@
 import type { GameSummary } from './game';
 import { fitFor, groupFit } from './matches';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import { similarity } from './similarity';
 import { personVotes } from './votes';
 
@@ -70,6 +70,15 @@ export type ChampionCard = {
   kind: 'best' | 'group' | 'long-shot';
   game: GameSummary;
 };
+
+// The card a champion was picked from: the game and which kind of card it was.
+export type ChampionPick = { game: number; kind: ChampionCard['kind'] };
+
+// "I'm easy": the person sends no champion. A name for null, so the case reads as a choice.
+export type NoPick = null;
+
+// One person's champion choice in a session. Only people who have chosen are listed.
+export type Champion = { person: string; pick: ChampionPick | NoPick };
 
 // The games this person can choose a champion from: up to three, all different, in the order they're shown.
 // Fewer when a picker has nothing to offer, and none when no game is left.

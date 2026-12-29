@@ -1,6 +1,7 @@
 import { matchesFor } from './matches';
 import type { GameCandidate } from './game';
-import { fits, recommendationTiers, unvotedFits, type RecommendationInput } from './recommend';
+import { fits, unvotedFits, type RecommendationInput } from './pool';
+import { recommendationTiers } from './recommend';
 import { cardCount } from './votes';
 
 // Scout ends early once this many cards are used up, and only if few enough games are left.

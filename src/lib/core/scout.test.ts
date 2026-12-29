@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { matchesFor } from './matches';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import { nextScoutGame, scoutDone } from './scout';
 import type { Vote } from './votes';
 

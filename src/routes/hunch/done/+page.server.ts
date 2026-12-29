@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { voters } from '#lib/core/voters';
 import { matchesFor } from '#lib/core/matches';
-import type { RecommendationInput } from '#lib/core/recommend';
+import type { RecommendationInput } from '#lib/core/pool';
 import { personVotes } from '#lib/core/votes';
 import type { PageServerLoad } from './$types';
 

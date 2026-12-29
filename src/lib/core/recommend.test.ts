@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { traitsFor, recommendationTiers, type RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
+import { traitsFor, recommendationTiers } from './recommend';
 import type { GameSummary } from './game';
 import type { Vote } from './votes';
 

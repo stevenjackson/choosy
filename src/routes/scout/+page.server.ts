@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import { nextScoutGame } from '#lib/core/scout';
-import type { RecommendationInput } from '#lib/core/recommend';
+import type { RecommendationInput } from '#lib/core/pool';
 import type { PageServerLoad } from './$types';
 
 // Sends the person to the next game to scout. Pick decides whether scouting is needed at all.

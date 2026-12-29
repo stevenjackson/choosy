@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { nextHunch } from '#lib/core/hunch';
-import type { RecommendationInput } from '#lib/core/recommend';
+import type { RecommendationInput } from '#lib/core/pool';
 import type { PageServerLoad } from './$types';
 
 // Sends the person to their next hunch. Pick decides whether hunches are due at all.

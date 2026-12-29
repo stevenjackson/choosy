@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bestMatch, dealChampions, longShot, suitsEveryone } from './champion';
 import type { GameSummary } from './game';
 import { fitFor, groupFit } from './matches';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import type { Vote } from './votes';
 
 const game = (

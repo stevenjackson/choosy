@@ -1,8 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import { dealChampions } from '#lib/core/champion';
-import type { RecommendationInput } from '#lib/core/recommend';
-import type { ChampionPick, NoPick } from '#lib/ports/champions';
+import type { RecommendationInput } from '#lib/core/pool';
+import type { ChampionPick, NoPick } from '#lib/core/champion';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {

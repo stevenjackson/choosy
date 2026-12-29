@@ -2,7 +2,7 @@ import type { GameCandidate, GameSummary } from './game';
 import type { Guess } from './guesses';
 import { voteLikelihood } from './likelihood';
 import { matchesFor } from './matches';
-import { unvotedFits, type RecommendationInput } from './recommend';
+import { unvotedFits, type RecommendationInput } from './pool';
 import type { Vote } from './votes';
 
 export type Hunch = {

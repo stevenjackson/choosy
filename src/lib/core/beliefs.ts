@@ -1,6 +1,6 @@
 import type { GameSummary } from './game';
 import { voteLikelihood } from './likelihood';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import { TRAITS, type TraitName } from './traits';
 import { personVotes } from './votes';
 

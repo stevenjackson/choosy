@@ -1,7 +1,7 @@
-import type { Champion } from '#lib/ports/champions';
+import type { Champion } from './champion';
 import type { GameSummary } from './game';
 import { groupFit } from './matches';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import type { Vote } from './votes';
 
 // Each champion counts as a yes on its game, so the group fit sees what the group chose.

@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
 import { hunchForGame, hunchTotal } from '#lib/core/hunch';
-import type { RecommendationInput } from '#lib/core/recommend';
+import type { RecommendationInput } from '#lib/core/pool';
 import { personVotes } from '#lib/core/votes';
 import type { Choice } from '#lib/ports/votes';
 import type { Actions, PageServerLoad } from './$types';

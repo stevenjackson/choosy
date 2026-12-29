@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { groupFit } from './matches';
 import { championVotes, housePick, lineup, revealChampions, wildcard } from './finale';
-import type { Champion } from '#lib/ports/champions';
+import type { Champion } from './champion';
 import type { Vote } from './votes';
 
 const game = (

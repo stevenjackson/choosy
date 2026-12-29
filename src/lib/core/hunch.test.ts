@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { createHunch, hunchForGame, nextHunch } from './hunch';
 import type { Guess } from './guesses';
-import type { RecommendationInput } from './recommend';
+import type { RecommendationInput } from './pool';
 import type { Vote } from './votes';
 
 const game = (
