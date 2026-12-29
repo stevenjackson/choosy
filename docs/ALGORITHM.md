@@ -85,14 +85,14 @@ Tune against real sessions, not against guesses. ARCHITECTURE.md's simulation pl
 
 ## Rounds
 
-| Round            | Uses                        | Picks                                                 |
-| ---------------- | --------------------------- | ----------------------------------------------------- |
-| Scout            | Your votes only             | The next card, to learn what you like                 |
-| Hunch            | Your votes only             | One sure Yes, then two games that teach it the most   |
-| Champion         | Your votes, then everyone's | Three games to choose from                            |
-| Finale           | Everyone's votes            | The wildcard, and who goes on the trapdoor            |
-| King of the hill | The one voter's votes       | Five games, weakest match first                       |
-| Winner           | Everyone's votes            | The next game down the fit list                       |
+| Round            | Uses                        | Picks                                               |
+| ---------------- | --------------------------- | --------------------------------------------------- |
+| Scout            | Your votes only             | The next card, to learn what you like               |
+| Hunch            | Your votes only             | One sure Yes, then two games that teach it the most |
+| Champion         | Your votes, then everyone's | Three games to choose from                          |
+| Finale           | Everyone's votes            | The wildcard, and who goes on the trapdoor          |
+| King of the hill | The one voter's votes       | Five games, weakest match first                     |
+| Winner           | Everyone's votes            | The next game down the fit list                     |
 
 **Other people never affect your Scout or Hunch.** Otherwise whoever voted first would decide what everyone else gets to see. Their tastes come in at Champion. Nobody waits for anyone before the finale.
 
@@ -196,11 +196,11 @@ Shorter and Longer are offered whenever any game that fits the session lies that
 - Score every unseen game by how alike it is to the games you probably want.
 - Play three envelopes. The first tests what we learned, and the other two are there to learn more:
 
-| Envelope | Pick                                          | Guess |
-| -------- | --------------------------------------------- | ----- |
-| 1        | The game we're surest you'd say Yes to        | Yes   |
-| 2        | The most informative game that leans Yes      | Yes   |
-| 3        | The most informative game that leans No       | No    |
+| Envelope | Pick                                     | Guess |
+| -------- | ---------------------------------------- | ----- |
+| 1        | The game we're surest you'd say Yes to   | Yes   |
+| 2        | The most informative game that leans Yes | Yes   |
+| 3        | The most informative game that leans No  | No    |
 
 - **The sure one comes first.** If it's wrong, that's a big surprise, and there are two envelopes left to recover.
 - **Most informative** means the lowest expected games left. For each unseen game, work out the games left after a Yes and after a Nope, then average the two, weighted by the chance of each answer. Being close to 50/50 isn't enough, because such a game might not separate anything useful.

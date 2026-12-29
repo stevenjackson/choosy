@@ -20,7 +20,8 @@
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
-        games left.{#if data.total > 0} I called {data.called} of {data.total}.{/if}
+        games left.{#if data.total > 0}
+          I called {data.called} of {data.total}.{/if}
       </p>
     </div>
 
@@ -39,7 +40,8 @@
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
-        games left.{#if data.total > 0} I called {data.called} of {data.total}.{/if}
+        games left.{#if data.total > 0}
+          I called {data.called} of {data.total}.{/if}
       </p>
     </div>
 

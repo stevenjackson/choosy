@@ -2,10 +2,7 @@
   // Shown on finale until every voter has chosen a champion. Not blocking: anyone can advance anyway.
   export type WaitingVoter = { id: string; name: string };
 
-  const {
-    waiting,
-    onadvance
-  }: { waiting: WaitingVoter[]; onadvance?: () => void } = $props();
+  const { waiting, onadvance }: { waiting: WaitingVoter[]; onadvance?: () => void } = $props();
 </script>
 
 <main class="screen">

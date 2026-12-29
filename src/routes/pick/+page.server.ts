@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
 import type { RecommendationInput } from '#lib/core/pool';
 import { scoutDone } from '#lib/core/scout';
 import { hunchDone } from '#lib/core/hunch';
@@ -21,17 +21,14 @@ export const load: PageServerLoad = async ({ locals }) => {
   // Scout first
   if (!scoutDone(input)) {
     redirect(303, `/scout`);
-  // Scout done
+    // Scout done
   } else if (startGuesses) {
     redirect(303, '/scout/done');
-  // Present hunches
+    // Present hunches
   } else if (!hunchDone({ ...input, guesses })) {
     redirect(303, `/hunch`);
-  // Hunches done
-  //TODO else if  !(votingDone(input)
+    // Hunches done
   } else {
     redirect(303, '/hunch/done');
-  // } else {
-  //   redirect(303, '/leaders');
   }
 };
