@@ -6,6 +6,24 @@
 
   const { data }: PageProps = $props();
 
+  // the first contender starts on the hill, the rest queue up as challengers.
+  let king = $state(data.contenders[0]);
+  let queue = $state(data.contenders.slice(1));
+  const challenger = $derived(queue[0]);
+  // Once no challengers are left, the king is the winner.
+  const winner = $derived(queue.length === 0 ? king : null);
+
+  // Hold the hill: the challenger is eliminated and the king stays.
+  const hold = () => {
+    queue = queue.slice(1);
+  };
+
+  // Take the hill: the king is eliminated and the challenger becomes king.
+  const take = () => {
+    king = queue[0];
+    queue = queue.slice(1);
+  };
+
   // "45 min, Medium, Free-for-all." Missing complexity or team mode reads as the trait's default.
   const facts = (game: GameSummary) => {
     const rules = TRAITS.complexity.valueLabel(game.complexity ?? TRAITS.complexity.scoringDefault);
@@ -44,7 +62,7 @@
 
   <div class="heading">
     <h1>Who holds the hill?</h1>
-    <p class="challengers">{data.challengers} challengers left</p>
+    <p class="challengers">{queue.length} challengers left</p>
   </div>
 
   <div class="slot king-slot">
@@ -55,27 +73,34 @@
       <div class="deco deco-dark" aria-hidden="true"></div>
       <div class="deco deco-gold" aria-hidden="true"></div>
       <p class="role">First on the hill</p>
-      <h2>{data.currentKing.name}</h2>
-      {#if data.currentKing.pitch}<p class="pitch">{data.currentKing.pitch}</p>{/if}
-      <p class="facts">{facts(data.currentKing)}</p>
-      <p class="facts">{leaves(data.currentKing)}</p>
-      <button type="button" class="action king-action">Hold the hill</button>
+      <h2>{king.name}</h2>
+      {#if king.pitch}<p class="pitch">{king.pitch}</p>{/if}
+      <p class="facts">{facts(king)}</p>
+      <p class="facts">{leaves(king)}</p>
+      {#if !winner}<button type="button" class="action king-action" onclick={hold}>Hold the hill</button>{/if}
     </section>
   </div>
 
+  {#if winner}
+    <form class="crown-form" method="POST" action="?/crown">
+      <input type="hidden" name="game" value={winner.id} />
+      <button type="submit" class="action king-action">Crown {winner.name}</button>
+    </form>
+  {:else}
   <div class="slot challenger-slot">
     <div class="hill" aria-hidden="true"></div>
     <section class="card challenger">
       <div class="deco deco-dark" aria-hidden="true"></div>
       <div class="deco deco-white" aria-hidden="true"></div>
       <p class="role">Challenger</p>
-      <h2>{data.challenger.name}</h2>
-      {#if data.challenger.pitch}<p class="pitch">{data.challenger.pitch}</p>{/if}
-      <p class="facts">{facts(data.challenger)}</p>
-      <p class="facts">{leaves(data.challenger)}</p>
-      <button type="button" class="action challenger-action">Take the hill</button>
+      <h2>{challenger.name}</h2>
+      {#if challenger.pitch}<p class="pitch">{challenger.pitch}</p>{/if}
+      <p class="facts">{facts(challenger)}</p>
+      <p class="facts">{leaves(challenger)}</p>
+      <button type="button" class="action challenger-action" onclick={take}>Take the hill</button>
     </section>
   </div>
+  {/if}
 </main>
 
 <style>
@@ -250,6 +275,11 @@
     font-weight: 900;
     color: #1d1a2b;
     cursor: pointer;
+  }
+  .crown-form {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
   }
   .king-action {
     background: #f5c451;
