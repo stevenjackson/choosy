@@ -20,22 +20,23 @@ export function winnerOf(
   return { game, kind: 'solo' };
 }
 
-// Up to count games other than the winner, in group fit order, whose times together fit the evening
-// after the winner. Each pick uses up its time before the next is checked. An open-ended evening has no limit.
-export function recommendedGamesThatFit(
-  input: GroupInput,
-  winner: GameSummary,
-  count: number
-): GameSummary[] {
-  const picks: GameSummary[] = [];
-  const evening = input.session.minutes;
+export type Pick = { game: GameSummary; minutes: number };
+
+// The winner first, then up to count recommendations in group fit order. Each recommendation's
+// time must fit the evening after the winner, and each one uses up its time before the next is checked.
+// An open-ended evening has no limit.
+export function recommendedSession(input: GroupInput, winner: GameSummary, count: number): Pick[] {
+  const winnerMinutes = estimatedMinutes(winner);
+  const picks: Pick[] = [{ game: winner, minutes: winnerMinutes }];
   let left =
-    evening >= OPEN_ENDED_MINUTES ? Number.POSITIVE_INFINITY : evening - estimatedMinutes(winner);
+    input.session.minutes >= OPEN_ENDED_MINUTES
+      ? Number.POSITIVE_INFINITY
+      : input.session.minutes - winnerMinutes;
   for (const { game } of groupFit(input)) {
-    if (picks.length === count) break;
+    if (picks.length === count + 1) break;
     const minutes = estimatedMinutes(game);
     if (game.id === winner.id || minutes > left) continue;
-    picks.push(game);
+    picks.push({ game, minutes });
     left -= minutes;
   }
   return picks;

@@ -1,9 +1,10 @@
 import { redirect } from '@sveltejs/kit';
-import { recommendedGamesThatFit, winnerOf } from '#lib/core/winner';
+import { recommendedSession, winnerOf } from '#lib/core/winner';
 import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
 
-// The winner page. Only king of the hill is wired so far: the winner is the one voter's hill champion.
+const FILLER_COUNT = 3;
+
 export const load: PageServerLoad = async () => {
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
@@ -17,11 +18,11 @@ export const load: PageServerLoad = async () => {
   const winner = winnerOf(votes, champions, games);
   if (!winner) redirect(303, '/');
 
-  const recommended = recommendedGamesThatFit({ session, games, votes }, winner.game, 3);
+  const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT)
 
   return {
-    setup: session,
+    session,
     winner,
-    recommended
+    picks
   };
 };

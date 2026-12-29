@@ -1,11 +1,37 @@
 <script lang="ts">
   import { gameFacts } from '#lib/core/game';
-  import { estimatedMinutes, timeLabel } from '#lib/core/setup';
+  import { OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
   const source = $derived(data.winner.kind === 'solo' ? 'King of the hill' : 'Dunno');
-  const game = $derived(data.winner.game);
+  // picks[0] is the winner, then the recommendations in order.
+  const game = $derived(data.picks[0].game);
+
+  // The bar is the whole evening. Each segment is its game's share of it.
+  const evening = $derived(data.session.minutes);
+  const hues = ['#F4A7A0', '#BFE0EA', '#D9E4D0'];
+  const segments = $derived(
+    data.picks.map((pick, i) => ({
+      game: pick.game,
+      bg: i === 0 ? '#FFC531' : hues[(i - 1) % hues.length],
+      pct: (pick.minutes / evening) * 100
+    }))
+  );
+  const recommended = $derived(
+    data.picks.slice(1).map((pick, i) => ({
+      game: pick.game,
+      bg: hues[i % hues.length],
+      time: timeLabel(Math.round(pick.minutes))
+    }))
+  );
+  const title = $derived(
+    evening >= OPEN_ENDED_MINUTES
+      ? 'Leaves room for more.'
+      : data.picks.length === 1
+        ? 'Takes the whole evening.'
+        : `Then ${timeLabel(Math.round(evening - data.picks[0].minutes))} for more`
+  );
 </script>
 
 <svelte:head>
@@ -28,19 +54,25 @@
     <p class="facts">{gameFacts(game)}</p>
   </section>
 
-  {#if data.recommended.length}
-    <section class="next">
-      <h2>Recommended next</h2>
+  <section class="next">
+    <h2>{title}</h2>
+    <div class="bar" aria-hidden="true">
+      {#each segments as segment (segment.game.id)}
+        <div style="width: {segment.pct}%; background: {segment.bg}"></div>
+      {/each}
+    </div>
+    {#if recommended.length}
       <ul>
-        {#each data.recommended as option (option.id)}
+        {#each recommended as option (option.game.id)}
           <li>
-            <span class="name">{option.name}</span>
-            <span class="time">{timeLabel(Math.round(estimatedMinutes(option)))}</span>
+            <span class="dot" aria-hidden="true" style="background: {option.bg}"></span>
+            <span class="name">{option.game.name}</span>
+            <span class="time">{option.time}</span>
           </li>
         {/each}
       </ul>
-    </section>
-  {/if}
+    {/if}
+  </section>
 </main>
 
 <style>
@@ -84,9 +116,19 @@
   }
 
   .next h2 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.5rem;
     font-size: 1rem;
     font-weight: 700;
+  }
+
+  .bar {
+    display: flex;
+    gap: 2px;
+    height: 14px;
+    margin-bottom: 0.75rem;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #3a3550;
   }
 
   .next ul {
@@ -97,10 +139,22 @@
 
   .next li {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.5rem 0;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
     font-size: 1rem;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .time {
+    flex: none;
+    margin-left: auto;
   }
 
   .name {
