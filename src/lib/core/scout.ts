@@ -1,8 +1,9 @@
-import { matchesFor } from './matches';
-import type { GameCandidate } from './game';
+import { expectedGamesLeft, matchesFor } from './matches';
+import type { GameCandidate, GameSummary } from './game';
+import { NUDGES } from './nudges';
 import { fits, unvotedFits, type RecommendationInput } from './pool';
-import { recommendationTiers } from './recommend';
-import { cardCount } from './votes';
+import { traitMiss } from './traits';
+import { cardCount, personVotes, type Vote } from './votes';
 
 // Scout ends early once this many cards are used up, and only if few enough games are left.
 const CARDS_TO_NARROW = 3;
@@ -20,12 +21,36 @@ export function scoutDone(input: RecommendationInput): boolean {
   return cards >= CARDS_TO_NARROW && matchesFor(input).gamesInPlay <= narrowAt;
 }
 
-// Picks the next game to scout: at random from the best tier. Null once this person has voted on every game that fits.
+// This person's latest vote, by time. Undefined when they haven't voted.
+function latestVote({ votes, personId }: RecommendationInput): Vote | undefined {
+  return personVotes(votes, personId)
+    .sort((a, b) => a.time.getTime() - b.time.getTime())
+    .at(-1);
+}
+
+// The items with the lowest score. Scores closer than TIE count as equal, which only covers rounding.
+const TIE = 1e-9;
+function lowest<T>(items: T[], score: (item: T) => number): T[] {
+  const scored = items.map((item) => ({ item, score: score(item) }));
+  const best = Math.min(...scored.map((entry) => entry.score));
+  return scored.filter((entry) => entry.score - best < TIE).map(({ item }) => item);
+}
+
+// Picks the next game to scout. Null once this person has voted on every game that fits.
+// Their last tap comes first: only the games that miss it by the least are considered. Nudges add to the
+// miss, such as each player the session is short of a game's recommended minimum.
+// Of those, it's the game we'd learn the most from. Ties are random, and so is the first card.
 export function nextScoutGame(
   input: RecommendationInput,
   random: () => number = Math.random
 ): GameCandidate | null {
-  const [best] = recommendationTiers(input);
-  if (!best) return null;
-  return best[Math.floor(random() * best.length)];
+  const latest = latestVote(input);
+  const nudgeMiss = (game: GameSummary) =>
+    Object.values(NUDGES).reduce((sum, nudge) => sum + nudge.miss(game, input), 0);
+  const nearest = lowest(
+    unvotedFits(input),
+    (game) => (latest ? traitMiss(game, latest, input.games) : 0) + nudgeMiss(game)
+  );
+  const best = latest ? lowest(nearest, (game) => expectedGamesLeft(input, game.id)) : nearest;
+  return best[Math.floor(random() * best.length)] ?? null;
 }

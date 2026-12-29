@@ -2,7 +2,7 @@ import type { GameSummary } from './game';
 import { voteLikelihood } from './likelihood';
 import type { RecommendationInput } from './pool';
 import { fitsSetup } from './setup';
-import { personVotes } from './votes';
+import { personVotes, type Vote } from './votes';
 
 export type Match = {
   game: GameSummary;
@@ -54,6 +54,33 @@ export function matchesFor(input: RecommendationInput, limit = 10): Matches {
     top: matches.filter(({ game }) => !votedOn.has(game.id)).slice(0, limit),
     gamesInPlay: effectiveCount(matches.map(({ share }) => share))
   };
+}
+
+// How many games we'd expect to have left after this person says Yes or Nope to a game.
+// The games left after each answer, averaged by how likely that answer is. Lower means we'd learn more.
+export function expectedGamesLeft(input: RecommendationInput, gameId: number): number {
+  const yes: Vote = {
+    id: 'imagined',
+    person: input.personId,
+    game: gameId,
+    trait: null,
+    value: 'yes',
+    time: new Date(0)
+  };
+  const afterYes: number[] = [];
+  const afterNope: number[] = [];
+  for (const { game, share } of fitFor(input)) {
+    const chanceOfYes = voteLikelihood(game, yes, input.games);
+    afterYes.push(share * chanceOfYes);
+    afterNope.push(share * (1 - chanceOfYes));
+  }
+
+  return [afterYes, afterNope].reduce((sum, weights) => {
+    // The weights add up to the chance of getting this answer.
+    const chance = weights.reduce((total, weight) => total + weight, 0);
+    if (chance === 0) return sum;
+    return sum + chance * effectiveCount(weights.map((weight) => weight / chance));
+  }, 0);
 }
 
 export type GroupMatch = {

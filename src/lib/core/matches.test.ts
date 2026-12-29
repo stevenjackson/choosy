@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import type { Vote } from './votes';
-import { fitFor, groupFit, matchesFor } from './matches';
+import { expectedGamesLeft, fitFor, groupFit, matchesFor } from './matches';
 import type { RecommendationInput } from './pool';
+import { similarity } from './similarity';
 
 const game = (
   id: number,
@@ -165,5 +166,49 @@ describe('groupFit', () => {
     const games = groupFit(input([vote(risk)], library, 60)).map((m) => m.game);
     expect(games).toHaveLength(3);
     expect(games).not.toContain(risk);
+  });
+});
+
+describe('expectedGamesLeft', () => {
+  const gamesInPlay = (votes: Vote[], games = library) =>
+    matchesFor(input(votes, games)).gamesInPlay;
+
+  it('averages the games left after a Yes and after a Nope, by how likely each is', () => {
+    // Two games with nothing in common, so before any votes each is as likely as the other.
+    // Asked about Risk: a Yes comes 95% of the time if they want Risk, and rarely if they want the other.
+    const pair = [risk, rapidResponse];
+    const yesIfOther = 0.05 + 0.9 * similarity(rapidResponse, risk);
+    const chance = (0.95 + yesIfOther) / 2;
+    expect(expectedGamesLeft(input([], pair), risk.id)).toBeCloseTo(
+      chance * gamesInPlay([vote(risk)], pair) +
+        (1 - chance) * gamesInPlay([vote(risk, { value: 'no' })], pair),
+      6
+    );
+  });
+
+  it('is lower for a game that splits the shelf than for one unlike everything else', () => {
+    const twins = [1, 2, 3].map((id) => game(id, `Co-op ${id}`, 60, 2, 'co-op'));
+    const others = [4, 5, 6].map((id) => game(id, `Battle ${id}`, 120, 4, 'free-for-all'));
+    const oddOne = game(7, 'Odd one', 10, 1, 'teams');
+    const value = input([], [...twins, ...others, oddOne]);
+    expect(expectedGamesLeft(value, 1)).toBeLessThan(expectedGamesLeft(value, 7));
+  });
+
+  it('takes earlier votes into account', () => {
+    const before = expectedGamesLeft(input([]), risk.id);
+    expect(expectedGamesLeft(input([vote(season1)]), risk.id)).toBeLessThan(before);
+  });
+
+  it("ignores other people's votes", () => {
+    const theirs = [vote(season1, { person: 'p2' })];
+    expect(expectedGamesLeft(input(theirs), risk.id)).toBe(expectedGamesLeft(input([]), risk.id));
+  });
+
+  it('learns nothing from a game that is not in the catalog', () => {
+    expect(expectedGamesLeft(input([]), 99)).toBeCloseTo(gamesInPlay([]), 6);
+  });
+
+  it('is 0 when no game fits', () => {
+    expect(expectedGamesLeft(input([], []), risk.id)).toBe(0);
   });
 });
