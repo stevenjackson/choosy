@@ -1,7 +1,6 @@
 <script lang="ts">
   import { estimatedMinutes, OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
-  import { TRAITS } from '#lib/core/traits';
-  import type { GameSummary } from '#lib/core/game';
+  import { gameFacts, type GameSummary } from '#lib/core/game';
   import { untrack } from 'svelte';
   import type { PageProps } from './$types';
 
@@ -43,13 +42,6 @@
       queue = queue.slice(1);
       lost = null;
     }, DUEL_MS);
-  };
-
-  // "45 min, Medium, Free-for-all." Missing complexity or team mode reads as the trait's default.
-  const facts = (game: GameSummary) => {
-    const rules = TRAITS.complexity.valueLabel(game.complexity ?? TRAITS.complexity.scoringDefault);
-    const mode = TRAITS.teamMode.valueLabel(game.teamMode ?? TRAITS.teamMode.scoringDefault);
-    return `${timeLabel(Math.round(estimatedMinutes(game)))}, ${rules}, ${mode}.`;
   };
 
   // "1 h 25 min", "2 h", "40 min"
@@ -96,7 +88,7 @@
       <p class="role">First on the hill</p>
       <h2>{king.name}</h2>
       {#if king.pitch}<p class="pitch">{king.pitch}</p>{/if}
-      <p class="facts">{facts(king)}</p>
+      <p class="facts">{gameFacts(king)}</p>
       <p class="facts">{leaves(king)}</p>
       {#if !winner}<button type="button" class="action king-action" onclick={hold}>
           Hold the hill
@@ -118,7 +110,7 @@
         <p class="role">Challenger</p>
         <h2>{challenger.name}</h2>
         {#if challenger.pitch}<p class="pitch">{challenger.pitch}</p>{/if}
-        <p class="facts">{facts(challenger)}</p>
+        <p class="facts">{gameFacts(challenger)}</p>
         <p class="facts">{leaves(challenger)}</p>
         <button type="button" class="action challenger-action" onclick={take}>Take the hill</button>
       </section>

@@ -129,6 +129,14 @@ export function gameTraits(game: GameSummary): TraitValue[] {
   return found;
 }
 
+// How a game reads for its rules and team mode, with the scoring defaults filled in when a value is missing.
+export function gameLabels(game: GameSummary): { rules: string; mode: string } {
+  return {
+    rules: TRAITS.complexity.valueLabel(game.complexity ?? TRAITS.complexity.scoringDefault),
+    mode: TRAITS.teamMode.valueLabel(game.teamMode ?? TRAITS.teamMode.scoringDefault)
+  };
+}
+
 // Alternate options for this trait (those that don't match the game)
 export function alternateOptions(traitName: TraitName, game: GameSummary): TraitMatcher[] {
   const trait = TRAITS[traitName];

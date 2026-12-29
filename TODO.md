@@ -4,7 +4,11 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-hunch pick "next envelope" is too big. mockup looks like a link. But we want the buttons if it's last for "more hunches".
+- hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
+
+- Look at this artboard for the rest of winner page. I think we'll want winner.ts to return the winner + kind and then have a helper for "recommended games that fit"
+
+https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
 
 ## Build order
 

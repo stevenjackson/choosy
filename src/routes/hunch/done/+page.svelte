@@ -10,7 +10,7 @@
       ? names.join('')
       : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 
-  const called = data.total > 0 ? ` I called ${data.called} of ${data.total}.` : '';
+  const called = $derived(data.total > 0 ? ` I called ${data.called} of ${data.total}.` : '');
 </script>
 
 <svelte:head>

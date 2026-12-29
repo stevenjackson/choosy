@@ -61,12 +61,15 @@ export function longShot(
 
 export type ChampionCard = {
   // Why this game was dealt: it fits them best, it fits the group best, or it's a long shot.
-  kind: 'best' | 'group' | 'long-shot';
+  kind: Exclude<ChampionKind, 'hill'>;
   game: GameSummary;
 };
 
-// The card a champion was picked from: the game and which kind of card it was.
-export type ChampionPick = { game: number; kind: ChampionCard['kind'] };
+// Where a champion came from: the card it was dealt as, or the hill when king of the hill crowned it.
+export type ChampionKind = 'best' | 'group' | 'long-shot' | 'hill';
+
+// The game a person sent, and where it came from.
+export type ChampionPick = { game: number; kind: ChampionKind };
 
 // "I'm easy": the person sends no champion. A name for null, so the case reads as a choice.
 export type NoPick = null;
