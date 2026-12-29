@@ -6,7 +6,11 @@ Build a demo version of choosy with session access
 
 - hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
 
-- Look at this artboard for the rest of winner page. I think we'll want winner.ts to return the winner + kind and then have a helper for "recommended games that fit"
+- finish winner page with re-roll
+- re-roll is the same as choose for me
+- what does "we're going to play this" do?
+- Is there still a reason to keep the leaders page?
+- Finish champions battle
 
 https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
 
@@ -18,7 +22,7 @@ https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
 4. **Leaders and sessions.** Ranking, direct votes, ending and restarting.
 5. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
 6. **Photos.** Uploads and a richer "How it plays".
-7. setup time
+7. include setup time in estimate
 8. party game yes/no
 9. Tags on the game with abiltity to say "yes more, or no"
 

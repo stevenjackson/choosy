@@ -20,8 +20,8 @@ export const load: PageServerLoad = async ({ locals }) => {
   };
 };
 
-// Crowns the game left on the hill: it becomes this person's champion, kind "hill", and the winner page shows it.
 export const actions: Actions = {
+  //crown the king
   crown: async ({ request, locals }) => {
     const session = await sessionStore().current();
     if (!session) redirect(303, '/');

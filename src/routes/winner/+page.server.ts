@@ -18,7 +18,7 @@ export const load: PageServerLoad = async () => {
   const winner = winnerOf(votes, champions, games);
   if (!winner) redirect(303, '/');
 
-  const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT)
+  const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT);
 
   return {
     session,

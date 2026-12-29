@@ -1,9 +1,25 @@
 import { redirect } from '@sveltejs/kit';
-import { sessionStore } from '#lib/wiring.server';
+import { winnerOf } from '#lib/core/winner';
+import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
 
-// Home. A current session goes to pick; otherwise start a new one.
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
   const session = await sessionStore().current();
-  redirect(307, session ? '/pick' : '/new');
+  if (!session) redirect(307, '/new');
+
+  const [votes, champions, games] = await Promise.all([
+    voteStore().forSession(session.id),
+    championStore().forSession(session.id),
+    gameCatalog().listGames()
+  ]);
+
+  // All done!
+  if (winnerOf(votes, champions, games)) redirect(307, '/winner');
+
+  // User needs to join the finale
+  const sentChampion = champions.some((champion) => champion.person === locals.personId);
+  if (sentChampion) redirect(307, '/finale');
+
+  // Start/continue voting
+  redirect(307, '/pick');
 };
