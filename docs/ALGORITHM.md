@@ -159,31 +159,36 @@ Just right misses by the number of steps away, in either direction. Say the Just
 
 Shorter and Longer are offered whenever any game that fits the session lies that way, even if you've voted on all of those. The answer still says what you like. When no unvoted game is left in that direction, the next card is the nearest miss.
 
-**2. Then the lowest total miss wins.** Among games that rule 1 ranks equally, add up the misses across all your answers, for every fact. The lowest total comes first. Pick at random among games that tie on both rules.
+Being short of players counts here too. Each player the session is short of a game's recommended minimum adds 1 to the miss, so player count can outweigh your last tap.
+
+**2. Then the game we'd learn the most from.** Among games that rule 1 ranks equally, pick the [most informative](#hunch) one: the lowest expected games left after a Yes or a Nope. This uses your fit, so every vote counts, including Yes and Nope. Pick at random among games that tie.
+
+**The first card is random,** among games that suit the player count.
 
 **Example.** You tap Shorter on a 1 hour game and get a 45 min one. You tap Longer:
 
-- Rule 1 puts every game longer than 45 min first. Of those, 1 hour games miss Shorter by the least, so you get one.
-- You tap Nope. Your latest vote is no longer a fact answer, so only rule 2 applies. 45 min and 1 hour games each miss one answer by 1, so either can come next.
+- Rule 1 keeps every game longer than 45 min. Rule 2 picks among those.
+- You tap Nope. Your latest vote is no longer a fact answer, so rule 2 picks from every unvoted game that suits the player count. Shorter and Longer still count, through your fit.
 
 **Example with two facts.** You tap Shorter on a 1 hour game, then Work together on the next card:
 
-| Game                    | Latest miss | Total miss |
-| ----------------------- | ----------- | ---------- |
-| 45 min, Work together   | 0           | 0          |
-| 1 hour, Work together   | 0           | 1          |
-| 4+ hours, Work together | 0           | 5          |
-| 45 min, Free-for-all    | 2           | 2          |
+| Game                    | Latest miss |
+| ----------------------- | ----------- |
+| 45 min, Work together   | 0           |
+| 1 hour, Work together   | 0           |
+| 4+ hours, Work together | 0           |
+| 45 min, Free-for-all    | 2           |
 
-- The table is in the order the games come up. Rule 1 puts every Work together game first, even the 4+ hours one, because your own answer wins.
-- You tap Nope. Now only the total counts, so the 4+ hours game drops to last.
+- Rule 1 keeps all three Work together games, even the 4+ hours one, because your own answer wins. Rule 2 picks among them.
+
+**Why not show your best fit?** We'd learn little from games we already expect you to like. In simulations of 5 cards answered only Yes or Nope, on 122 games, best fit left about 82 games and most informative left about 69.
 
 **What follows from this**
 
-- Repeated answers add up. Three taps on Shorter outweigh one on Work together.
+- Repeated answers add up in your fit. Three taps on Shorter outweigh one on Work together.
 - Conflicting answers settle around a middle instead of leaving no games.
 - There is always another card until you've voted on every game that fits the session. That's a safety net. Scout normally ends long before that.
-- Votes must be read in order, because rule 1 depends on the latest one.
+- Rule 1 depends on the latest vote, so votes need their times.
 
 ### Yes and Nope
 
@@ -278,7 +283,6 @@ Two cautions:
 
 ## Open questions
 
-- **One score or two?** Scout ranks cards by adding up misses, while fit multiplies likelihoods. They use the same misses for fact answers, but could disagree about Yes and Nope. Should Scout use fit for rule 2 as well?
 - **What counts as a family?** The prototype uses the first word of the name. Real data would be better.
 - **"You haven't seen" for the wildcard:** the prototype checks one person. In a real group, should it be a game nobody has seen, or one most people haven't?
 - **When do we decide there's only one voter?** See [DESIGN.md](DESIGN.md#open-questions).

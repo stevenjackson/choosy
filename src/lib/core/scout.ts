@@ -2,7 +2,7 @@ import { expectedGamesLeft, matchesFor } from './matches';
 import type { GameCandidate, GameSummary } from './game';
 import { NUDGES } from './nudges';
 import { fits, unvotedFits, type RecommendationInput } from './pool';
-import { traitMiss } from './traits';
+import { alternateOptions, gameTraits, traitMiss, type TraitPrompt } from './traits';
 import { cardCount, personVotes, type Vote } from './votes';
 
 // Scout ends early once this many cards are used up, and only if few enough games are left.
@@ -53,4 +53,24 @@ export function nextScoutGame(
   );
   const best = latest ? lowest(nearest, (game) => expectedGamesLeft(input, game.id)) : nearest;
   return best[Math.floor(random() * best.length)] ?? null;
+}
+
+// The facts shown on a game's Scout card, each with the other answers a person could tap.
+// TODO recommendedTraitsFor to keep list at 3ish
+export function traitsFor(game: GameSummary, input: RecommendationInput): TraitPrompt[] {
+  const pool = fits(input);
+  const notVoted = (candidate: GameCandidate) =>
+    personVotes(candidate.votes, input.personId).length === 0;
+
+  const traits: TraitPrompt[] = [];
+  for (const { trait, value } of gameTraits(game)) {
+    // How many games each offered answer would move toward, and how many of those are unvoted.
+    const options = alternateOptions(trait, game).map(({ value: answer, matches }) => {
+      const fitting = pool.filter(matches);
+      const left = fitting.filter(notVoted);
+      return { value: answer, fits: fitting.length, left: left.length };
+    });
+    traits.push({ trait, value, options } as TraitPrompt);
+  }
+  return traits;
 }

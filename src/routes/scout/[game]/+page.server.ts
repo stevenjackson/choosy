@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
-import { traitsFor } from '#lib/core/recommend';
+import { traitsFor } from '#lib/core/scout';
 import type { Choice } from '#lib/ports/votes';
 import type { TraitName } from '#lib/core/traits';
 import type { Actions, PageServerLoad } from './$types';
