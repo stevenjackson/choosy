@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
-import { createHunch, hunchForGame, nextHunch } from './hunch';
+import { createHunch, hunchForGame, nextHunch, type HunchAim } from './hunch';
+import { expectedGamesLeft } from './matches';
 import type { Guess } from './guesses';
 import type { RecommendationInput } from './pool';
 import type { Vote } from './votes';
@@ -47,80 +48,115 @@ const input = (votes: Vote[] = [], games = library, players = 4): Recommendation
   votes
 });
 
-const SURE = 1;
-const EVEN_ODDS = 0.5;
-const LONG_SHOT = 0;
+const AIMS: HunchAim[] = ['sure', 'leans-yes', 'leans-no', 'either'];
 
 describe('createHunch', () => {
   it('is null when no unvoted game fits the session', () => {
-    expect(createHunch(input([], []), SURE)).toBeNull();
+    expect(createHunch(input([], []), 'sure')).toBeNull();
   });
 
   it('is null when every game that fits has been voted on', () => {
     const votes = library.map((g) => vote(g));
-    expect(createHunch(input(votes), SURE)).toBeNull();
+    expect(createHunch(input(votes), 'sure')).toBeNull();
   });
 
   it('never picks a game the person has already voted on', () => {
     const votes = [vote(season1), vote(season2)];
-    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
-      const hunch = createHunch(input(votes), confidence);
+    for (const aim of AIMS) {
+      const hunch = createHunch(input(votes), aim);
       expect([season1.id, season2.id]).not.toContain(hunch?.game.id);
     }
   });
 
   it('never picks a game that does not fit the player count', () => {
     const solo = game(5, 'Solo Puzzle', 30, 2, 'free-for-all', { minPlayers: 1, maxPlayers: 1 });
-    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
-      expect(createHunch(input([], [solo, risk], 4), confidence)?.game.id).toBe(risk.id);
+    for (const aim of AIMS) {
+      expect(createHunch(input([], [solo, risk], 4), aim)?.game.id).toBe(risk.id);
     }
   });
 
   it('gives a chance from 0 to 1', () => {
-    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
-      const { chance } = createHunch(input([vote(season1)]), confidence) ?? { chance: NaN };
+    for (const aim of AIMS) {
+      const { chance } = createHunch(input([vote(season1)]), aim) ?? { chance: NaN };
       expect(chance).toBeGreaterThanOrEqual(0);
       expect(chance).toBeLessThanOrEqual(1);
     }
   });
 
-  it('picks a surer game for higher confidence and a longer shot for lower', () => {
+  it('is surest when aiming for sure', () => {
+    const sure = createHunch(input([vote(season1)]), 'sure')?.chance ?? NaN;
+    for (const aim of AIMS) {
+      expect(createHunch(input([vote(season1)]), aim)?.chance).toBeLessThanOrEqual(sure);
+    }
+  });
+
+  // Two clear groups, and lots of votes for the co-op one, so games lean both ways.
+  const coops = [1, 2, 3, 4, 5].map((id) => game(id, `Co-op ${id}`, 60, 2 + id / 10, 'co-op'));
+  const battles = [6, 7, 8].map((id) => game(id, `Battle ${id}`, 120, 3 + id / 10, 'free-for-all'));
+  const mixed = [...coops, ...battles];
+  const likesCoops = coops.slice(0, 3).map((shown) => vote(shown));
+
+  it('picks the most informative game that leans the way we want', () => {
+    const value = input(likesCoops, mixed);
+    const unvoted = mixed.slice(3).map((shown) => hunchForGame(value, shown.id)!);
+    const best = (guess: 'yes' | 'no') =>
+      Math.min(
+        ...unvoted
+          .filter((hunch) => hunch.guess === guess)
+          .map((hunch) => expectedGamesLeft(value, hunch.game.id))
+      );
+    const leansYes = createHunch(value, 'leans-yes');
+    const leansNo = createHunch(value, 'leans-no');
+    expect(leansYes?.guess).toBe('yes');
+    expect(leansNo?.guess).toBe('no');
+    expect(expectedGamesLeft(value, leansYes!.game.id)).toBeCloseTo(best('yes'), 9);
+    expect(expectedGamesLeft(value, leansNo!.game.id)).toBeCloseTo(best('no'), 9);
+  });
+
+  it('takes the most informative game when none leans the way we want', () => {
+    const value = input(likesCoops, [...coops.slice(0, 3), ...battles]);
+    const hunch = createHunch(value, 'leans-yes');
+    expect(hunch?.guess).toBe('no');
+    expect(hunch).toEqual(createHunch(value, 'either'));
+  });
+
+  it('skips games recommended for more players while others are left', () => {
+    const short = { ...season2, recommendedMinPlayers: 6 };
     const votes = [vote(season1)];
-    const sure = createHunch(input(votes), 0.9)?.chance ?? NaN;
-    const middling = createHunch(input(votes), 0.6)?.chance ?? NaN;
-    const unsure = createHunch(input(votes), 0.4)?.chance ?? NaN;
-    expect(sure).toBeGreaterThanOrEqual(middling);
-    expect(middling).toBeGreaterThanOrEqual(unsure);
+    for (const aim of AIMS) {
+      expect(createHunch(input(votes, [season1, short, risk]), aim)?.game.id).toBe(risk.id);
+      expect(createHunch(input(votes, [season1, short]), aim)?.game.id).toBe(short.id);
+    }
   });
 
   it('guesses yes at even odds or better, and no below that', () => {
-    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
-      const hunch = createHunch(input([vote(season1)]), confidence);
+    for (const aim of AIMS) {
+      const hunch = createHunch(input([vote(season1)]), aim);
       expect(hunch?.guess).toBe((hunch?.chance ?? 0) >= 0.5 ? 'yes' : 'no');
     }
   });
 
   it('picks the game most like the one they said Yes to, when sure', () => {
     // Season 2 is the closest match to Season 1 among the games left to vote on.
-    const hunch = createHunch(input([vote(season1)]), SURE);
+    const hunch = createHunch(input([vote(season1)]), 'sure');
     expect(hunch?.game.id).toBe(season2.id);
   });
 
   it('returns the game without anyone’s votes attached', () => {
-    const hunch = createHunch(input([vote(season2, { person: 'p2' })]), SURE);
+    const hunch = createHunch(input([vote(season2, { person: 'p2' })]), 'sure');
     expect(hunch && 'votes' in hunch.game).toBe(false);
   });
 
-  it('gives the same hunch for the same votes and confidence', () => {
+  it('gives the same hunch for the same votes and aim', () => {
     const votes = [vote(season1), vote(risk, { value: 'no' })];
-    for (const confidence of [SURE, EVEN_ODDS, LONG_SHOT]) {
-      expect(createHunch(input(votes), confidence)).toEqual(createHunch(input(votes), confidence));
+    for (const aim of AIMS) {
+      expect(createHunch(input(votes), aim)).toEqual(createHunch(input(votes), aim));
     }
   });
 
   it("ignores other people's votes", () => {
     const others = [vote(season1, { person: 'p2' })];
-    expect(createHunch(input(others), SURE)).toEqual(createHunch(input([]), SURE));
+    expect(createHunch(input(others), 'sure')).toEqual(createHunch(input([]), 'sure'));
   });
 });
 
@@ -136,42 +172,44 @@ const guessOf = (
 
 describe('nextHunch', () => {
   it('starts with a sure hunch when no guesses are stored', () => {
-    expect(nextHunch({ ...input(), guesses: [] })).toEqual(createHunch(input(), SURE));
+    expect(nextHunch({ ...input(), guesses: [] })).toEqual(createHunch(input(), 'sure'));
   });
 
-  it('then gives a 60% hunch, after their votes on the first', () => {
-    const first = createHunch(input(), SURE);
+  it('then gives one that leans Yes, after their vote on the first', () => {
+    const first = createHunch(input(), 'sure');
     if (!first) throw new Error('expected a first hunch');
     const votes = [vote(first.game, { value: 'yes' })];
     const second = nextHunch({ ...input(votes), guesses: [guessOf(first)] });
-    expect(second).toEqual(createHunch(input(votes), 0.6));
+    expect(second).toEqual(createHunch(input(votes), 'leans-yes'));
   });
 
-  it('then gives a 40% hunch, then coin flips once the round is past three', () => {
-    const first = createHunch(input(), SURE);
+  it('then gives one that leans No, then whichever teaches the most once the round is past three', () => {
+    const first = createHunch(input(), 'sure');
     if (!first) throw new Error('expected a first hunch');
     const votes1 = [vote(first.game)];
-    const second = createHunch(input(votes1), 0.6);
+    const second = createHunch(input(votes1), 'leans-yes');
     if (!second) throw new Error('expected a second hunch');
     const votes2 = [...votes1, vote(second.game, { value: 'no' })];
     const third = nextHunch({ ...input(votes2), guesses: [guessOf(first), guessOf(second)] });
     if (!third) throw new Error('expected a third hunch');
-    expect(third).toEqual(createHunch(input(votes2), 0.4));
+    expect(third).toEqual(createHunch(input(votes2), 'leans-no'));
 
     const votes3 = [...votes2, vote(third.game)];
     const done = [guessOf(first), guessOf(second), guessOf(third)];
-    expect(nextHunch({ ...input(votes3), guesses: done })).toEqual(createHunch(input(votes3), 0.5));
+    expect(nextHunch({ ...input(votes3), guesses: done })).toEqual(
+      createHunch(input(votes3), 'either')
+    );
   });
 
   it("counts only this person's guesses", () => {
     const others: Guess[] = [{ person: 'p2', game: season1.id, guess: 'yes', chance: 1 }];
-    expect(nextHunch({ ...input(), guesses: others })).toEqual(createHunch(input(), SURE));
+    expect(nextHunch({ ...input(), guesses: others })).toEqual(createHunch(input(), 'sure'));
   });
 });
 
 describe('hunchForGame', () => {
   it('gives the same guess and chance createHunch gave for that game', () => {
-    const picked = createHunch(input([vote(season1)]), 0.6);
+    const picked = createHunch(input([vote(season1)]), 'leans-yes');
     if (!picked) throw new Error('expected a hunch');
     expect(hunchForGame(input([vote(season1)]), picked.game.id)).toEqual(picked);
   });

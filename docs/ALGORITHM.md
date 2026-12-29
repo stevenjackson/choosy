@@ -106,6 +106,8 @@ Two scores do most of the work.
 - **Yes:** higher the more alike the game is to the one you said Yes to.
 - **Nope:** the reverse. No single vote rules a game out.
 
+Player count isn't a vote, but it counts too: a game's score halves for each player the session is short of its recommended minimum.
+
 **Group fit** combines everyone's:
 
 1. Divide each person's scores by their own best score, so more votes don't mean more say.
@@ -211,6 +213,7 @@ Being short of players counts here too. Each player the session is short of a ga
 - **Most informative** means the lowest expected games left. For each unseen game, work out the games left after a Yes and after a Nope, then average the two, weighted by the chance of each answer. Being close to 50/50 isn't enough, because such a game might not separate anything useful.
 - **Leans Yes** means a chance of 50% or more. If no unseen game leans the way we need, take the most informative one and guess whichever way it leans.
 - Envelopes 2 and 3 sometimes swap, so people can't spot where the No is. The votes decide the swap, not chance.
+- Games recommended for more players than the session has only come up when nothing else is left.
 - Pick them one at a time, so each one learns from the last answer. Nothing is random: the same votes give the same game and guess.
 - The answers are ordinary votes and update your fit straight away.
 - Save each guess with the chance of a Yes behind it, to compare with the answer. See [Learning from guesses](#learning-from-guesses).
