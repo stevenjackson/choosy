@@ -1,6 +1,6 @@
 import { expectedGamesLeft, matchesFor } from './matches';
 import type { GameCandidate, GameSummary } from './game';
-import { NUDGES } from './nudges';
+import { nudgeMiss } from './nudges';
 import { fits, unvotedFits, type RecommendationInput } from './pool';
 import { alternateOptions, gameTraits, traitMiss, type TraitPrompt } from './traits';
 import { cardCount, personVotes, type Vote } from './votes';
@@ -45,11 +45,9 @@ export function nextScoutGame(
   random: () => number = Math.random
 ): GameCandidate | null {
   const latest = latestVote(input);
-  const nudgeMiss = (game: GameSummary) =>
-    Object.values(NUDGES).reduce((sum, nudge) => sum + nudge.miss(game, input), 0);
   const nearest = lowest(
     unvotedFits(input),
-    (game) => (latest ? traitMiss(game, latest, input.games) : 0) + nudgeMiss(game)
+    (game) => (latest ? traitMiss(game, latest, input.games) : 0) + nudgeMiss(game, input)
   );
   const best = latest ? lowest(nearest, (game) => expectedGamesLeft(input, game.id)) : nearest;
   return best[Math.floor(random() * best.length)] ?? null;

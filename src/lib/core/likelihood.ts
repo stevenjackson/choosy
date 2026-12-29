@@ -8,12 +8,17 @@ import { traitMiss } from './traits';
 const YES_FLOOR = 0.05;
 // How much more often a game gets a Yes when it's exactly their ideal.
 const YES_RANGE = 0.9;
-// What a game keeps for each step it misses a trait answer by.
+// What a game keeps for each step it misses a trait answer or a nudge by.
 const KEPT_PER_MISS = 0.5;
+
+// How much of its score a game keeps after missing by this many steps. From 0 to 1.
+export function keptAfterMiss(steps: number): number {
+  return KEPT_PER_MISS ** steps;
+}
 
 // How well a vote is explained if this game is what the person wants. From 0 to 1.
 export function voteLikelihood(ideal: GameSummary, vote: Vote, games: GameSummary[]): number {
-  if (vote.trait !== null) return KEPT_PER_MISS ** traitMiss(ideal, vote, games);
+  if (vote.trait !== null) return keptAfterMiss(traitMiss(ideal, vote, games));
 
   const shown = games.find((game) => game.id === vote.game);
   // The game has left the catalog, so the vote can't tell us anything.

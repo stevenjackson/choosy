@@ -212,3 +212,39 @@ describe('expectedGamesLeft', () => {
     expect(expectedGamesLeft(input([], []), risk.id)).toBe(0);
   });
 });
+
+describe('recommended players', () => {
+  // The session has 4 players. These two are the same kind of game, but one is best with 6.
+  const fine = game(10, 'Fine with 4', 60, 2, 'co-op');
+  const short = { ...game(11, 'Best with 6', 60, 2, 'co-op'), recommendedMinPlayers: 6 };
+
+  it('halves a game for each player the session is short', () => {
+    const value = input([], [short, fine]);
+    expect(shareOf(value, short) / shareOf(value, fine)).toBeCloseTo(0.25, 6);
+  });
+
+  it('leaves a game alone when the session has enough players, or no minimum is set', () => {
+    const enough = { ...short, recommendedMinPlayers: 4 };
+    const value = input([], [enough, fine]);
+    expect(shareOf(value, enough)).toBeCloseTo(shareOf(value, fine), 6);
+  });
+
+  it('lowers a game but never rules it out, so votes can still lift it', () => {
+    const value = input([vote(short)], [short, risk]);
+    expect(fitFor(value)[0].game).toEqual(short);
+  });
+
+  it('counts in the group fit, with or without votes', () => {
+    const scores = (votes: Vote[]) => {
+      const found = groupFit(input(votes, [short, fine]));
+      return found.map((m) => [m.game.id, m.score]);
+    };
+    expect(scores([])).toEqual([
+      [fine.id, 1],
+      [short.id, 0.25]
+    ]);
+    const voted = scores([vote(season1), vote(season1, { person: 'p2' })]);
+    expect(voted.map(([id]) => id)).toEqual([fine.id, short.id]);
+    expect(voted[1][1]).toBeCloseTo(0.25, 6);
+  });
+});

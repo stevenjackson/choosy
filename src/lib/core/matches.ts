@@ -1,5 +1,6 @@
 import type { GameSummary } from './game';
-import { voteLikelihood } from './likelihood';
+import { keptAfterMiss, voteLikelihood } from './likelihood';
+import { nudgeMiss } from './nudges';
 import type { RecommendationInput } from './pool';
 import { fitsSetup } from './setup';
 import { personVotes, type Vote } from './votes';
@@ -29,13 +30,17 @@ function effectiveCount(shares: number[]): number {
 
 // This person's fit for every game that fits the session, best first, from their own votes only.
 // Includes games they've voted on. Vote order doesn't matter.
+// Games that miss a nudge start lower, such as one recommended for more players than the session has.
 export function fitFor({ personId, session, games, votes }: RecommendationInput): Match[] {
   const own = personVotes(votes, personId);
   const weighed = games
     .filter((game) => fitsSetup(game, session))
     .map((game) => ({
       game,
-      weight: own.reduce((product, vote) => product * voteLikelihood(game, vote, games), 1)
+      weight: own.reduce(
+        (product, vote) => product * voteLikelihood(game, vote, games),
+        keptAfterMiss(nudgeMiss(game, { session }))
+      )
     }));
   const total = weighed.reduce((sum, { weight }) => sum + weight, 0);
 
@@ -94,10 +99,11 @@ const AVERAGE_WEIGHT = 0.7;
 
 // The group's fit for every game that fits the session, best first.
 // Each voter's fit is divided by their own best, so more votes don't mean more say.
-// People who haven't voted are left out. With no votes at all, every game scores the same.
+// People who haven't voted are left out. With no votes at all, only the nudges set games apart.
 export function groupFit(input: Omit<RecommendationInput, 'personId'>): GroupMatch[] {
   const voterIds = [...new Set(input.votes.map((vote) => vote.person))];
-  const scoresByVoter = voterIds.map((personId) => {
+  // With no voters, score as one person who hasn't said anything.
+  const scoresByVoter = (voterIds.length > 0 ? voterIds : ['nobody']).map((personId) => {
     const matches = fitFor({ ...input, personId });
     return new Map(matches.map(({ game, share }) => [game.id, share / matches[0].share]));
   });
@@ -106,7 +112,6 @@ export function groupFit(input: Omit<RecommendationInput, 'personId'>): GroupMat
     .filter((game) => fitsSetup(game, input.session))
     .map((game) => {
       const scores = scoresByVoter.map((byGame) => byGame.get(game.id) ?? 0);
-      if (scores.length === 0) return { game, score: 1 };
       const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
       const lowest = Math.min(...scores);
       return { game, score: AVERAGE_WEIGHT * average + (1 - AVERAGE_WEIGHT) * lowest };
