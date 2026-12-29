@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { isKingOfTheHill } from '#lib/core/winner';
+import { winnerOf } from '#lib/core/winner';
 import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
 
@@ -14,14 +14,11 @@ export const load: PageServerLoad = async () => {
     gameCatalog().listGames()
   ]);
 
-  if (!isKingOfTheHill(votes, champions)) redirect(303, '/');
-
-  const hill = champions.find((champion) => champion.pick?.kind === 'hill')?.pick;
-  const game = games.find((candidate) => candidate.id === hill?.game) ?? null;
+  const winner = winnerOf(votes, champions, games);
+  if (!winner) redirect(303, '/');
 
   return {
     setup: session,
-    source: 'King of the hill' as const,
-    game
+    winner: winner
   };
 };

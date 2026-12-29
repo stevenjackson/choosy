@@ -3,6 +3,8 @@
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
+  const source = $derived(data.winner.kind === 'solo' ? 'King of the hill' : 'Dunno');
+  const game = $derived(data.winner.game);
 </script>
 
 <svelte:head>
@@ -11,8 +13,8 @@
 
 <main class="screen">
   <section class="top">
-    <p class="source">{data.source}</p>
-    <h1>{data.game?.name}</h1>
+    <p class="source">{source}</p>
+    <h1>{game.name}</h1>
 
     <div class="sun" aria-hidden="true">
       <div class="halo"></div>
@@ -20,17 +22,19 @@
     </div>
   </section>
 
-  {#if data.game}
-    <section class="bottom">
-      {#if data.game.pitch}<p class="pitch">{data.game.pitch}</p>{/if}
-      <p class="facts">{gameFacts(data.game)}</p>
-    </section>
-  {/if}
+
+  <section class="bottom">
+    {#if game.pitch}<p class="pitch">{game.pitch}</p>{/if}
+    <p class="facts">{gameFacts(game)}</p>
+  </section>
+
 </main>
 
 <style>
   .screen {
     box-sizing: border-box;
+    max-width: 390px;
+    margin: 0 auto;
     min-height: 100vh;
     background: #1a1d2c;
     color: #ffffff;
