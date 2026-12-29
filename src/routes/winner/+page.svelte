@@ -1,5 +1,6 @@
 <script lang="ts">
   import { gameFacts } from '#lib/core/game';
+  import { estimatedMinutes, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
@@ -22,12 +23,24 @@
     </div>
   </section>
 
-
   <section class="bottom">
     {#if game.pitch}<p class="pitch">{game.pitch}</p>{/if}
     <p class="facts">{gameFacts(game)}</p>
   </section>
 
+  {#if data.recommended.length}
+    <section class="next">
+      <h2>Recommended next</h2>
+      <ul>
+        {#each data.recommended as option (option.id)}
+          <li>
+            <span class="name">{option.name}</span>
+            <span class="time">{timeLabel(Math.round(estimatedMinutes(option)))}</span>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
 </main>
 
 <style>
@@ -64,6 +77,37 @@
     margin: 0;
     font-size: 1.125rem;
     font-weight: 500;
+  }
+
+  .next {
+    padding: 0 1.5rem 2rem;
+  }
+
+  .next h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .next ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+  }
+
+  .name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .source {

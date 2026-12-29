@@ -5296,8 +5296,18 @@
   },
   {
     "bgg_id": 364451,
+    "trait": "max_minutes",
+    "value": "60"
+  },
+  {
+    "bgg_id": 364451,
     "trait": "meanness",
     "value": "1"
+  },
+  {
+    "bgg_id": 364451,
+    "trait": "min_minutes",
+    "value": "30"
   },
   {
     "bgg_id": 364451,
