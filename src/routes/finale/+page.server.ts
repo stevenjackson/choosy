@@ -11,7 +11,10 @@ import {
 import type { PageServerLoad } from './$types';
 
 // The finale lineup, with the viewer's own champion reading "Yours".
-export const load: PageServerLoad = async ({ locals }) => {
+export const load: PageServerLoad = async ({ locals, depends }) => {
+  // The page re-runs this load when it polls, so the waiting screen can switch to the lineup live.
+  depends('finale:state');
+
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
 
