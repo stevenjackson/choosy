@@ -9,6 +9,8 @@
     names.length <= 1
       ? names.join('')
       : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+
+  const called = data.total > 0 ? ` I called ${data.called} of ${data.total}.` : '';
 </script>
 
 <svelte:head>
@@ -20,7 +22,7 @@
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
-        games left.{#if data.total > 0} I called {data.called} of {data.total}.{/if}
+        games left.{called}
       </p>
     </div>
 
@@ -39,7 +41,7 @@
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
-        games left.{#if data.total > 0} I called {data.called} of {data.total}.{/if}
+        games left.{called}
       </p>
     </div>
 
