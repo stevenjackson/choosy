@@ -6,10 +6,15 @@
 
   const { data }: PageProps = $props();
 
+  // Support impatient players
+  let leftBehind = $state(false);
+
+  const waitingOnPlayers = $derived(data.waiting.length > 0 && !leftBehind);
+
   // While anyone is still waiting, re-run the server load so the screen follows the shared state.
   $effect(() => {
-    if (data.waiting.length === 0) return;
-    const timer = setInterval(() => invalidate('finale:state'), 3000);
+    if (!waitingOnPlayers) return;
+    const timer = setInterval(() => void invalidate('finale:state'), 3000);
     return () => clearInterval(timer);
   });
 </script>
@@ -18,8 +23,8 @@
   <title>Final Battle · Choosy</title>
 </svelte:head>
 
-{#if data.waiting.length > 0}
-  <Waiting waiting={data.waiting} />
+{#if waitingOnPlayers}
+  <Waiting waiting={data.waiting} onadvance={() => (leftBehind = true)} />
 {:else}
   <Lineup players={data.setup.players} minutes={data.setup.minutes} champions={data.champions} />
 {/if}

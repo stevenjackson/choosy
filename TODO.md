@@ -4,7 +4,7 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-hunch pick "next envelope" is too big.  mockup looks like a link.  But we want the buttons if it's last for "more hunches".
+hunch pick "next envelope" is too big. mockup looks like a link. But we want the buttons if it's last for "more hunches".
 
 ## Build order
 

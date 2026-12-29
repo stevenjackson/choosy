@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Shown on finale until every voter has chosen a champion. Not blocking: anyone can advance anyway.
+  // Shown on finale until every voter has chosen a champion.
+  // Not blocking: anyone can advance anyway.
   export type WaitingVoter = { id: string; name: string };
 
   const { waiting, onadvance }: { waiting: WaitingVoter[]; onadvance?: () => void } = $props();
@@ -16,7 +17,7 @@
     {/each}
   </ul>
 
-  <button type="button" class="advance" onclick={onadvance}>Open the trapdoor anyway</button>
+  <button type="button" class="advance" onclick={onadvance}>Leave them behind</button>
 </main>
 
 <style>
