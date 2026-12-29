@@ -1,0 +1,97 @@
+import type { Champion } from '#lib/ports/champions';
+import type { GameSummary } from './game';
+import { groupFit } from './matches';
+import type { RecommendationInput } from './recommend';
+import type { Vote } from './votes';
+
+// Each champion counts as a yes on its game, so the group fit sees what the group chose.
+// "I'm easy" adds nothing. A person who already has a yes or no on their champion isn't counted twice.
+// Not stored: these exist only for the calculation. Time doesn't affect fit, so it is fixed.
+export function championVotes(champions: Champion[], votes: Vote[]): Vote[] {
+  return champions.flatMap(({ person, pick }) => {
+    if (!pick) return [];
+    const alreadyVoted = votes.some(
+      (vote) => vote.person === person && vote.game === pick.game && vote.trait === null
+    );
+    if (alreadyVoted) return [];
+    return [
+      {
+        id: `champion-${person}-${pick.game}`,
+        person,
+        game: pick.game,
+        trait: null,
+        value: 'yes',
+        time: new Date(0)
+      }
+    ];
+  });
+}
+
+// One row on the finale page: one game. id is the game id, so it is unique.
+// senders are the person ids who sent it, in the order they picked it. Empty for the extras.
+// source says where the row came from. The server turns this into the label people see.
+export type FinaleRow = {
+  id: number;
+  game: string;
+  senders: string[];
+  source: 'champion' | 'wildcard' | 'house';
+};
+
+// The wildcard: the highest group fit among games nobody has voted on. Null when every game has a vote.
+// Champions count as votes once the caller adds them to input.votes, so a champion is never the wildcard.
+export function wildcard(input: Omit<RecommendationInput, 'personId'>): GameSummary | null {
+  const voted = new Set(input.votes.map((vote) => vote.game));
+  return groupFit(input).find(({ game }) => !voted.has(game.id))?.game ?? null;
+}
+
+// The house pick: the highest group fit among games not in exclude. The caller passes the champion
+// games and the wildcard, so the house never repeats a game the group already has. Null when none is left.
+export function housePick(
+  input: Omit<RecommendationInput, 'personId'>,
+  exclude: number[]
+): GameSummary | null {
+  const hidden = new Set(exclude);
+  return groupFit(input).find(({ game }) => !hidden.has(game.id))?.game ?? null;
+}
+
+// Every row the finale shows: the champion games, then the wildcard and the house pick when they exist.
+// The wildcard and house pick use the group fit with champions counted as yes votes.
+export function lineup(
+  input: Omit<RecommendationInput, 'personId'>,
+  champions: Champion[]
+): FinaleRow[] {
+  const full = { ...input, votes: [...input.votes, ...championVotes(champions, input.votes)] };
+  const rows = revealChampions(champions, input.games);
+
+  const won = wildcard(full);
+  const sent = champions.flatMap(({ pick }) => (pick ? [pick.game] : []));
+  const house = housePick(full, won ? [...sent, won.id] : sent);
+
+  const extras: FinaleRow[] = [];
+  if (won) extras.push({ id: won.id, game: won.name, senders: [], source: 'wildcard' });
+  if (house) extras.push({ id: house.id, game: house.name, senders: [], source: 'house' });
+  return [...rows, ...extras];
+}
+
+// One row per game that was sent, in the order the games were first sent. "I'm easy" people have no row.
+// A game that has left the catalog has no row.
+export function revealChampions(champions: Champion[], games: GameSummary[]): FinaleRow[] {
+  const gamesById = new Map(games.map((game) => [game.id, game]));
+  const byGame = new Map<number, { game: GameSummary; senders: string[] }>();
+
+  for (const { person, pick } of champions) {
+    if (!pick) continue;
+    const game = gamesById.get(pick.game);
+    if (!game) continue;
+    const entry = byGame.get(game.id) ?? { game, senders: [] };
+    entry.senders.push(person);
+    byGame.set(game.id, entry);
+  }
+
+  return [...byGame.values()].map(({ game, senders }) => ({
+    id: game.id,
+    game: game.name,
+    senders,
+    source: 'champion'
+  }));
+}
