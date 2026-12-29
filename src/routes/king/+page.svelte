@@ -299,6 +299,17 @@
     color: #1d1a2b;
     cursor: pointer;
   }
+  /* Stretch the card's action button over the whole card, so the card itself is clickable */
+  .card .action {
+    position: static;
+  }
+  .card .action::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    cursor: pointer;
+  }
   @media (prefers-reduced-motion: reduce) {
     .card {
       transition: none !important;
