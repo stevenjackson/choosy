@@ -16,6 +16,6 @@ export const load: PageServerLoad = async ({ locals }) => {
 
   return {
     setup: session,
-    contenders: kingContenders(input, KING_GAMES),
+    contenders: kingContenders(input, KING_GAMES)
   };
 };

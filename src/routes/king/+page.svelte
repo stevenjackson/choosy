@@ -2,26 +2,47 @@
   import { estimatedMinutes, OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
   import { TRAITS } from '#lib/core/traits';
   import type { GameSummary } from '#lib/core/game';
+  import { untrack } from 'svelte';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
 
-  // the first contender starts on the hill, the rest queue up as challengers.
-  let king = $state(data.contenders[0]);
-  let queue = $state(data.contenders.slice(1));
+  // Weakest first: the first contender starts on the hill, the rest queue up as challengers.
+  let king = $state(untrack(() => data.contenders[0]));
+  let queue = $state(untrack(() => data.contenders.slice(1)));
   const challenger = $derived(queue[0]);
   // Once no challengers are left, the king is the winner.
   const winner = $derived(queue.length === 0 ? king : null);
 
+  // Which card is falling during a duel: the challenger on hold, the king on take.
+  let lost = $state<'king' | 'challenger' | null>(null);
+  const DUEL_MS = 480;
+  // The artboard's moves: the challenger drops down, the king is knocked to the side.
+  const kingMove = $derived(lost === 'king' ? 'translateX(430px) rotate(14deg)' : 'none');
+  const challengerMove = $derived(
+    lost === 'challenger' ? 'translateY(420px) rotate(6deg)' : 'none'
+  );
+  const motion = $derived(lost ? 'transform 420ms cubic-bezier(.5,0,.9,.5)' : 'none');
+
   // Hold the hill: the challenger is eliminated and the king stays.
   const hold = () => {
-    queue = queue.slice(1);
+    if (lost) return;
+    lost = 'challenger';
+    setTimeout(() => {
+      queue = queue.slice(1);
+      lost = null;
+    }, DUEL_MS);
   };
 
   // Take the hill: the king is eliminated and the challenger becomes king.
   const take = () => {
-    king = queue[0];
-    queue = queue.slice(1);
+    if (lost) return;
+    lost = 'king';
+    setTimeout(() => {
+      king = queue[0];
+      queue = queue.slice(1);
+      lost = null;
+    }, DUEL_MS);
   };
 
   // "45 min, Medium, Free-for-all." Missing complexity or team mode reads as the trait's default.
@@ -69,7 +90,7 @@
     <svg class="crown" viewBox="0 0 80 48" aria-hidden="true">
       <path d="M4 44 L10 6 L28 26 L40 2 L52 26 L70 6 L76 44 Z" fill="#f5c451" />
     </svg>
-    <section class="card king">
+    <section class="card king" style:transform={kingMove} style:transition={motion}>
       <div class="deco deco-dark" aria-hidden="true"></div>
       <div class="deco deco-gold" aria-hidden="true"></div>
       <p class="role">First on the hill</p>
@@ -77,7 +98,9 @@
       {#if king.pitch}<p class="pitch">{king.pitch}</p>{/if}
       <p class="facts">{facts(king)}</p>
       <p class="facts">{leaves(king)}</p>
-      {#if !winner}<button type="button" class="action king-action" onclick={hold}>Hold the hill</button>{/if}
+      {#if !winner}<button type="button" class="action king-action" onclick={hold}>
+          Hold the hill
+        </button>{/if}
     </section>
   </div>
 
@@ -87,19 +110,19 @@
       <button type="submit" class="action king-action">Crown {winner.name}</button>
     </form>
   {:else}
-  <div class="slot challenger-slot">
-    <div class="hill" aria-hidden="true"></div>
-    <section class="card challenger">
-      <div class="deco deco-dark" aria-hidden="true"></div>
-      <div class="deco deco-white" aria-hidden="true"></div>
-      <p class="role">Challenger</p>
-      <h2>{challenger.name}</h2>
-      {#if challenger.pitch}<p class="pitch">{challenger.pitch}</p>{/if}
-      <p class="facts">{facts(challenger)}</p>
-      <p class="facts">{leaves(challenger)}</p>
-      <button type="button" class="action challenger-action" onclick={take}>Take the hill</button>
-    </section>
-  </div>
+    <div class="slot challenger-slot">
+      <div class="hill" aria-hidden="true"></div>
+      <section class="card challenger" style:transform={challengerMove} style:transition={motion}>
+        <div class="deco deco-dark" aria-hidden="true"></div>
+        <div class="deco deco-white" aria-hidden="true"></div>
+        <p class="role">Challenger</p>
+        <h2>{challenger.name}</h2>
+        {#if challenger.pitch}<p class="pitch">{challenger.pitch}</p>{/if}
+        <p class="facts">{facts(challenger)}</p>
+        <p class="facts">{leaves(challenger)}</p>
+        <button type="button" class="action challenger-action" onclick={take}>Take the hill</button>
+      </section>
+    </div>
   {/if}
 </main>
 
@@ -275,6 +298,11 @@
     font-weight: 900;
     color: #1d1a2b;
     cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none !important;
+    }
   }
   .crown-form {
     display: flex;
