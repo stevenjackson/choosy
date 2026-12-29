@@ -1,5 +1,6 @@
 <script lang="ts">
   import Cover from '#lib/components/Cover.svelte';
+  import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import TraitButton from '#lib/components/TraitButton.svelte';
   import { timeLabel } from '#lib/core/setup';
@@ -25,6 +26,7 @@
     <span class="badge">
       {data.setup.players} players, {timeLabel(data.setup.minutes)}
     </span>
+    <PickForUsButton />
   </div>
 
   <h2>What about?</h2>
@@ -86,6 +88,7 @@
   .top {
     display: flex;
     align-items: center;
+    gap: 0.5rem;
   }
   .badge {
     display: flex;
