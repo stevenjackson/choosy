@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { estimatedMinutes, OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
   import { gameFacts, type GameSummary } from '#lib/core/game';
   import { untrack } from 'svelte';
@@ -71,6 +72,7 @@
     <span class="badge">
       {data.setup.players} players, {timeLabel(data.setup.minutes)}
     </span>
+    <PickForUsButton />
   </div>
 
   <div class="heading">

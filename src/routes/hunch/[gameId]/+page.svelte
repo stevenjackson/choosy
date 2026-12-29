@@ -1,6 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
+  import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
@@ -31,6 +32,7 @@
     <span class="badge">
       {data.setup.players} players, {timeLabel(data.setup.minutes)}
     </span>
+    <PickForUsButton />
   </div>
 
   <div class="progress">

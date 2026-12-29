@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { estimatedMinutes, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
@@ -27,6 +28,7 @@
     <span class="badge">
       {data.setup.players} players, {timeLabel(data.setup.minutes)}
     </span>
+    <PickForUsButton />
   </div>
 
   <h1>Who fights for you?</h1>
