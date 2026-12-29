@@ -4,7 +4,7 @@ import { kingContenders } from '#lib/core/champion';
 import type { PersonInput } from '#lib/core/input';
 import type { PageServerLoad } from './$types';
 
-const KING_GAMES = 5;
+const KING_GAMES = 10;
 
 export const load: PageServerLoad = async ({ locals }) => {
   const session = await sessionStore().current();

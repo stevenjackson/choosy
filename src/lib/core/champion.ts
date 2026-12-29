@@ -93,25 +93,33 @@ export function dealChampions(input: PersonInput, skip: GameSummary[] = []): Cha
 }
 
 // The games a lone voter chooses between in king of the hill, weakest match first, so the strongest arrives last.
-// Just over half are their best matches. The rest are their next best among games they haven't voted on,
-// topped up with ones they have when those run out. Never one they said Nope to.
+// Just over half are games they said Yes to, topped up with their best matches when there are too few.
+// A Yes earns its place even when their other votes point away from it.
+// The rest are their next best among games they haven't voted on, topped up with ones they have when those run out.
+// Never one they said Nope to.
 // Fewer than count when not enough games are left.
 export function kingContenders(input: PersonInput, count: number): GameSummary[] {
   const noped = nopedGames(input);
-  const votedOn = new Set(personVotes(input.votes, input.personId).map((vote) => vote.game));
+  const own = personVotes(input.votes, input.personId);
+  const votedOn = new Set(own.map((vote) => vote.game));
+  const saidYes = new Set(
+    own.filter((vote) => vote.trait === null && vote.value === 'yes').map((vote) => vote.game)
+  );
   const ranked = fitFor(input)
     .map(({ game }) => game)
     .filter((game) => !noped.has(game.id));
 
   const bestCount = Math.ceil(count / 2);
-  const rest = ranked.slice(bestCount);
+  const yesFirst = [
+    ...ranked.filter((game) => saidYes.has(game.id)),
+    ...ranked.filter((game) => !saidYes.has(game.id))
+  ];
+  const best = new Set(yesFirst.slice(0, bestCount));
+  const rest = ranked.filter((game) => !best.has(game));
   const unseenFirst = [
     ...rest.filter((game) => !votedOn.has(game.id)),
     ...rest.filter((game) => votedOn.has(game.id))
   ];
-  const picked = new Set([
-    ...ranked.slice(0, bestCount),
-    ...unseenFirst.slice(0, count - bestCount)
-  ]);
+  const picked = new Set([...best, ...unseenFirst.slice(0, count - bestCount)]);
   return ranked.filter((game) => picked.has(game)).reverse();
 }

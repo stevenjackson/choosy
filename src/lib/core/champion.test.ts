@@ -228,6 +228,16 @@ describe('kingContenders', () => {
     expect(ids([vote(shelf[0])], 3)).toEqual([3, 2, 1]);
   });
 
+  it('keeps a place for a game they said Yes to, even when it is their worst fit', () => {
+    const outlier = game(9, 'Outlier', 120, 4.5, 'free-for-all');
+    const games = [...shelf, outlier];
+    const votes = [vote(shelf[0]), vote(shelf[1]), vote(outlier)];
+    expect(fitFor(input(votes, games)).at(-1)?.game).toEqual(outlier);
+    const picked = ids(votes, 5, games);
+    expect(picked).toHaveLength(5);
+    expect(picked[0]).toBe(outlier.id);
+  });
+
   it('keeps places for unseen games when the best matches have all been voted on', () => {
     const votes = shelf.slice(0, 5).map((shown) => vote(shown));
     const picked = ids(votes);

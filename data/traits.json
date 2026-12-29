@@ -2191,6 +2191,11 @@
   },
   {
     "bgg_id": 217353,
+    "trait": "max_players",
+    "value": "2"
+  },
+  {
+    "bgg_id": 217353,
     "trait": "meanness",
     "value": "1"
   },
