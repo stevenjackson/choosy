@@ -1,4 +1,4 @@
-import type { GameCandidate, GameSummary } from './game';
+import type { GameSummary } from './game';
 import type { Guess } from './guesses';
 import { voteLikelihood } from './likelihood';
 import { expectedGamesLeft, fitFor } from './matches';
@@ -40,9 +40,8 @@ function chancesOfYes(input: PersonInput): Map<number, number> {
   );
 }
 
-// The hunch for a game with its chance of Yes. Candidates carry everyone's votes; the hunch only needs the game.
-function toHunch(input: PersonInput, candidate: GameCandidate, chance: number): Hunch {
-  const game = input.games.find((g) => g.id === candidate.id) ?? candidate;
+// The hunch for a game with its chance of Yes.
+function toHunch(game: GameSummary, chance: number): Hunch {
   return { game, guess: chance >= EVEN ? 'yes' : 'no', chance };
 }
 
@@ -75,7 +74,7 @@ export function createHunch(input: PersonInput, aim: HunchAim): Hunch | null {
   const [picked] = (leaning.length > 0 ? leaning : candidates)
     .map((game) => ({ game, score: score(game) }))
     .sort((a, b) => a.score - b.score || a.game.name.localeCompare(b.game.name));
-  return toHunch(input, picked.game, chanceOf(picked.game));
+  return toHunch(picked.game, chanceOf(picked.game));
 }
 
 // The hunch for one specific game, with the same guess and chance createHunch would give it.
@@ -84,7 +83,7 @@ export function createHunch(input: PersonInput, aim: HunchAim): Hunch | null {
 export function hunchForGame(input: PersonInput, gameId: number): Hunch | null {
   const candidate = unvotedFits(input).find((game) => game.id === gameId);
   if (!candidate) return null;
-  return toHunch(input, candidate, chancesOfYes(input).get(gameId) ?? 0);
+  return toHunch(candidate, chancesOfYes(input).get(gameId) ?? 0);
 }
 
 // The aim of each hunch in a round, in order: a sure thing, then two that teach us more.

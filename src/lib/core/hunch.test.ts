@@ -142,11 +142,6 @@ describe('createHunch', () => {
     expect(hunch?.game.id).toBe(season2.id);
   });
 
-  it('returns the game without anyone’s votes attached', () => {
-    const hunch = createHunch(input([vote(season2, { person: 'p2' })]), 'sure');
-    expect(hunch && 'votes' in hunch.game).toBe(false);
-  });
-
   it('gives the same hunch for the same votes and aim', () => {
     const votes = [vote(season1), vote(risk, { value: 'no' })];
     for (const aim of AIMS) {

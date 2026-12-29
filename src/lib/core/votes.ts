@@ -16,11 +16,6 @@ export function personVotes(votes: Vote[], personId: string): Vote[] {
   return votes.filter((vote) => vote.person === personId);
 }
 
-// This game's votes, from everyone, in the order they came in.
-export function gameVotes(votes: Vote[], gameId: number): Vote[] {
-  return votes.filter((vote) => vote.game === gameId);
-}
-
 // Cards this person has seen. A Yes, a Nope or a direction uses a card. Just right stays on the same card.
 export function cardCount(votes: Vote[], personId: string): number {
   return personVotes(votes, personId).filter(

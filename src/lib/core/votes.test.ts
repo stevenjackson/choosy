@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardCount, gameVotes, personVotes, type Vote } from './votes';
+import { cardCount, personVotes, type Vote } from './votes';
 
 const ME = 'p1';
 const OTHER = 'p2';
@@ -28,19 +28,6 @@ describe('personVotes', () => {
 
   it('is empty with no votes', () => {
     expect(personVotes([], ME)).toEqual([]);
-  });
-});
-
-describe('gameVotes', () => {
-  it('keeps only votes on this game, from everyone', () => {
-    const mine = vote({ id: 'a', game: 1 });
-    const theirs = vote({ id: 'b', game: 1, person: OTHER });
-    const elsewhere = vote({ id: 'c', game: 2 });
-    expect(gameVotes([mine, elsewhere, theirs], 1)).toEqual([mine, theirs]);
-  });
-
-  it('is empty when nobody has voted on the game', () => {
-    expect(gameVotes([vote({ game: 2 })], 1)).toEqual([]);
   });
 });
 

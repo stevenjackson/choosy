@@ -1,16 +1,15 @@
-import type { GameCandidate } from './game';
+import type { GameSummary } from './game';
 import type { GroupInput, PersonInput } from './input';
 import { fitsSetup } from './setup';
-import { gameVotes, personVotes } from './votes';
+import { personVotes } from './votes';
 
-// Every game that fits the session, with the votes cast on it.
-export function fits({ session, games, votes }: GroupInput): GameCandidate[] {
-  return games
-    .filter((game) => fitsSetup(game, session))
-    .map((game) => ({ ...game, votes: gameVotes(votes, game.id) }));
+// Every game that fits the session.
+export function fits({ session, games }: GroupInput): GameSummary[] {
+  return games.filter((game) => fitsSetup(game, session));
 }
 
 // The games this person could still be shown: they fit the session and they haven't voted on them.
-export function unvotedFits(input: PersonInput): GameCandidate[] {
-  return fits(input).filter((game) => personVotes(game.votes, input.personId).length === 0);
+export function unvotedFits(input: PersonInput): GameSummary[] {
+  const votedOn = new Set(personVotes(input.votes, input.personId).map((vote) => vote.game));
+  return fits(input).filter((game) => !votedOn.has(game.id));
 }

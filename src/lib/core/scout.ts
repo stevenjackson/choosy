@@ -1,5 +1,5 @@
 import { expectedGamesLeft, matchesFor } from './matches';
-import type { GameCandidate, GameSummary } from './game';
+import type { GameSummary } from './game';
 import { nudgeMiss } from './nudges';
 import type { PersonInput } from './input';
 import { fits, unvotedFits } from './pool';
@@ -44,7 +44,7 @@ function lowest<T>(items: T[], score: (item: T) => number): T[] {
 export function nextScoutGame(
   input: PersonInput,
   random: () => number = Math.random
-): GameCandidate | null {
+): GameSummary | null {
   const latest = latestVote(input);
   const nearest = lowest(
     unvotedFits(input),
@@ -58,16 +58,17 @@ export function nextScoutGame(
 // TODO recommendedTraitsFor to keep list at 3ish
 export function traitsFor(game: GameSummary, input: PersonInput): TraitPrompt[] {
   const pool = fits(input);
-  const notVoted = (candidate: GameCandidate) =>
-    personVotes(candidate.votes, input.personId).length === 0;
+  const unvoted = unvotedFits(input);
 
   const traits: TraitPrompt[] = [];
   for (const { trait, value } of gameTraits(game)) {
     // How many games each offered answer would move toward, and how many of those are unvoted.
     const options = alternateOptions(trait, game).map(({ value: answer, matches }) => {
-      const fitting = pool.filter(matches);
-      const left = fitting.filter(notVoted);
-      return { value: answer, fits: fitting.length, left: left.length };
+      return {
+        value: answer,
+        fits: pool.filter(matches).length,
+        left: unvoted.filter(matches).length
+      };
     });
     traits.push({ trait, value, options } as TraitPrompt);
   }
