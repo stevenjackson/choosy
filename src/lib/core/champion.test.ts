@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bestMatch, dealChampions, longShot, suitsEveryone } from './champion';
+import { bestMatch, dealChampions, kingContenders, longShot, suitsEveryone } from './champion';
 import type { GameSummary } from './game';
 import { fitFor, groupFit } from './matches';
 import type { PersonInput } from './input';
@@ -209,5 +209,50 @@ describe('dealChampions', () => {
   it('deals the same cards every time for the same votes', () => {
     const value = input(votes, shelf);
     expect(dealChampions(value)).toEqual(dealChampions(value));
+  });
+});
+
+describe('kingContenders', () => {
+  // Same length and team mode, each a little further from the first in complexity.
+  const shelf = [1, 2, 3, 4, 5, 6, 7, 8].map((id) =>
+    game(id, `Game ${id}`, 60, 1 + id * 0.2, 'co-op')
+  );
+  const ids = (votes: Vote[], count = 5, games = shelf) =>
+    kingContenders(input(votes, games), count).map(({ id }) => id);
+
+  it('puts the weakest match first and the strongest last', () => {
+    expect(ids([vote(shelf[0])])).toEqual([5, 4, 3, 2, 1]);
+  });
+
+  it('returns as many games as asked for', () => {
+    expect(ids([vote(shelf[0])], 3)).toEqual([3, 2, 1]);
+  });
+
+  it('keeps places for unseen games when the best matches have all been voted on', () => {
+    const votes = shelf.slice(0, 5).map((shown) => vote(shown));
+    const picked = ids(votes);
+    const ranked = fitFor(input(votes, shelf)).map((match) => match.game.id);
+    const unseen = ranked.filter((id) => id > 5);
+    expect(picked.filter((id) => id > 5)).toHaveLength(2);
+    expect([...picked].reverse()).toEqual(
+      ranked.filter((id) => ranked.indexOf(id) < 3 || unseen.slice(0, 2).includes(id))
+    );
+  });
+
+  it('fills up with voted games when there are too few unseen ones', () => {
+    const votes = shelf.slice(0, 5).map((shown) => vote(shown));
+    expect(ids(votes, 5, shelf.slice(0, 5))).toHaveLength(5);
+  });
+
+  it('never includes a game they said Nope to', () => {
+    const votes = [vote(shelf[0]), vote(shelf[1], { value: 'no' })];
+    const picked = ids(votes);
+    expect(picked).toHaveLength(5);
+    expect(picked).not.toContain(2);
+  });
+
+  it('returns what is left when there are fewer games than asked for', () => {
+    expect(ids([], 5, shelf.slice(0, 2))).toHaveLength(2);
+    expect(ids([], 5, [])).toEqual([]);
   });
 });
