@@ -135,8 +135,9 @@ migrations/
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet. `kind` is which card they picked, or `hill` for a king of the hill winner.
 - **What Champion and king of the hill offered isn't stored.** Deal three more passes the first three in the link. King of the hill runs on the client and saves only the winner, so a reload starts it over.
 - **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. Each game has one row, however many people sent it. Who sent it comes from `champions`, counting only rows from before the finale started.
-- **Rejected games** are the ones the group re-rolled.
-- **Next courses aren't stored.** They're computed from the winner, the finale and the rejected games.
+- **Rolls aren't stored.** The server sends the top six with their next courses, and the client does the random part. A reload loses the roll. Only **We're playing this** saves a game, as the session's chosen game.
+- **`rejected` is only for re-rolling a finale or king of the hill winner.** Save one row the first time each person does it. Compare it with the chosen game to see what we got wrong. Fit never reads it.
+- **Next courses aren't stored.** They're computed for the winner and each of the top six, from the finale and the fit list.
 
 **Running the finale.** A pure function in `core` takes the lineup, the start time, the taps so far and the time now. It returns what's on the trapdoor, who has a save left and what has fallen.
 

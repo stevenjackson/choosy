@@ -89,8 +89,10 @@ Saves need other people. With one voter, this replaces Champion and Finale. A ta
 ### Winner
 
 - **We're playing this** ends the session.
-- **Re-roll** is unlimited. Each one moves to the next game down the group's fit list, and a rejected game doesn't come back.
-- **Pick for us** uses the same list, starting at the top.
+- **Re-roll** flicks through the top six games on the group's fit list and lands on one at random. Roll as often as you like. Games can come up again.
+- **Rolling is just seeing what comes up.** Each phone rolls for itself, and nothing is decided until someone taps **We're playing this**.
+- **Back to the winner:** after re-rolling a finale or king of the hill winner, one tap brings it back.
+- **Pick for us** is the same roll, so it can surprise you. If you don't like it, re-roll.
 - Once you've chosen, it suggests two similar games in case the box is missing.
 
 ### Next courses
@@ -101,7 +103,7 @@ The winner is the main course. If it leaves time over, the app fills the rest of
 - Fill from the finale's dropped games, last to fall first, then from the group's fit list. Losing the finale can still mean getting played.
 - Count setup time between games, or the evening won't really fit.
 - If nothing else fits, the winner stands alone. That's also when the trapdoor says **Takes the whole evening**.
-- Re-rolling the winner works out the courses again. Rejected games don't come back as courses.
+- Each roll shows its own courses. A re-rolled finale or king of the hill winner isn't offered as a course.
 
 ## Screens
 
@@ -142,7 +144,7 @@ Top to bottom:
 ### Winner screen
 
 - Large cover, pitch, who can teach it.
-- **Re-roll** moves to the next best game. **New session** starts again.
+- **Re-roll** rolls another of the top six. **Back to the winner** undoes it. **New session** starts again.
 
 ## Fact buttons
 

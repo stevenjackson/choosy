@@ -54,7 +54,7 @@ A next course fits when `setup + estimate ≤ left`. Each one we add takes its s
 
 - **Order:** the finale's dropped games, last to fall first, then the group's fit list. For one voter, use their own fit list.
 - **Up to three courses.** From the fit list, skip games from the same family as one already on the menu, so it isn't three kinds of Pandemic.
-- **Never offer** a game the group rejected with a re-roll.
+- **Never offer** a finale or king of the hill winner that was re-rolled, unless they went back to it.
 - **The trapdoor label** uses the same check. If no other game fits after this one, it says "Takes the whole evening". Otherwise it says "Leaves room for more".
 - **4+ hours counts as 4 hours here,** because "no limit" has nothing to subtract from.
 
@@ -259,7 +259,12 @@ For one voter, instead of Champion and Finale.
 
 ## Re-rolls and Pick for us
 
-Both walk down the fit list. **Pick for us** takes the top game. Each re-roll takes the next one that hasn't been rejected. Nothing is random, so the same votes always give the same order.
+Both are the same roll: a random pick from the top six games on the fit list, each with an equal chance. Surprise is part of the fun, and a bad roll only costs another tap.
+
+- **The top six** leaves out the finale or king of the hill winner, if there is one. Fewer than six is fine.
+- **Each phone rolls for itself.** Shuffle the six and go through them. When they run out, shuffle again, but don't show the same game twice in a row.
+- **Passing on a roll means nothing.** It's not a Nope, and the game can come up again.
+- **Re-rolling a winner does mean something.** The votes led there and it wasn't what they wanted. Save it, but don't change anyone's fit. See [Learning from re-rolls](#learning-from-re-rolls).
 
 ## Tuning rounds and fit
 
@@ -283,6 +288,15 @@ Two cautions:
 
 - **Three guesses a session is very little,** and two of them are close calls on purpose, so expect plenty of misses. Judge them against their saved chance, not by how many were right. Scout helps: replay its Yes and Nope votes in order and work out the chance before each one. That needs nothing extra stored.
 - **To test a change,** replay old votes through the new version and compare. The saved chance shows what the old version believed.
+
+## Learning from re-rolls
+
+Compare each re-rolled winner with the game the group played instead. Things to look for:
+
+- **They went back to the winner.** They were curious, or wanted to see the dice. Not a miss.
+- **They played something with a much lower fit.** We misread what they wanted.
+- **They played something with a similar fit.** The winner was close, and something we don't track decided it, such as a missing box.
+- **The same game keeps getting re-rolled.** Its data may be wrong.
 
 ## Open questions
 

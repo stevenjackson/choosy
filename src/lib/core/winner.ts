@@ -42,6 +42,15 @@ export function recommendedSession(input: GroupInput, winner: GameSummary, count
   return picks;
 }
 
+// The six games that fit the group best, in group fit order, leaving out the games in skip.
+export function topSixByGroupFit(input: GroupInput, skip: GameSummary[] = []): GameSummary[] {
+  const hidden = new Set(skip.map((game) => game.id));
+  return groupFit(input)
+    .map(({ game }) => game)
+    .filter((game) => !hidden.has(game.id))
+    .slice(0, 6);
+}
+
 // The winner came from king of the hill when exactly one person voted and their champion is the hill.
 export function isKingOfTheHill(votes: Vote[], champions: Champion[]): boolean {
   const voters = new Set(votes.map((vote) => vote.person));
