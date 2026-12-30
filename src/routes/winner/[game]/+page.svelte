@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { gameFacts } from '#lib/core/game';
   import { OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
@@ -73,6 +74,10 @@
       </ul>
     {/if}
   </section>
+
+  <p class="reroll">
+    <PickForUsButton skip={[...data.skip, game.id]} label="Groan. Re-roll it" link />
+  </p>
 </main>
 
 <style>
@@ -129,6 +134,13 @@
     border-radius: 7px;
     overflow: hidden;
     background: #3a3550;
+  }
+
+  .reroll {
+    margin: 0;
+    padding: 0 1.5rem 2.5rem;
+    text-align: center;
+    font-weight: 700;
   }
 
   .next ul {

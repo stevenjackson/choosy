@@ -6,6 +6,14 @@
 
   // The "Pick for us" button. On click it asks the server for the group's six best fits and its
   // pick, opens the roll over the page, and goes to the winner's page once the roll lands.
+  // skip: game ids to leave out of the pick, e.g. the game just re-rolled away from.
+  // label: the button's text. link: show it as a bold underlined text link instead of a pill.
+  const {
+    skip = [],
+    label = 'Pick for us',
+    link = false
+  }: { skip?: number[]; label?: string; link?: boolean } = $props();
+
   let open = $state(false);
   let loading = $state(false);
   let failed = $state(false);
@@ -19,7 +27,11 @@
     target = null;
 
     try {
-      const response = await fetch('/api/pick-for-us', { method: 'POST' });
+      const response = await fetch('/api/pick-for-us', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ skip })
+      });
       if (!response.ok) throw new Error(`Pick failed: ${response.status}`);
       const body: { games: GameSummary[]; winnerId: number } = await response.json();
       games = body.games;
@@ -32,12 +44,21 @@
     }
   }
 
-  function landed(game: GameSummary) {
-    goto(resolve('/winner/[game]', { game: String(game.id) }));
+  // Close the overlay once the winner page has loaded. On the winner page itself the button is
+  // not remounted, so without this the overlay would stay open over the new winner.
+  // The rejected games travel in the URL, so the winner page can skip them on the next re-roll.
+  async function landed(game: GameSummary) {
+    const params = { game: String(game.id) };
+    const href =
+      skip.length > 0
+        ? resolve(`/winner/[game]?skip=${skip.join(',')}`, params)
+        : resolve('/winner/[game]', params);
+    await goto(href);
+    open = false;
   }
 </script>
 
-<button type="button" class="pick-button" onclick={pick}>Pick for us</button>
+<button type="button" class={['pick-button', { link }]} onclick={pick}>{label}</button>
 
 {#if open}
   <div class="overlay" role="dialog" aria-modal="true" aria-label="Pick for us">
@@ -67,6 +88,16 @@
     font-size: 0.9375rem;
     font-weight: 700;
     cursor: pointer;
+  }
+
+  .pick-button.link {
+    min-height: 0;
+    margin-left: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: 1rem;
+    text-decoration: underline;
   }
 
   /* Takes over the whole screen, like the artboard's roll. */

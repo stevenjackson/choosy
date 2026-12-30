@@ -23,9 +23,16 @@ export const load: PageServerLoad = async ({ params, url }) => {
 
   const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT);
 
+  // Games rejected so far in this re-roll chain, from ?skip=1,2,3. Anything that isn't a game id is dropped.
+  const skip = (url.searchParams.get('skip') ?? '')
+    .split(',')
+    .map(Number)
+    .filter((id) => Number.isInteger(id) && id > 0);
+
   return {
     session,
     winner,
-    picks
+    picks,
+    skip
   };
 };
