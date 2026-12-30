@@ -4,7 +4,9 @@ import type { FinaleStore } from '#lib/ports/finale';
 // Round 1 and its lineup are saved in one D1 batch, which runs as a single transaction.
 // The games insert only runs while round 1 doesn't exist, so a second click saves nothing.
 // The round insert's changes count says whether this call started it.
-export const d1FinaleStore = (db: D1Database): Pick<FinaleStore, 'start' | 'forSession'> => ({
+export const d1FinaleStore = (
+  db: D1Database
+): Pick<FinaleStore, 'start' | 'recordMove' | 'forSession'> => ({
   async start(session, finalists: Finalist[], started) {
     const insertGame = db.prepare(
       `INSERT INTO finalists (session, game, source, position)
@@ -24,6 +26,18 @@ export const d1FinaleStore = (db: D1Database): Pick<FinaleStore, 'start' | 'forS
 
     const results = await db.batch([...games, round]);
     return results[results.length - 1].meta.changes === 1;
+  },
+
+  // No conflict target, so it covers both rules: one move per person per round, and one save per game in round 1.
+  async recordMove(session, round, { person, game, time }: Move) {
+    const { meta } = await db
+      .prepare(
+        `INSERT INTO finale_moves (session, round, person, game, time) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT DO NOTHING`
+      )
+      .bind(session, round, person, game, time)
+      .run();
+    return meta.changes === 1;
   },
 
   // One batch, so the round, its finalists and its moves all come from the same moment.

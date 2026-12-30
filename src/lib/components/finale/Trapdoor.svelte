@@ -45,6 +45,9 @@
       : 0
   );
 
+  // True from the tap until the server answers, so the tap shows right away.
+  let throwing = $state(false);
+
   const headline = $derived.by(() => {
     if (stage.kind === 'saved') return `${stage.by} saved it!`;
     if (stage.kind === 'fell') return 'Gone.';
@@ -114,11 +117,24 @@
   </div>
 
   {#if stage.kind === 'up' && stage.youCanSave}
-    <form method="POST" action="?/save" {@attach enhance()}>
+    <form
+      method="POST"
+      action="?/save"
+      {@attach enhance(() => {
+        throwing = true;
+        return async ({ update }) => {
+          try {
+            await update();
+          } finally {
+            throwing = false;
+          }
+        };
+      })}
+    >
       <input type="hidden" name="game" value={stage.game} />
-      <button type="submit" class="save">
-        <span class="label">Save it</span>
-        <span class="note">Throw your rope</span>
+      <button type="submit" class={['save', { throwing }]} disabled={throwing}>
+        <span class="label">{throwing ? 'Throwing...' : 'Save it'}</span>
+        <span class="note">{throwing ? 'Hold on' : 'Throw your rope'}</span>
       </button>
     </form>
   {:else}
@@ -346,8 +362,15 @@
     color: #1d1a2b;
     font: inherit;
     cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 80ms;
   }
-  .save:disabled {
+  .save:active:enabled,
+  .save.throwing {
+    transform: scale(0.96);
+    background: #dba936;
+  }
+  .save:disabled:not(.throwing) {
     border-color: #3a3550;
     background: #2a263b;
     color: #ffffff;
@@ -377,6 +400,7 @@
   @media (prefers-reduced-motion: reduce) {
     .card.saved,
     .door,
+    .save,
     .bar {
       transition: none;
     }

@@ -129,5 +129,37 @@ export const actions: Actions = {
       Date.now()
     );
     redirect(303, '/finale');
+  },
+
+  // Saves the game on the trapdoor. Replays round 1 first, so only the game that's up now can be saved, by someone allowed to.
+  // A refused save does nothing: the page reloads and shows what really happened.
+  save: async ({ request, locals }) => {
+    // Taken first, so slow reads don't make a save late.
+    const now = Date.now();
+    const person = locals.personId;
+
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const [form, champions, finale] = await Promise.all([
+      request.formData(),
+      championStore().forSession(session.id),
+      finaleStore().forSession(session.id)
+    ]);
+    if (!finale) redirect(303, '/finale');
+
+    const { stage } = replayRoundOne({
+      finalists: finale.finalists.map(({ game }) => game),
+      champions,
+      moves: finale.moves,
+      started: finale.started,
+      now
+    });
+
+    const game = Number(form.get('game'));
+    if (stage.kind === 'up' && stage.game === game && stage.canSave.includes(person)) {
+      await finaleStore().recordMove(session.id, 1, { person, game, time: now });
+    }
+    redirect(303, '/finale');
   }
 };
