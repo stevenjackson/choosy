@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { finalistRows, finalists, lineup, type FinaleRow } from '#lib/core/finale';
-import { replayRoundOne } from '#lib/core/finale/round-one';
+import type { TrapdoorStage } from '#lib/components/finale/Trapdoor.svelte';
+import { replayRoundOne, type RoundOneStage } from '#lib/core/finale/round-one';
 import { voters } from '#lib/core/voters';
 import {
   championStore,
@@ -64,16 +65,49 @@ export const load: PageServerLoad = async ({ locals, depends }) => {
     now: Date.now()
   });
 
+  // One game left means it won. With more, the group stays here until there's a next round to go to.
+  const standing = finale.finalists.filter(({ game }) => !fallen.includes(game));
+  if (stage.kind === 'over' && standing.length === 1) {
+    redirect(303, `/winner/${standing[0].game}?kind=group`);
+  }
+
+  const savedBy = (person: string) =>
+    person === locals.personId ? 'You' : (names.get(person) ?? 'Someone');
+
   return {
     phase: 'trapdoor' as const,
     setup: session,
     champions: rows,
     waiting,
-    stage,
-    saved,
-    fallen
+    stage: stageFor(stage, locals.personId, savedBy),
+    saved: saved.map(({ game, person }) => ({ game, by: savedBy(person) })),
+    fallen,
+    yourSave: saved.find(({ person }) => person === locals.personId)?.game ?? null
   };
 };
+
+// The stage as one viewer sees it: names instead of person ids, and whether they can save this game.
+function stageFor(
+  stage: RoundOneStage,
+  viewer: string,
+  savedBy: (person: string) => string
+): TrapdoorStage {
+  if (stage.kind === 'up') {
+    const { kind, game, canSave, msLeft } = stage;
+    return {
+      kind,
+      game,
+      youCanSave: canSave.includes(viewer),
+      doomed: canSave.length === 0,
+      msLeft
+    };
+  }
+  if (stage.kind === 'saved') {
+    const { kind, game, person, msLeft } = stage;
+    return { kind, game, by: savedBy(person), msLeft };
+  }
+  return stage;
+}
 
 // Opens the trapdoor: saves the lineup in trapdoor order and round 1 together. A second click saves nothing.
 export const actions: Actions = {

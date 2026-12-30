@@ -5,7 +5,7 @@ import type { PageServerLoad } from './$types';
 
 const FILLER_COUNT = 3;
 
-// Shows the winning game for the URL's id. ?kind=solo marks a king of the hill winner; anything else is picked.
+// Shows the winning game for the URL's id. ?kind=solo marks a king of the hill winner and ?kind=group a finale winner; anything else is picked.
 export const load: PageServerLoad = async ({ params, url }) => {
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
@@ -18,7 +18,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
   const game = games.find((candidate) => candidate.id === Number(params.game));
   if (!game) error(404, 'No such game');
 
-  const kind: Winner['kind'] = url.searchParams.get('kind') === 'solo' ? 'solo' : 'recommended';
+  const from = url.searchParams.get('kind');
+  const kind: Winner['kind'] = from === 'solo' || from === 'group' ? from : 'recommended';
   const winner: Winner = { game, kind };
 
   const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT);
