@@ -3,6 +3,7 @@ import type { GameSummary } from './game';
 import { groupFit } from './matches';
 import type { GroupInput } from './input';
 import type { Vote } from './votes';
+import { voters, type Voter } from './voters';
 
 // One row on the finale page: one game. id is the game id, so it is unique.
 // senders are the person ids who sent it, in the order they picked it. Empty for the extras.
@@ -131,4 +132,14 @@ export function revealChampions(champions: Champion[], games: GameSummary[]): Fi
     senders,
     source: 'champion'
   }));
+}
+
+// The voters who haven't picked a champion yet. Same order as voters().
+export function waitingVoters(
+  votes: Vote[],
+  champions: { person: string }[],
+  names: Map<string, string>
+): Voter[] {
+  const chosen = new Set(champions.map((champion) => champion.person));
+  return voters(votes, names).filter((voter) => !chosen.has(voter.id));
 }

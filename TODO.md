@@ -6,6 +6,8 @@ Build a demo version of choosy with session access
 
 - hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
 
+- knife phase renders Knife component
+
 - finish winner page with re-roll
 - re-roll is the same as choose for me
 - what does "we're going to play this" do?

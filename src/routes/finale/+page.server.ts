@@ -1,8 +1,9 @@
 import { redirect } from '@sveltejs/kit';
-import { finalistRows, finalists, lineup, type FinaleRow } from '#lib/core/finale';
+import { finalistRows, finalists, lineup, waitingVoters, type FinaleRow } from '#lib/core/finale';
 import type { TrapdoorStage } from '#lib/components/finale/Trapdoor.svelte';
 import { replayRoundOne, type RoundOneStage } from '#lib/core/finale/round-one';
-import { voters } from '#lib/core/voters';
+import type { Voter } from '#lib/core/voters';
+import type { CurrentSession } from '#lib/ports/sessions';
 import {
   championStore,
   finaleStore,
@@ -13,6 +14,16 @@ import {
 } from '#lib/wiring.server';
 import type { Actions, PageServerLoad } from './$types';
 
+// What the lineup is built from: the session's votes, champions and the game catalog.
+async function lineupInputs(sessionId: string) {
+  const [votes, champions, games] = await Promise.all([
+    voteStore().forSession(sessionId),
+    championStore().forSession(sessionId),
+    gameCatalog().listGames()
+  ]);
+  return { votes, champions, games };
+}
+
 // phase says which screen everyone is on. Each phase has its own component.
 // waiting carries the lineup too, so an impatient phone can skip ahead to it.
 export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) => {
@@ -22,46 +33,28 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
   const session = await sessionStore().current();
   if (!session) redirect(303, '/');
 
-  const [votes, champions, games, names, finale] = await Promise.all([
-    voteStore().forSession(session.id),
-    championStore().forSession(session.id),
-    gameCatalog().listGames(),
+  const [{ votes, champions, games }, names, finale] = await Promise.all([
+    lineupInputs(session.id),
     peopleStore().names(),
     finaleStore().forSession(session.id)
   ]);
-
-  // Display only: who the row reads as. The viewer shows as "Yours", e.g. "Yours + Jun".
-  const holderOf = (row: FinaleRow) => {
-    if (row.source === 'wildcard') return 'Wildcard';
-    if (row.source === 'house') return 'House pick';
-    return row.senders
-      .map((person) => (person === locals.personId ? 'Yours' : (names.get(person) ?? '')))
-      .join(' + ');
-  };
-
-  const savedBy = (personId: string) =>
-    personId === locals.personId ? 'You' : (names.get(personId) ?? 'Someone');
 
   // Live until the finale starts, then fixed.
   const finaleRows = finale
     ? finalistRows(finale.finalists, champions, games)
     : lineup({ session, games, votes }, champions);
 
+  const view = asViewer(locals.personId, names);
+
   const rows = finaleRows.map((row) => ({
     id: row.id,
     game: row.gameName,
-    holder: holderOf(row)
+    holder: view.holderOf(row)
   }));
 
-  const chosen = new Set(champions.map((champion) => champion.person));
-  const waiting = voters(votes, names).filter((voter) => !chosen.has(voter.id));
+  const waiting = waitingVoters(votes, champions, names);
 
-  if (!finale) {
-    if (waiting.length > 0) {
-      return { phase: 'waiting' as const, setup: session, champions: rows, waiting };
-    }
-    return { phase: 'lineup' as const, setup: session, champions: rows, waiting };
-  }
+  if (!finale) return lobbyPhase(session, rows, waiting);
 
   const { stage, saved, fallen } = replayRoundOne({
     finalists: finale.finalists.map(({ game }) => game),
@@ -78,25 +71,73 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
   }
 
   // Round 1 is over with more than one game standing: everyone sees the saved games before round 2.
-  if (stage.kind === 'over') {
-    const remaining = rows.filter((row) => !fallen.includes(row.id));
-    return {
-      phase: 'intermission' as const,
-      remaining
-    };
+  if (stage.kind === 'over') return intermissionPhase(rows, fallen);
+
+  return roundOne({ session, rows, viewer: locals.personId, view }, { stage, saved, fallen });
+};
+
+// Display only: who the row reads as. The viewer shows as "Yours", e.g. "Yours + Jun".
+
+
+// The names as one viewer sees them: "Yours" and "You" for their own, otherwise the person's name.
+function asViewer(viewer: string, names: Map<string, string>) {
+  const holderOf = (row: FinaleRow, viewer: string, names: Map<string, string>) => {
+    if (row.source === 'wildcard') return 'Wildcard';
+    if (row.source === 'house') return 'House pick';
+    return row.senders
+      .map((person) => (person === viewer ? 'Yours' : (names.get(person) ?? '')))
+      .join(' + ');
   }
 
+  return {
+    holderOf: (row: FinaleRow) => holderOf(row, viewer, names),
+    savedBy: (personId: string) => personId === viewer ? 'You' : (names.get(personId) ?? 'Someone')
+  };
+}
+
+// Round 1 is running: the trapdoor, with the stage, saves and fallen games as this viewer sees them.
+function roundOne(
+  input: {
+    session: CurrentSession;
+    rows: { id: number; game: string; holder: string }[];
+    viewer: string;
+    view: ReturnType<typeof asViewer>;
+  },
+  replay: ReturnType<typeof replayRoundOne>
+) {
+  const { session, rows, viewer, view } = input;
+  const { stage, saved, fallen } = replay;
+  const by = view.savedBy;
   return {
     phase: 'trapdoor' as const,
     setup: session,
     champions: rows,
-    waiting,
-    stage: stageFor(stage, locals.personId, savedBy),
-    saved: saved.map(({ game, person }) => ({ game, by: savedBy(person) })),
+    stage: stageFor(stage, viewer, by),
+    saved: saved.map(({ game, person }) => ({ game, by: by(person) })),
     fallen,
-    yourSave: saved.find(({ person }) => person === locals.personId)?.game ?? null
+    yourSave: saved.find(({ person }) => person === viewer)?.game ?? null
   };
-};
+}
+
+// Before the finale starts: waiting while anyone hasn't picked a champion yet, otherwise the lineup.
+function lobbyPhase(
+  session: CurrentSession,
+  rows: { id: number; game: string; holder: string }[],
+  waiting: Voter[]
+) {
+  if (waiting.length > 0) {
+    return { phase: 'waiting' as const, setup: session, champions: rows, waiting };
+  }
+  return { phase: 'lineup' as const, setup: session, champions: rows, waiting };
+}
+
+// Round 1 is over with more than one game standing: the games still in play, before round 2.
+function intermissionPhase(rows: { id: number; game: string; holder: string }[], fallen: number[]) {
+  return {
+    phase: 'intermission' as const,
+    remaining: rows.filter((row) => !fallen.includes(row.id))
+  };
+}
 
 // The stage as one viewer sees it: names instead of person ids, and whether they can save this game.
 function stageFor(
@@ -127,11 +168,7 @@ export const actions: Actions = {
     const session = await sessionStore().current();
     if (!session) redirect(303, '/');
 
-    const [votes, champions, games] = await Promise.all([
-      voteStore().forSession(session.id),
-      championStore().forSession(session.id),
-      gameCatalog().listGames()
-    ]);
+    const { votes, champions, games } = await lineupInputs(session.id);
 
     const order = finalists({ session, games, votes }, champions);
 
