@@ -5,6 +5,8 @@ import type { Move } from '#lib/core/finale';
 // These are rules, not styling: every phone's timing is worked out from them.
 export const COUNTDOWN_MS = 7000;
 export const PAUSE_MS = 1500;
+// How long a game stays up when nobody can save it: just long enough to read.
+export const DOOMED_MS = 1500;
 
 export type RoundOneInput = {
   // Every finalist's game id, in position order.
@@ -19,7 +21,7 @@ export type RoundOneInput = {
 
 // What is happening right now. msLeft is how long until the next thing happens.
 export type RoundOneStage =
-  // On the trapdoor. canSave lists the people who could save it.
+  // On the trapdoor. canSave lists the people who could save it. Empty means it's about to fall.
   | { kind: 'up'; game: number; canSave: string[]; msLeft: number }
   | { kind: 'saved'; game: number; person: string; msLeft: number }
   | { kind: 'fell'; game: number; msLeft: number }
@@ -32,7 +34,7 @@ export type RoundOne = {
 };
 
 // Replays round 1 from its start up to now. Nothing about the result is stored, so the same input always gives the same answer.
-// A game with a move in time was saved. Otherwise it falls when its countdown ends, or right away if nobody could save it.
+// A game with a move in time was saved. Otherwise it falls when its countdown ends, or after a short look if nobody could save it.
 // The round is over when every finalist has been up, or sooner if only one hasn't fallen.
 export function replayRoundOne(input: RoundOneInput): RoundOne {
   const { finalists, champions, moves, started, now } = input;
@@ -44,7 +46,7 @@ export function replayRoundOne(input: RoundOneInput): RoundOne {
     if (fallen.length === finalists.length - 1) break;
 
     const canSave = saversOf(game, champions, saved);
-    const deadline = canSave.length > 0 ? up + COUNTDOWN_MS : up;
+    const deadline = up + (canSave.length > 0 ? COUNTDOWN_MS : DOOMED_MS);
     const save = moves.find(
       (move) => move.game === game && move.time >= up && move.time < deadline && move.time <= now
     );

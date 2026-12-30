@@ -255,7 +255,7 @@ Games go on the trapdoor one at a time:
 **Saves:**
 
 - Each person has one save and can't use it on a game that only they sent. If two or more people sent it, any of them can save it, because someone else already wants it.
-- **If nobody can save a game, it falls right away,** with no countdown. That happens when everyone's save is used, or when the only people with a save left can't use it on that game.
+- **If nobody can save a game, it falls after about 1.5 seconds,** with no countdown. That's just long enough to see what it was. That happens when everyone's save is used, or when the only people with a save left can't use it on that game.
 
 ### Round two: the knife
 

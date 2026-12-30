@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Champion } from '../champion';
 import type { Move } from '../finale';
-import { COUNTDOWN_MS, PAUSE_MS, replayRoundOne } from './round-one';
+import { COUNTDOWN_MS, DOOMED_MS, PAUSE_MS, replayRoundOne } from './round-one';
 
 const START = 1_000_000;
 const WILD = 1;
@@ -77,13 +77,12 @@ describe('replayRoundOne', () => {
     expect(at(0, [], both, [MARS, WILD]).stage).toMatchObject({ canSave: ['priya', 'mo'] });
   });
 
-  it('drops a game right away when nobody can save it', () => {
+  it('shows a game nobody can save for a moment, then drops it', () => {
     const alone = [sent('priya', MARS)];
-    expect(at(0, [], alone, [MARS, WILD, TREK]).stage).toEqual({
-      kind: 'fell',
-      game: MARS,
-      msLeft: PAUSE_MS
-    });
+    const stageAt = (after: number) => at(after, [], alone, [MARS, WILD, TREK]).stage;
+
+    expect(stageAt(0)).toEqual({ kind: 'up', game: MARS, canSave: [], msLeft: DOOMED_MS });
+    expect(stageAt(DOOMED_MS)).toEqual({ kind: 'fell', game: MARS, msLeft: PAUSE_MS });
   });
 
   it('ignores a save that came too late', () => {

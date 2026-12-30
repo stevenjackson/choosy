@@ -75,7 +75,7 @@ Each round has its own background, layout and main action, so it's obvious you'v
 - After that, the game with the lowest group fit goes on the trapdoor. The fall order is on screen from the start.
 - **Each game gets a 7 second countdown.**
 - **A save ends the countdown right away.** Show the safe animation, then move on to the next game. If nobody saves it, the countdown runs out and the game falls.
-- **If nobody can save a game, it falls right away** with a quick drop and no countdown, so nobody waits on something they can't change.
+- **If nobody can save a game,** say **Nobody can save it** for about 1.5 seconds, then drop it with no countdown. People can see what it was, but nobody waits on something they can't change.
 - The trapdoor says what the game does to the evening: **Takes the whole evening** or **Leaves room for more**. People should know that before they spend a save.
 - **Each person has one save.** A saved game is safe for the rest of the round.
 - **You can't save a game only you sent.** Someone else has to want it too, so talk them into it. If two or more people sent the same game, any of them can save it.
