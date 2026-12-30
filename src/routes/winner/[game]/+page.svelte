@@ -15,7 +15,7 @@
         return 'Picked for you';
       default: {
         const unhandled: never = data.winner.kind;
-        throw new Error(`Unknown winner kind: ${unhandled}`);
+        throw new Error(`Unknown winner kind: ${String(unhandled)}`);
       }
     }
   });
