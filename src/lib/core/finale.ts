@@ -94,6 +94,22 @@ export function finalists(input: GroupInput, champions: Champion[]): FinaleRow[]
   return trapdoorOrder(lineup(input, champions), counted);
 }
 
+// The rows for a finale that has started, in position order. Built from the saved finalists, so late votes can't change them.
+// A game that has left the catalog has no row.
+export function finalistRows(
+  saved: Finalist[],
+  champions: Champion[],
+  games: GameSummary[]
+): FinaleRow[] {
+  const names = new Map(games.map((game) => [game.id, game.name]));
+  return saved.flatMap(({ game, source }) => {
+    const gameName = names.get(game);
+    if (gameName === undefined) return [];
+    const senders = champions.filter(({ pick }) => pick?.game === game).map(({ person }) => person);
+    return [{ id: game, gameName, senders, source }];
+  });
+}
+
 // One row per game that was sent, in the order the games were first sent. "I'm easy" people have no row.
 // A game that has left the catalog has no row.
 export function revealChampions(champions: Champion[], games: GameSummary[]): FinaleRow[] {

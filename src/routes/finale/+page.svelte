@@ -9,12 +9,14 @@
   // Support impatient players
   let leftBehind = $state(false);
 
-  const waitingOnPlayers = $derived(data.waiting.length > 0 && !leftBehind);
+  const phase = $derived(data.phase === 'waiting' && leftBehind ? 'lineup' : data.phase);
 
-  // While anyone is still waiting, re-run the server load so the screen follows the shared state.
+  // Faster once the finale is running, since a game is only up for a few seconds.
+  const pollMs = $derived(phase === 'waiting' || phase === 'lineup' ? 3000 : 500);
+
+  // Re-run the server load in every phase, so this phone notices when someone else moves the finale on.
   $effect(() => {
-    if (!waitingOnPlayers) return;
-    const timer = setInterval(() => void invalidate('finale:state'), 3000);
+    const timer = setInterval(() => void invalidate('finale:state'), pollMs);
     return () => clearInterval(timer);
   });
 </script>
@@ -23,8 +25,8 @@
   <title>Final Battle · Choosy</title>
 </svelte:head>
 
-{#if waitingOnPlayers}
+{#if phase === 'waiting'}
   <Waiting waiting={data.waiting} onadvance={() => (leftBehind = true)} />
-{:else}
+{:else if phase === 'lineup'}
   <Lineup players={data.setup.players} minutes={data.setup.minutes} champions={data.champions} />
 {/if}

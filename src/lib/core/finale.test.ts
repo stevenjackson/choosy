@@ -3,12 +3,14 @@ import type { GameSummary } from './game';
 import { groupFit } from './matches';
 import {
   championVotes,
+  finalistRows,
   housePick,
   lineup,
   revealChampions,
   trapdoorOrder,
   wildcard,
-  type FinaleRow
+  type FinaleRow,
+  type Finalist
 } from './finale';
 import type { Champion } from './champion';
 import type { Vote } from './votes';
@@ -208,6 +210,29 @@ describe('revealChampions', () => {
 
   it("has no row for an I'm easy person or a game that left the catalog", () => {
     expect(revealChampions([champion('p1', null), champion('p2', 999)], library)).toEqual([]);
+  });
+});
+
+describe('finalistRows', () => {
+  const champions: Champion[] = [
+    { person: 'p1', pick: { game: season1.id, kind: 'best' } },
+    { person: 'p2', pick: { game: season1.id, kind: 'group' } },
+    { person: 'p3', pick: null }
+  ];
+
+  it('keeps the saved order and source, and lists everyone who sent each game', () => {
+    const saved: Finalist[] = [
+      { game: risk.id, source: 'wildcard' },
+      { game: season1.id, source: 'champion' }
+    ];
+    expect(finalistRows(saved, champions, library)).toEqual([
+      { id: risk.id, gameName: risk.name, senders: [], source: 'wildcard' },
+      { id: season1.id, gameName: season1.name, senders: ['p1', 'p2'], source: 'champion' }
+    ]);
+  });
+
+  it('has no row for a game that left the catalog', () => {
+    expect(finalistRows([{ game: 999, source: 'house' }], champions, library)).toEqual([]);
   });
 });
 
