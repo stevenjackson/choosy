@@ -190,7 +190,7 @@ describe('revealChampions', () => {
 
   it('makes one champion row per game, with the game id as the row id', () => {
     expect(revealChampions([champion('p1', season1.id)], library)).toEqual([
-      { id: season1.id, game: season1.name, senders: ['p1'], source: 'champion' }
+      { id: season1.id, gameName: season1.name, senders: ['p1'], source: 'champion' }
     ]);
   });
 
@@ -201,8 +201,8 @@ describe('revealChampions', () => {
     );
 
     expect(rows).toEqual([
-      { id: season1.id, game: season1.name, senders: ['p1', 'p2'], source: 'champion' },
-      { id: season2.id, game: season2.name, senders: ['p3'], source: 'champion' }
+      { id: season1.id, gameName: season1.name, senders: ['p1', 'p2'], source: 'champion' },
+      { id: season2.id, gameName: season2.name, senders: ['p3'], source: 'champion' }
     ]);
   });
 
@@ -214,7 +214,7 @@ describe('revealChampions', () => {
 describe('trapdoorOrder', () => {
   const rowFor = (shown: GameSummary, source: FinaleRow['source']): FinaleRow => ({
     id: shown.id,
-    game: shown.name,
+    gameName: shown.name,
     senders: [],
     source
   });
@@ -264,7 +264,7 @@ describe('lineup', () => {
     const rows = lineup(input([vote(season1)]), [champion('p1', season2.id)]);
 
     expect(rows.map((row) => row.source)).toEqual(['champion', 'wildcard', 'house']);
-    expect(rows[0].game).toBe(season2.name);
+    expect(rows[0].gameName).toBe(season2.name);
   });
 
   it('never repeats a champion game as the wildcard or the house pick', () => {
@@ -272,7 +272,7 @@ describe('lineup', () => {
       champion('p1', season2.id),
       champion('p2', rapidResponse.id)
     ]);
-    const games = rows.map((row) => row.game);
+    const games = rows.map((row) => row.gameName);
 
     expect(new Set(games).size).toBe(games.length);
     expect(games.filter((game) => game === season2.name)).toHaveLength(1);

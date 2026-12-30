@@ -37,7 +37,7 @@ export const load: PageServerLoad = async ({ locals, depends }) => {
 
   const rows = lineup({ session, games, votes }, champions).map((row) => ({
     id: row.id,
-    game: row.game,
+    game: row.gameName,
     holder: holderOf(row)
   }));
 

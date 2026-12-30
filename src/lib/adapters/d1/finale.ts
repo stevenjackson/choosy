@@ -1,5 +1,4 @@
-import type { Move } from '#lib/core/round-one';
-import type { Finalist } from '#lib/core/finale';
+import type { Finalist, Move } from '#lib/core/finale';
 import type { FinaleStore } from '#lib/ports/finale';
 
 // Round 1 and its lineup are saved in one D1 batch, which runs as a single transaction.

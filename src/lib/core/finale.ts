@@ -4,6 +4,28 @@ import { groupFit } from './matches';
 import type { GroupInput } from './input';
 import type { Vote } from './votes';
 
+// One row on the finale page: one game. id is the game id, so it is unique.
+// senders are the person ids who sent it, in the order they picked it. Empty for the extras.
+// source says where the row came from. The server turns this into the label people see.
+export type FinaleRow = {
+  id: number;
+  gameName: string;
+  senders: string[];
+  source: Finalist['source'];
+};
+
+// The game a person chose in a finale round. time is milliseconds since epoch.
+export type Move = { person: string; game: number; time: number };
+
+export type Finalist = { game: number; source: 'champion' | 'wildcard' | 'house' };
+
+// A finale that has started, with everything needed to replay round 1.
+export type Finale = {
+  started: number;
+  finalists: Finalist[]; // in position order
+  moves: Move[]; // round 1 only
+};
+
 // Each champion counts as a yes on its game, so the group fit sees what the group chose.
 // "I'm easy" adds nothing. A person who already has a yes or no on their champion isn't counted twice.
 // Not stored: these exist only for the calculation. Time doesn't affect fit, so it is fixed.
@@ -26,16 +48,6 @@ export function championVotes(champions: Champion[], votes: Vote[]): Vote[] {
     ];
   });
 }
-
-// One row on the finale page: one game. id is the game id, so it is unique.
-// senders are the person ids who sent it, in the order they picked it. Empty for the extras.
-// source says where the row came from. The server turns this into the label people see.
-export type FinaleRow = {
-  id: number;
-  game: string;
-  senders: string[];
-  source: 'champion' | 'wildcard' | 'house';
-};
 
 // The wildcard: the highest group fit among games nobody has voted on. Null when every game has a vote.
 // Champions count as votes once the caller adds them to input.votes, so a champion is never the wildcard.
@@ -62,8 +74,8 @@ export function lineup(input: GroupInput, champions: Champion[]): FinaleRow[] {
   const house = housePick(full, won ? [...sent, won.id] : sent);
 
   const extras: FinaleRow[] = [];
-  if (won) extras.push({ id: won.id, game: won.name, senders: [], source: 'wildcard' });
-  if (house) extras.push({ id: house.id, game: house.name, senders: [], source: 'house' });
+  if (won) extras.push({ id: won.id, gameName: won.name, senders: [], source: 'wildcard' });
+  if (house) extras.push({ id: house.id, gameName: house.name, senders: [], source: 'house' });
   return [...rows, ...extras];
 }
 
@@ -99,7 +111,7 @@ export function revealChampions(champions: Champion[], games: GameSummary[]): Fi
 
   return [...byGame.values()].map(({ game, senders }) => ({
     id: game.id,
-    game: game.name,
+    gameName: game.name,
     senders,
     source: 'champion'
   }));
