@@ -34,19 +34,19 @@ Worker (SvelteKit)       pages and API
 
 ## Decisions
 
-| Decision                          | Why                                                                               | Instead of                              |
-| --------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
-| SvelteKit                         | Suits a small, touch-heavy app, and a good way to learn Svelte                    | React, plain Svelte with a separate API |
-| Cloudflare Workers                | Runs pages and API together. Cloudflare recommends it over Pages for new projects | Pages, AWS Lambda                       |
-| D1                                | SQL, generous free tier, built into Workers                                       | DynamoDB, S3                            |
-| Cloudflare Access                 | Tells us who each user is, with no login code to write                            | Building our own auth                   |
-| Games in D1                       | Rating games and adding photos should work from a phone                           | JSON file in the repo                   |
-| Separate family and demo copies   | Nothing done to the public demo can reach family data                             | One app with optional login             |
-| Game editing inside Choosy        | Same login and database, less to run                                              | A separate app                          |
-| R2 for images                     | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
-| Server picks cards                | It needs everyone's votes                                                         | Picking on the phone                    |
-| Refresh every few seconds         | Only the finale is timed, and refreshing every second is enough for it            | WebSockets                              |
-| Finale worked out from saved taps | The same saves, picks and times always give the same finale                       | A server process running the countdown  |
+| Decision                           | Why                                                                               | Instead of                              |
+| ---------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
+| SvelteKit                          | Suits a small, touch-heavy app, and a good way to learn Svelte                    | React, plain Svelte with a separate API |
+| Cloudflare Workers                 | Runs pages and API together. Cloudflare recommends it over Pages for new projects | Pages, AWS Lambda                       |
+| D1                                 | SQL, generous free tier, built into Workers                                       | DynamoDB, S3                            |
+| Cloudflare Access                  | Tells us who each user is, with no login code to write                            | Building our own auth                   |
+| Games in D1                        | Rating games and adding photos should work from a phone                           | JSON file in the repo                   |
+| Separate family and demo copies    | Nothing done to the public demo can reach family data                             | One app with optional login             |
+| Game editing inside Choosy         | Same login and database, less to run                                              | A separate app                          |
+| R2 for images                      | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
+| Server picks cards                 | It needs everyone's votes                                                         | Picking on the phone                    |
+| Refresh every few seconds          | Only the finale is timed, and refreshing every second is enough for it            | WebSockets                              |
+| Finale worked out from saved moves | The same moves and times always give the same finale                              | A server process running the countdown  |
 
 ## Code layout
 
@@ -102,8 +102,8 @@ migrations/
 | `guesses`       | session, person, game, guess, chance, time                                       |
 | `champions`     | session, person, game, kind (best, group, long-shot, hill), time                 |
 | `finale_rounds` | session, round, started, knife (who holds it)                                    |
-| `finale_games`  | session, game, source (champion, wildcard, house), trapdoor order                |
-| `finale_taps`   | session, round, person, game, time                                               |
+| `finalists`     | session, game, source (champion, wildcard, house), position                      |
+| `finale_moves`  | session, round, person, game, time                                               |
 | `rejected`      | session, person, game, time                                                      |
 | `played`        | person, game, has played it                                                      |
 
@@ -136,18 +136,18 @@ migrations/
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet. `kind` is which card they picked, or `hill` for a king of the hill winner.
 - **What Champion and king of the hill offered isn't stored.** Deal three more passes the first three in the link. King of the hill runs on the client and saves only the winner, so a reload starts it over.
 - **`finale_rounds` has one row per round started.** Round 1 is the trapdoor. Rounds 2 to 4 are the knife deals. The first click starts a round for everyone.
-- **`finale_games` is saved once, when round 1 starts.** It holds the lineup and the trapdoor order, which is the order games come up in round 1, so late votes can't change a finale that's running. Until then the lineup is computed live. Each game has one row, however many people sent it. Who sent it comes from `champions`.
+- **`finalists` is saved once, when round 1 starts.** It holds the lineup and each game's position, which is the order they come up in round 1, so late votes can't change a finale that's running. Until then the lineup is computed live. Each game has one row, however many people sent it. Who sent it comes from `champions`.
 - **`champions` is frozen once round 1 starts.** Whoever has a row by then is playing, including anyone who said "I'm easy". Anyone later just watches.
-- **`finale_taps` has one row per person per round.** In round 1 it's the game they saved, and it can't change. In a knife round it's their latest pick.
+- **`finale_moves` has one row per person per round.** In round 1 it's the game they saved, and it can't change. In a knife round it's their latest pick.
 - **Finale results aren't stored.** Countdowns, falls, the cut rope and the winner are all worked out from these three tables and the time now.
 - **Rolls aren't stored.** The server sends the top six with their next courses, and the client does the random part. A reload loses the roll. Only **We're playing this** saves a game, as the session's chosen game.
 - **`rejected` is only for re-rolling a finale or king of the hill winner.** Save one row the first time each person does it. Compare it with the chosen game to see what we got wrong. Fit never reads it.
 - **Next courses aren't stored.** They're computed for the winner and each of the top six, from the finale and the fit list.
 
-**Running the finale.** A pure function in `core` takes the lineup, the rounds started, the taps so far and the time now. It replays them and returns what everyone should see.
+**Running the finale.** A pure function in `core` takes the lineup, the rounds started, the moves so far and the time now. It replays them and returns what everyone should see.
 
 - Each phone refreshes about once a second during the finale and shows the result.
-- **The server's clock decides** whether a tap was in time. Save finale times in milliseconds, since `CURRENT_TIMESTAMP` only has whole seconds.
+- **The server's clock decides** whether a move was in time. Save finale times in milliseconds, since `CURRENT_TIMESTAMP` only has whole seconds.
 
 **Starting a round**
 
@@ -163,7 +163,7 @@ migrations/
 
 **Rounds 2 to 4: the knife**
 
-- **The server picks a random knife holder when the round starts** and saves them on the round. A tap from that person is the knife. Every other tap is a rope.
+- **The server picks a random knife holder when the round starts** and saves them on the round. A move by that person is the knife. Every other move is a rope.
 - **The last rope tied on is the one cut** when the knife's game has several.
 - **Your latest pick before time runs out counts.**
 - **Keep the secret on the server.** Until the reveal, a phone only gets its own rope or knife, its own pick, and who has picked. After it, phones get rope counts and the cut, plus whether the cut rope was yours. The knife holder's name is never sent.
@@ -257,7 +257,7 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 - **Core:** fast unit tests and group simulations, with no database or browser.
 - **Adapters:** the same test suite runs against the in-memory and D1 versions of `SessionStore` and `GameCatalog`.
-- **Finale:** test the function with made-up taps and times, including two saves at once and a save that arrives late. For the knife round, cover a miss, a tie after round 4, and a deal where every game would fall. Check that two clicks start one round, and that the page data never names the knife holder.
+- **Finale:** test the function with made-up moves and times, including two saves at once and a save that arrives late. For the knife round, cover a miss, a tie after round 4, and a deal where every game would fall. Check that two clicks start one round, and that the page data never names the knife holder.
 - **App:** a few browser tests for the main flow, using the fake user.
 
 ## Open questions
