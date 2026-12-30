@@ -23,7 +23,7 @@ Phases prototype: [Choosy: road to the finale](https://claude.ai/artifact/5cYTAo
 2. **Scout:** react to games, so the app learns what you like.
 3. **Hunch:** the app guesses your answers, to test what it learned.
 4. **Champion:** send one game to the finale. With one voter, king of the hill replaces this and the finale.
-5. **Finale:** the group watches games drop out, and each person can save one.
+5. **Finale:** games drop through a trapdoor and each person can save one. If several are saved, a secret knife settles it.
 6. **Winner:** play it, or re-roll. If there's time left, it comes with next courses.
 
 **Pick for us** skips from any round straight to a winner.
@@ -37,7 +37,7 @@ Each round has its own background, layout and main action, so it's obvious you'v
 | Scout            | Marigold             | One card under a shelf of games | Nope and Yes                |
 | Hunch            | Purple               | A sealed envelope               | Not for me and I'd play it  |
 | Champion         | Brick red            | Three stacked posters           | Send in the game you picked |
-| Finale           | Ink                  | A trapdoor and a countdown      | Save it                     |
+| Finale           | Ink                  | A trapdoor and a countdown      | Save it, then pick a game   |
 | King of the hill | Sky blue             | Two games on a green hill       | Tap the game to keep        |
 | Winner           | The game's own cover | Full screen                     | We're playing this          |
 
@@ -64,15 +64,36 @@ Each round has its own background, layout and main action, so it's obvious you'v
 ### Finale
 
 - The lineup is everyone's champions plus a wildcard: a strong group match that you haven't seen. It can win often, and that's fine: nobody has seen every game, so finding one the group likes better is the point.
-- **The wildcard goes on the trapdoor first.** Nobody chose it, so someone has to spend a save to keep it.
-- After that, the game with the lowest group fit goes on the trapdoor. Each game gets a short countdown (7 seconds in the prototype).
-- The trapdoor says what the game does to the evening: **Takes the whole evening** or **Leaves room for more**. People should know that before they spend a save.
-- **Each person has one save** for the whole finale. A saved game is safe until every other game left has been saved or dropped.
-- **You can't save a game only you sent.** Someone else has to want it too, so talk them into it. If two or more people sent the same game, any of them can save it.
+- **The house pick joins them:** the best group match that isn't already in the lineup. Nobody sent it, so anyone can save it.
 - **If everyone sends the same game, it wins** and there's no finale. If anyone said I'm easy, the finale still runs.
-- **Let it fall** skips the rest of the countdown.
 - The last game standing wins.
-- **There's no veto.** Champions are picked at different times, so a veto would mean throwing out a game someone already sent. Dislikes count in softer ways: a Nope lowers a game's group fit, which puts it on the trapdoor sooner, and the group can re-roll any winner.
+- **There's no veto.** Champions are picked at different times, so a veto would mean throwing out a game someone already sent. A Nope lowers a game's group fit, which puts it on the trapdoor sooner. The knife only cuts one rope, so a game with more support can survive it. The group can also re-roll any winner.
+
+#### Round one: the trapdoor
+
+- **The wildcard goes on the trapdoor first.** Nobody chose it, so someone has to spend a save to keep it.
+- After that, the game with the lowest group fit goes on the trapdoor. The fall order is on screen from the start.
+- **Each game gets a 7 second countdown.**
+- **A save ends the countdown right away.** Show the safe animation, then move on to the next game. If nobody saves it, the countdown runs out and the game falls.
+- **If nobody can save a game, it falls right away** with a quick drop and no countdown, so nobody waits on something they can't change.
+- The trapdoor says what the game does to the evening: **Takes the whole evening** or **Leaves room for more**. People should know that before they spend a save.
+- **Each person has one save.** A saved game is safe for the rest of the round.
+- **You can't save a game only you sent.** Someone else has to want it too, so talk them into it. If two or more people sent the same game, any of them can save it.
+- **Your save is a rope,** so you can see where it went:
+  - It sits at the bottom of your screen: bright when you have it, an empty outline when it's used.
+  - When you save a game, the rope flies up and ties onto it. It stays there with your name on it, so everyone can see who saved what.
+  - With reduced motion on, nothing flies. The rope just appears on the game.
+
+#### Round two: the knife
+
+If more than one game was saved, all of them hang over the trapdoor at once.
+
+- **Someone taps Deal.** Everyone gets a new rope, but one person secretly gets a knife instead.
+- **Everyone picks a game in secret, at the same time.** There are 10 seconds, and you can switch until time runs out. Once everyone has picked, the reveal comes about a second and a half later.
+- **The rope and knife screens look alike,** and both are one tap on a game, so nobody can spot the knife by watching. Others only see **Choosing** or **Picked** next to your name.
+- **The reveal:** all the ropes show at once, the knife cuts one, then every game with no rope left falls.
+- **Ropes have no names here,** except your own on your own phone. Otherwise the person without one is obviously the knife. The app never says who had it.
+- **If it's still tied, deal again,** up to three deals. The headline says when it's the last one. After that, go to **Contenders**.
 
 ### King of the hill (one voter)
 
@@ -132,6 +153,14 @@ Top to bottom:
 - Pitch, short rules summary, all facts, player range.
 - Who here knows it, and how long it takes to teach.
 - Opening it never counts as a vote.
+
+### Contenders
+
+Where a finale goes if it's still tied after three deals.
+
+- The tied games come first and largest, each with **Play this**.
+- The games that fell are listed below, last to fall first, and can be played too.
+- The first **Play this** decides it for everyone and opens the winner screen.
 
 ### Leaders
 

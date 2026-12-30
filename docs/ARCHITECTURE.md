@@ -46,7 +46,7 @@ Worker (SvelteKit)       pages and API
 | R2 for images                     | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
 | Server picks cards                | It needs everyone's votes                                                         | Picking on the phone                    |
 | Refresh every few seconds         | Only the finale is timed, and refreshing every second is enough for it            | WebSockets                              |
-| Finale worked out from saved taps | Every phone computes the same trapdoor from the start time and the taps           | A server process running the countdown  |
+| Finale worked out from saved taps | The same saves, picks and times always give the same finale                       | A server process running the countdown  |
 
 ## Code layout
 
@@ -94,17 +94,18 @@ migrations/
 
 ### People and sessions
 
-| Table          | Holds                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------ |
-| `people`       | id, name, email                                                                                  |
-| `sessions`     | id, player count, minutes available, who started it, started, finale started, ended, chosen game |
-| `votes`        | id, session, person, game, fact, value, time, undone                                             |
-| `guesses`      | session, person, game, guess, chance, time                                                       |
-| `champions`    | session, person, game, kind (best, group, long-shot, hill), time                                 |
-| `finale_games` | session, game, is wildcard, fall order                                                           |
-| `finale_taps`  | session, person, game, kind (save, let it fall), time                                            |
-| `rejected`     | session, person, game, time                                                                      |
-| `played`       | person, game, has played it                                                                      |
+| Table           | Holds                                                                            |
+| --------------- | -------------------------------------------------------------------------------- |
+| `people`        | id, name, email                                                                  |
+| `sessions`      | id, player count, minutes available, who started it, started, ended, chosen game |
+| `votes`         | id, session, person, game, fact, value, time, undone                             |
+| `guesses`       | session, person, game, guess, chance, time                                       |
+| `champions`     | session, person, game, kind (best, group, long-shot, hill), time                 |
+| `finale_rounds` | session, round, started, knife (who holds it)                                    |
+| `finale_games`  | session, game, source (champion, wildcard, house), trapdoor order                |
+| `finale_taps`   | session, round, person, game, time                                               |
+| `rejected`      | session, person, game, time                                                      |
+| `played`        | person, game, has played it                                                      |
 
 - **Store what people did, not scores.** For example: Mo, Root, meanness, "nicer". Scores are always computed, so we can change the algorithm and replay old sessions.
 - **Undo marks a vote as undone** instead of deleting it.
@@ -134,17 +135,38 @@ migrations/
 - **This is the one place we store a score.** It's a record of what the app believed at the time, which we'd lose once the algorithm changes. Fit never reads it.
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet. `kind` is which card they picked, or `hill` for a king of the hill winner.
 - **What Champion and king of the hill offered isn't stored.** Deal three more passes the first three in the link. King of the hill runs on the client and saves only the winner, so a reload starts it over.
-- **`finale_games` is saved once, when the finale starts.** It holds the lineup and the order games fall in, so late votes can't change a finale that's running. Each game has one row, however many people sent it. Who sent it comes from `champions`, counting only rows from before the finale started.
+- **`finale_rounds` has one row per round started.** Round 1 is the trapdoor. Rounds 2 to 4 are the knife deals. The first click starts a round for everyone.
+- **`finale_games` is saved once, when round 1 starts.** It holds the lineup and the trapdoor order, which is the order games come up in round 1, so late votes can't change a finale that's running. Until then the lineup is computed live. Each game has one row, however many people sent it. Who sent it comes from `champions`.
+- **`champions` is frozen once round 1 starts.** Whoever has a row by then is playing, including anyone who said "I'm easy". Anyone later just watches.
+- **`finale_taps` has one row per person per round.** In round 1 it's the game they saved, and it can't change. In a knife round it's their latest pick.
+- **Finale results aren't stored.** Countdowns, falls, the cut rope and the winner are all worked out from these three tables and the time now.
 - **Rolls aren't stored.** The server sends the top six with their next courses, and the client does the random part. A reload loses the roll. Only **We're playing this** saves a game, as the session's chosen game.
 - **`rejected` is only for re-rolling a finale or king of the hill winner.** Save one row the first time each person does it. Compare it with the chosen game to see what we got wrong. Fit never reads it.
 - **Next courses aren't stored.** They're computed for the winner and each of the top six, from the finale and the fit list.
 
-**Running the finale.** A pure function in `core` takes the lineup, the start time, the taps so far and the time now. It returns what's on the trapdoor, who has a save left and what has fallen.
+**Running the finale.** A pure function in `core` takes the lineup, the rounds started, the taps so far and the time now. It replays them and returns what everyone should see.
 
 - Each phone refreshes about once a second during the finale and shows the result.
-- **The server's clock decides** whether a save was in time.
-- **If two people save the same game at once,** the first one counts and the other keeps their save.
-- A save on a game that only you sent, or on a game that isn't on the trapdoor, is ignored.
+- **The server's clock decides** whether a tap was in time. Save finale times in milliseconds, since `CURRENT_TIMESTAMP` only has whole seconds.
+
+**Starting a round**
+
+- **The first click wins.** There's one row per session and round, so a second click can't add another. That phone just shows the round already running.
+- **Round 1 saves its row and the lineup in one transaction,** so two people opening the trapdoor can't mix two lineups.
+- **The button sends the round it's starting.** Otherwise a slow second tap on Deal could start the next deal.
+- **A knife round only starts if the last round is over and more than one game is left.** The server replays the finale to check. There's no round 5: a tie after round 4 goes to contenders.
+
+**Round 1: the trapdoor**
+
+- **If two people save the same game at once,** the first one counts and the other keeps their save. A unique index on session and game, for round 1 only, enforces this.
+- A save on a game that only you sent, or on a game that isn't on the trapdoor, is refused.
+
+**Rounds 2 to 4: the knife**
+
+- **The server picks a random knife holder when the round starts** and saves them on the round. A tap from that person is the knife. Every other tap is a rope.
+- **The last rope tied on is the one cut** when the knife's game has several.
+- **Your latest pick before time runs out counts.**
+- **Keep the secret on the server.** Until the reveal, a phone only gets its own rope or knife, its own pick, and who has picked. After it, phones get rope counts and the cut, plus whether the cut rope was yours. The knife holder's name is never sent.
 
 ## Getting games in
 
@@ -173,7 +195,7 @@ migrations/
 - Opening the app joins the open session.
 - "We're playing this" ends the session and records the game.
 - A session with one voter after Hunch goes to king of the hill. Otherwise it goes to Champion.
-- Someone starts the finale by hand. That time is saved on the session.
+- Someone starts the finale by hand. That time is saved with round 1.
 - After about 12 hours without a vote, the app offers to start a new one.
 
 ## Algorithm
@@ -235,11 +257,10 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 - **Core:** fast unit tests and group simulations, with no database or browser.
 - **Adapters:** the same test suite runs against the in-memory and D1 versions of `SessionStore` and `GameCatalog`.
-- **Finale:** test the function with made-up taps and times, including two saves at once and a save that arrives late.
+- **Finale:** test the function with made-up taps and times, including two saves at once and a save that arrives late. For the knife round, cover a miss, a tie after round 4, and a deal where every game would fall. Check that two clicks start one round, and that the page data never names the knife holder.
 - **App:** a few browser tests for the main flow, using the fake user.
 
 ## Open questions
 
 - **When does a session end?** "We're playing this" ends it now, but next courses mean the group may come back after the first game.
-- **Who can tap "Let it fall"?** If anyone can, one person can drop a game before someone else saves it. Leaning toward dropping early only when everyone with a save has tapped it.
 - **What if someone joins late,** after the session has gone to king of the hill, or after the finale has started?

@@ -21,6 +21,7 @@ Build a demo version of choosy with session access
 - But what if I really want to look at one of the other games, have I forgotten somehow?
   - Idea after choosing we show you the winner page again with a link to contenders?
   - And then contenders page has play this instead?
+-  Tying during face off - just go to contenders page
 
 https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
 

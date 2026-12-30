@@ -231,23 +231,50 @@ Deal three different games, leaving out any you said Nope to:
 
 ## Finale
 
-**Lineup:** everyone's champions, plus the wildcard. The wildcard is the highest group fit among games that nobody sent and you haven't seen.
+**Lineup:** everyone's champions, plus two extras that nobody sent:
+
+- **The wildcard** is the highest group fit among games that nobody sent and you haven't seen.
+- **The house pick** is the highest group fit among all the games left, seen or not. It's never a champion or the wildcard.
 
 **When people send the same game:**
 
 - It's one entry in the lineup, under all their names, so the finale runs with fewer games.
 - If everyone sends the same game, it wins and there's no finale. If anyone said I'm easy, the finale still runs, because they have a save to spend.
 
-**Who goes on the trapdoor:**
+### Round one: the trapdoor
+
+Games go on the trapdoor one at a time:
 
 1. The wildcard goes first.
-2. After that, the lowest group fit among games that aren't safe.
-3. A saved game is safe. When every game left is safe, they all stop being safe.
-4. The last game standing wins.
+2. After that, the lowest group fit among games that haven't been up yet.
+3. A saved game stays up for the rest of the round. A game nobody saves falls.
+4. If one game is left, it wins. If every game left has been saved, go to round two.
 
-Each person has one save and can't use it on a game that only they sent. If two or more people sent it, any of them can save it, because someone else already wants it. The finale always ends, because saves run out.
+**The fall order is shown** from the start, so people can see what comes up next before they spend a save.
 
-**The wildcard wins a lot, on purpose.** In simulations it won about half the time, and usually won once someone saved it. It has the strongest fit of the games people haven't seen, so that's the algorithm doing its job.
+**Saves:**
+
+- Each person has one save and can't use it on a game that only they sent. If two or more people sent it, any of them can save it, because someone else already wants it.
+- **If nobody can save a game, it falls right away,** with no countdown. That happens when everyone's save is used, or when the only people with a save left can't use it on that game.
+
+### Round two: the knife
+
+This settles it when more than one game was saved. Fit plays no part.
+
+1. **Deal:** everyone gets a new rope, except one random person who secretly gets a knife. The holder is drawn fresh each deal, so the same person can get it twice.
+2. **Pick:** everyone secretly picks one game at the same time. Your own champion is allowed, because someone else already saved it.
+3. **Cut:** the knife cuts one rope from its game. If that game has several, it cuts the last one tied on. If it has none, nothing is cut.
+4. **Fall:** every game with no rope left falls.
+5. If one game is left, it wins. If not, deal again.
+
+**After three deals,** if it's still tied, the group picks from the contenders page.
+
+- **Not picking wastes your rope or knife.**
+- **If every game would fall, none do.** The deal still counts. This is mostly for two voters, where one rope faces one knife.
+- **With four voters, the first deal leaves at most two games.** Three ropes minus one cut can only hold two.
+- **How often it ties:** in 2,000 simulated finales with four voters, about 9% were still tied after three deals. The simulated tastes were made up, so treat that as a rough guess.
+
+**The wildcard can win often, on purpose.** It has the strongest fit of the games people haven't seen, so that's the algorithm doing its job. Simulate how often with these rules and real preferences.
 
 ## King of the hill
 
