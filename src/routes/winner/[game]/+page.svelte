@@ -5,9 +5,22 @@
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
-  const source = $derived(data.winner.kind === 'solo' ? 'King of the hill' : 'Dunno');
-  // picks[0] is the winner, then the recommendations in order.
-  const game = $derived(data.picks[0].game);
+  const source = $derived.by(() => {
+    switch (data.winner.kind) {
+      case 'solo':
+        return 'King of the hill';
+      case 'group':
+        return 'Last game standing';
+      case 'recommended':
+        return 'Picked for you';
+      default: {
+        const unhandled: never = data.winner.kind;
+        throw new Error(`Unknown winner kind: ${unhandled}`);
+      }
+    }
+  });
+
+  const game = $derived(data.winner.game);
 
   // The bar is the whole evening. Each segment is its game's share of it.
   const evening = $derived(data.session.minutes);
@@ -20,6 +33,7 @@
     }))
   );
   const recommended = $derived(
+    // The winner is at position 0, remove it
     data.picks.slice(1).map((pick, i) => ({
       game: pick.game,
       bg: hues[i % hues.length],
