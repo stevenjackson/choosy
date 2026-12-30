@@ -15,7 +15,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 // phase says which screen everyone is on. Each phase has its own component.
 // waiting carries the lineup too, so an impatient phone can skip ahead to it.
-export const load: PageServerLoad = async ({ locals, depends }) => {
+export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) => {
   // The page re-runs this load when it polls, so every phone follows the shared state.
   depends('finale:state');
 
@@ -39,10 +39,14 @@ export const load: PageServerLoad = async ({ locals, depends }) => {
       .join(' + ');
   };
 
+  const savedBy = (personId: string) =>
+    personId === locals.personId ? 'You' : (names.get(personId) ?? 'Someone');
+
   // Live until the finale starts, then fixed.
   const finaleRows = finale
     ? finalistRows(finale.finalists, champions, games)
     : lineup({ session, games, votes }, champions);
+
   const rows = finaleRows.map((row) => ({
     id: row.id,
     game: row.gameName,
@@ -53,8 +57,10 @@ export const load: PageServerLoad = async ({ locals, depends }) => {
   const waiting = voters(votes, names).filter((voter) => !chosen.has(voter.id));
 
   if (!finale) {
-    const phase = waiting.length > 0 ? ('waiting' as const) : ('lineup' as const);
-    return { phase, setup: session, champions: rows, waiting };
+    if (waiting.length > 0) {
+      return { phase: 'waiting' as const, setup: session, champions: rows, waiting };
+    }
+    return { phase: 'lineup' as const, setup: session, champions: rows, waiting };
   }
 
   const { stage, saved, fallen } = replayRoundOne({
@@ -71,8 +77,14 @@ export const load: PageServerLoad = async ({ locals, depends }) => {
     redirect(303, `/winner/${standing[0].game}?kind=group`);
   }
 
-  const savedBy = (person: string) =>
-    person === locals.personId ? 'You' : (names.get(person) ?? 'Someone');
+  // Round 1 is over with more than one game standing: everyone sees the saved games before round 2.
+  if (stage.kind === 'over') {
+    const remaining = rows.filter((row) => !fallen.includes(row.id));
+    return {
+      phase: 'intermission' as const,
+      remaining
+    };
+  }
 
   return {
     phase: 'trapdoor' as const,
@@ -131,6 +143,11 @@ export const actions: Actions = {
     redirect(303, '/finale');
   },
 
+  // Stub: round 2 isn't built yet, so Deal only reloads the page for now.
+  deal: async () => {
+    redirect(303, '/finale');
+  },
+
   // Saves the game on the trapdoor. Replays round 1 first, so only the game that's up now can be saved, by someone allowed to.
   // A refused save does nothing: the page reloads and shows what really happened.
   save: async ({ request, locals }) => {
@@ -163,3 +180,6 @@ export const actions: Actions = {
     redirect(303, '/finale');
   }
 };
+
+// Each phase's data as its own shape, so the page can narrow on phase.
+export type FinaleData = Awaited<ReturnType<typeof load>>;

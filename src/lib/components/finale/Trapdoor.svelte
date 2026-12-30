@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import Cover from '#lib/components/Cover.svelte';
+  import GameCard from '#lib/components/finale/GameCard.svelte';
   import { COUNTDOWN_MS } from '#lib/core/finale/round-one';
 
   // One game in the finale. holder is who sent it, reading "Yours" for the viewer's own champion.
@@ -94,10 +94,8 @@
   <div class="stage">
     {#if current}
       {#key current.id}
-        <div class={['card', stage.kind]}>
-          <Cover name={current.game} />
-          <span class="card-name">{current.game}</span>
-          <span class="card-holder">{current.holder}</span>
+        <div class={['slot', stage.kind]}>
+          <GameCard game={current.game} holder={current.holder} />
           {#if stage.kind === 'saved'}
             <span class="band"><span class="rope">{stage.by}</span></span>
           {/if}
@@ -253,40 +251,16 @@
     padding-bottom: 14px;
     overflow: hidden;
   }
-  .card {
+  .slot {
     position: relative;
     width: 280px;
     height: 280px;
-    border-radius: 14px;
-    overflow: hidden;
   }
-  .card-name {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    right: 14px;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    overflow: hidden;
-    font-size: 1.75rem;
-    font-weight: 900;
-    line-height: 1.05;
-  }
-  .card-holder {
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 9px;
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-  .card.saved {
+  .slot.saved {
     transform: translateY(-20px);
     transition: transform 300ms ease-out;
   }
-  .card.fell {
+  .slot.fell {
     animation: fall 650ms cubic-bezier(0.6, 0, 0.9, 0.4) 120ms forwards;
   }
   .band {
@@ -398,7 +372,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card.saved,
+    .slot.saved,
     .door,
     .save,
     .bar {
@@ -407,7 +381,7 @@
     .band {
       animation: none;
     }
-    .card.fell {
+    .slot.fell {
       animation: none;
       visibility: hidden;
     }
