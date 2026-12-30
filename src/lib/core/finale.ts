@@ -76,6 +76,12 @@ export function trapdoorOrder(rows: FinaleRow[], input: GroupInput): FinaleRow[]
   return [...wildcardRows, ...lowestFirst];
 }
 
+// The finalists in trapdoor order, ready to save when round 1 starts. Fit counts the champions as yes votes, the same as lineup.
+export function finalists(input: GroupInput, champions: Champion[]): FinaleRow[] {
+  const counted = { ...input, votes: [...input.votes, ...championVotes(champions, input.votes)] };
+  return trapdoorOrder(lineup(input, champions), counted);
+}
+
 // One row per game that was sent, in the order the games were first sent. "I'm easy" people have no row.
 // A game that has left the catalog has no row.
 export function revealChampions(champions: Champion[], games: GameSummary[]): FinaleRow[] {

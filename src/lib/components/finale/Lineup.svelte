@@ -38,7 +38,9 @@
     <p><strong>Don't open the trapdoor until everyone is ready.</strong></p>
   </aside>
 
-  <button type="button" class="trapdoor">Open the trapdoor</button>
+  <form method="POST" action="?/start" class="start">
+    <button type="submit" class="trapdoor">Open the trapdoor</button>
+  </form>
 </main>
 
 <style>
@@ -146,10 +148,13 @@
     line-height: 1.4;
   }
 
+  .start {
+    margin-top: auto;
+  }
+
   .trapdoor {
     width: 100%;
     min-height: 64px;
-    margin-top: auto;
     border: 0;
     border-radius: 999px;
     background: #f5c451;

@@ -11,6 +11,7 @@ import type { SessionStore } from '#lib/ports/sessions';
 import type { VoteStore } from '#lib/ports/votes';
 import { accessIdentity } from '#lib/adapters/access/identity';
 import { d1ChampionStore } from '#lib/adapters/d1/champions';
+import { d1FinaleStore } from '#lib/adapters/d1/finale';
 import { aliasIdentity } from '#lib/adapters/alias/identity';
 import { d1GameCatalog } from '#lib/adapters/d1/games';
 import { d1GuessStore } from '#lib/adapters/d1/guesses';
@@ -29,6 +30,8 @@ export const voteStore = (): VoteStore => d1VoteStore(env.DB);
 export const guessStore = (): GuessStore => d1GuessStore(env.DB);
 
 export const championStore = (): ChampionStore => d1ChampionStore(env.DB);
+
+export const finaleStore = () => d1FinaleStore(env.DB);
 
 // Pick identity adapter based on env
 export const selectIdentity = (): Identity =>
