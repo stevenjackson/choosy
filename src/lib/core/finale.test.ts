@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { groupFit } from './matches';
-import { championVotes, housePick, lineup, revealChampions, wildcard } from './finale';
+import {
+  championVotes,
+  housePick,
+  lineup,
+  revealChampions,
+  trapdoorOrder,
+  wildcard,
+  type FinaleRow
+} from './finale';
 import type { Champion } from './champion';
 import type { Vote } from './votes';
 
@@ -200,6 +208,49 @@ describe('revealChampions', () => {
 
   it("has no row for an I'm easy person or a game that left the catalog", () => {
     expect(revealChampions([champion('p1', null), champion('p2', 999)], library)).toEqual([]);
+  });
+});
+
+describe('trapdoorOrder', () => {
+  const rowFor = (shown: GameSummary, source: FinaleRow['source']): FinaleRow => ({
+    id: shown.id,
+    game: shown.name,
+    senders: [],
+    source
+  });
+
+  it('puts the wildcard first, even when it has the best group fit', () => {
+    const value = input([vote(season1)]);
+    const ranked = groupFit(value).map(({ game: shown }) => shown);
+    const best = ranked[0];
+    const worst = ranked[ranked.length - 1];
+    const rows = [rowFor(worst, 'champion'), rowFor(best, 'wildcard')];
+
+    expect(trapdoorOrder(rows, value)[0]).toEqual(rowFor(best, 'wildcard'));
+  });
+
+  it('puts the rest lowest group fit first', () => {
+    const value = input([vote(season1)]);
+    const lowestFirst = groupFit(value)
+      .map(({ game: shown }) => shown)
+      .reverse();
+    const rows = [...lowestFirst].reverse().map((shown) => rowFor(shown, 'champion'));
+
+    expect(trapdoorOrder(rows, value).map((row) => row.id)).toEqual(
+      lowestFirst.map((shown) => shown.id)
+    );
+  });
+
+  it('still orders by lowest group fit when there is no wildcard', () => {
+    const value = input([vote(season1)]);
+    const lowestFirst = groupFit(value)
+      .map(({ game: shown }) => shown)
+      .reverse();
+    const rows = [...lowestFirst].reverse().map((shown) => rowFor(shown, 'house'));
+
+    expect(trapdoorOrder(rows, value).map((row) => row.id)).toEqual(
+      lowestFirst.map((shown) => shown.id)
+    );
   });
 });
 

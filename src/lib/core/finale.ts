@@ -67,6 +67,15 @@ export function lineup(input: GroupInput, champions: Champion[]): FinaleRow[] {
   return [...rows, ...extras];
 }
 
+// The order games come up in round 1: the wildcard, then lowest group fit first.
+export function trapdoorOrder(rows: FinaleRow[], input: GroupInput): FinaleRow[] {
+  const fit = new Map(groupFit(input).map(({ game, score }) => [game.id, score]));
+  const wildcardRows = rows.filter((row) => row.source === 'wildcard');
+  const rest = rows.filter((row) => row.source !== 'wildcard');
+  const lowestFirst = [...rest].sort((a, b) => fit.get(a.id)! - fit.get(b.id)!);
+  return [...wildcardRows, ...lowestFirst];
+}
+
 // One row per game that was sent, in the order the games were first sent. "I'm easy" people have no row.
 // A game that has left the catalog has no row.
 export function revealChampions(champions: Champion[], games: GameSummary[]): FinaleRow[] {
