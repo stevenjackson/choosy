@@ -10,5 +10,5 @@ export const load: PageServerLoad = async () => {
 
   const games = await gameCatalog().listGames();
   const votes = await voteStore().forSession(session.id);
-  return { leaders: rankLeaders(votes, games) };
+  return { setup: session, leaders: rankLeaders(votes, games) };
 };

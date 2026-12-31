@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
@@ -10,6 +11,13 @@
 </svelte:head>
 
 <main class="screen">
+  <div class="top">
+    <span class="badge">
+      {data.setup.players} players, {timeLabel(data.setup.minutes)}
+    </span>
+    <a class="again" href={resolve('/new')}>New session</a>
+  </div>
+
   <h1>Leaders</h1>
 
   {#if data.leaders.length > 0}
@@ -25,7 +33,6 @@
     <p class="empty">Nobody has said yes to a game yet.</p>
   {/if}
 
-  <a class="again" href={resolve('/new')}>New session</a>
 </main>
 
 <style>
@@ -71,15 +78,26 @@
     font-size: 1rem;
   }
 
-  .again {
-    align-self: center;
-    min-height: 56px;
+  .top {
     display: flex;
     align-items: center;
-    padding: 0 1.5rem;
+    justify-content: space-between;
+    margin: -0.5rem 0 -0.75rem;
+  }
+  .badge {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .again {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    border: 2px solid currentColor;
     border-radius: 999px;
-    background: #1d1a2b;
-    color: #ffffff;
+    color: inherit;
+    font-size: 0.9375rem;
     font-weight: 700;
     text-decoration: none;
   }
