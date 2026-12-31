@@ -4,9 +4,7 @@ import type { FinaleStore } from '#lib/ports/finale';
 // Round 1 and its lineup are saved in one D1 batch, which runs as a single transaction.
 // The games insert only runs while round 1 doesn't exist, so a second click saves nothing.
 // The round insert's changes count says whether this call started it.
-export const d1FinaleStore = (
-  db: D1Database
-): Pick<FinaleStore, 'start' | 'recordMove' | 'forSession'> => ({
+export const d1FinaleStore = (db: D1Database): FinaleStore => ({
   async start(session, finalists: Finalist[], started) {
     const insertGame = db.prepare(
       `INSERT INTO finalists (session, game, source, position)
@@ -26,6 +24,18 @@ export const d1FinaleStore = (
 
     const results = await db.batch([...games, round]);
     return results[results.length - 1].meta.changes === 1;
+  },
+
+  // The first click wins: a second one adds nothing, so its knife holder is never used.
+  async startRound(session, round, knife, started) {
+    const { meta } = await db
+      .prepare(
+        `INSERT INTO finale_rounds (session, round, started, knife) VALUES (?, ?, ?, ?)
+         ON CONFLICT (session, round) DO NOTHING`
+      )
+      .bind(session, round, started, knife)
+      .run();
+    return meta.changes === 1;
   },
 
   // One move per person per round. In a knife round a new pick replaces the old one, unless the old one is later.
