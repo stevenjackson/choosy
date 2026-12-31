@@ -17,37 +17,39 @@ describe('parseSetup', () => {
     expect(parseSetup({ players: '6', time: '120' })).toEqual({
       players: 6,
       minutes: 120,
-      party: false,
-      noDice: false,
-      shortSetup: false
+      filters: []
     });
     expect(parseSetup({ players: '1', time: '240' })).toMatchObject({ players: 1, minutes: 240 });
   });
 
   it('falls back to the default for missing or invalid values', () => {
-    expect(parseSetup({})).toEqual({
-      players: 4,
-      minutes: 60,
-      party: false,
-      noDice: false,
-      shortSetup: false
-    });
+    expect(parseSetup({})).toEqual({ players: 4, minutes: 60, filters: [] });
     expect(parseSetup({ players: '0', time: '61' })).toMatchObject({ players: 4, minutes: 60 });
     expect(parseSetup({ players: '9', time: 'soon' })).toMatchObject({ players: 4, minutes: 60 });
     expect(parseSetup({ players: '3.5' })).toMatchObject({ players: 4, minutes: 60 });
   });
 
-  it('turns a filter on only when its value is 1', () => {
-    expect(parseSetup({ party: '1', noDice: '1', shortSetup: '1' })).toMatchObject({
-      party: true,
-      noDice: true,
-      shortSetup: true
-    });
-    expect(parseSetup({ party: 'yes', noDice: '0' })).toMatchObject({
-      party: false,
-      noDice: false,
-      shortSetup: false
-    });
+  it('reads a comma list of known filters and drops unknown names', () => {
+    expect(parseSetup({ filters: 'party,noDice' }).filters).toEqual(['party', 'noDice']);
+    expect(parseSetup({ filters: 'noDice,bogus,party,party' }).filters).toEqual([
+      'party',
+      'noDice'
+    ]);
+    expect(parseSetup({ filters: 'bogus' }).filters).toEqual([]);
+  });
+});
+
+describe('filters', () => {
+  const setup = { players: 4, minutes: 60, filters: ['noDice' as const] };
+
+  it('drops a game tagged the wrong way for a filter that is on', () => {
+    expect(fitsSetup(game({ tags: { dice: 'yes' } }), setup)).toBe(false);
+    expect(fitsSetup(game({ tags: { dice: 'no' } }), setup)).toBe(true);
+  });
+
+  it('keeps a game with no tag yet, and ignores filters that are off', () => {
+    expect(fitsSetup(game({}), setup)).toBe(true);
+    expect(fitsSetup(game({ tags: { dice: 'yes' } }), { ...setup, filters: [] })).toBe(true);
   });
 });
 

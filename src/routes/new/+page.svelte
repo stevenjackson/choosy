@@ -2,8 +2,16 @@
   import { untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { PLAYER_MAX, PLAYER_MIN, type Setup } from '#lib/core/setup';
-  import { TIME_OPTIONS } from '#lib/core/setup';
+  import {
+    FILTERS,
+    hasFilter,
+    PLAYER_MAX,
+    PLAYER_MIN,
+    TIME_OPTIONS,
+    withFilter,
+    type FilterName,
+    type Setup
+  } from '#lib/core/setup';
   import Shelf from '#lib/components/Shelf.svelte';
   import Stepper from '#lib/components/Stepper.svelte';
   import TimeSlider from '#lib/components/TimeSlider.svelte';
@@ -16,25 +24,22 @@
   const openedWith = untrack(() => data.sessionId);
 
   // The setup lives in the query string, so each control links to the page with its own value changed.
-  // Filters are only written when on, so the default setup keeps a plain URL.
-  const FILTERS = [
-    { key: 'party', label: 'Party game' },
-    { key: 'noDice', label: 'No dice' },
-    { key: 'shortSetup', label: 'Short setup' }
-  ] as const;
+  // Filters are only written when some are on, so the default setup keeps a plain URL.
+  const FILTER_NAMES = Object.keys(FILTERS) as FilterName[];
 
   const setupHref = (setup: Setup) => {
     const params = new URLSearchParams({
       players: String(setup.players),
       time: String(setup.minutes)
     });
-    for (const { key } of FILTERS) if (setup[key]) params.set(key, '1');
+    const on = FILTER_NAMES.filter((name) => hasFilter(setup, name));
+    if (on.length > 0) params.set('filters', on.join(','));
     return resolve(`/new?${params}`);
   };
 
-  // A checkbox change reloads the page with that one filter flipped.
-  const toggleFilter = (key: (typeof FILTERS)[number]['key'], on: boolean) =>
-    goto(setupHref({ ...data.setup, [key]: on }));
+  // A switch change reloads the page with that one filter flipped.
+  const toggleFilter = (name: FilterName, on: boolean) =>
+    goto(setupHref({ ...data.setup, filters: withFilter(data.setup, name, on) }));
 
   // Back can restore this page from memory with an old openedWith. Going back to change the setup should start over, so reload.
   function reloadIfRestored(event: PageTransitionEvent) {
@@ -69,16 +74,16 @@
 
     <details class="advanced">
       <summary>Advanced</summary>
-      {#each FILTERS as { key, label } (key)}
+      {#each FILTER_NAMES as name (name)}
         <button
           type="button"
           class="row filter"
           role="switch"
-          aria-checked={data.setup[key] ?? false}
-          onclick={() => toggleFilter(key, !(data.setup[key] ?? false))}
+          aria-checked={hasFilter(data.setup, name)}
+          onclick={() => toggleFilter(name, !hasFilter(data.setup, name))}
         >
-          <span class="label">{label}</span>
-          <span class="switch {data.setup[key] ? 'on' : ''}" aria-hidden="true">
+          <span class="label">{FILTERS[name].label}</span>
+          <span class="switch {hasFilter(data.setup, name) ? 'on' : ''}" aria-hidden="true">
             <span class="knob"></span>
           </span>
         </button>

@@ -13,6 +13,9 @@ export type GameSummary = {
   pitch?: string;
   recommendedMinPlayers?: number;
   complexity?: number;
+  // Our own trait values as text, by trait name, e.g. { dice: 'yes' }. A trait with no value is absent.
+  // Temporary: the plan is to mark every trait as a normal field, rather than keeping this map beside the imported values.
+  tags?: Record<string, string>;
 };
 
 // A vote with the game it was cast on, looked up. game is undefined when that game has left the catalog.

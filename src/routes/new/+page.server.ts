@@ -9,9 +9,7 @@ export const load: PageServerLoad = async ({ url, locals }) => {
   const setup = parseSetup({
     players: url.searchParams.get('players'),
     time: url.searchParams.get('time'),
-    party: url.searchParams.get('party'),
-    noDice: url.searchParams.get('noDice'),
-    shortSetup: url.searchParams.get('shortSetup')
+    filters: url.searchParams.get('filters')
   });
   const games = await gameCatalog().listGames();
   const shelf = pickShelf(games).map((game) => ({
@@ -30,9 +28,7 @@ export const actions: Actions = {
     const setup = parseSetup({
       players: url.searchParams.get('players'),
       time: url.searchParams.get('time'),
-      party: url.searchParams.get('party'),
-      noDice: url.searchParams.get('noDice'),
-      shortSetup: url.searchParams.get('shortSetup')
+      filters: url.searchParams.get('filters')
     });
     const openedWith = (await request.formData()).get('openedWith');
     await sessionStore().start(
