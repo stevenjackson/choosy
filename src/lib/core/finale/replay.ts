@@ -6,25 +6,22 @@ import { replayRoundOne, type RoundOne } from './round-one';
 // The trapdoor, then up to three knife rounds.
 export const MAX_ROUNDS = 4;
 
-// What the group does next.
-export type FinaleNext =
-  // The latest round is still running.
-  | { kind: 'wait' }
-  // More than one game is left. round is the one to start.
-  | { kind: 'next-round'; round: number }
+// Where the finale is now. A round that's running carries its own replay.
+export type FinaleStep =
+  | { kind: 'trapdoor'; round: RoundOne }
+  | { kind: 'knife'; round: KnifeRound }
+  // The latest round is over with more than one game left. number is the round to start.
+  | { kind: 'next-round'; number: number }
   | { kind: 'winner'; game: number }
   // Still tied after the last round, so the group picks.
   | { kind: 'contenders' };
 
 export type FinaleReplay = {
-  roundOne: RoundOne;
-  // The latest knife round. Null until round 2 starts.
-  knifeRound: KnifeRound | null;
+  step: FinaleStep;
   // The games still in play, in position order, and the ones that fell, first to fall first.
   // A knife round changes these as soon as its reveal starts.
   standing: number[];
   fallen: number[];
-  next: FinaleNext;
 };
 
 // Replays every round started so far, up to now. Each knife round is played with the games the round before left standing.
@@ -46,15 +43,17 @@ export function replayFinale(finale: Finale, champions: Champion[], now: number)
     fallen.push(...latest.result.fallen);
   }
 
-  const { stage } = latest ?? roundOne;
-  const next: FinaleNext =
-    stage.kind === 'over' ? nextAfter(finale.rounds.length, standing) : { kind: 'wait' };
-  return { roundOne, knifeRound: latest, standing, fallen, next };
+  const running: FinaleStep = latest
+    ? { kind: 'knife', round: latest }
+    : { kind: 'trapdoor', round: roundOne };
+  const over = running.round.stage.kind === 'over';
+  const step = over ? stepAfter(finale.rounds.length, standing) : running;
+  return { step, standing, fallen };
 }
 
 // What comes after a round that's over.
-function nextAfter(round: number, standing: number[]): FinaleNext {
+function stepAfter(round: number, standing: number[]): FinaleStep {
   if (standing.length === 1) return { kind: 'winner', game: standing[0] };
-  if (round < MAX_ROUNDS) return { kind: 'next-round', round: round + 1 };
+  if (round < MAX_ROUNDS) return { kind: 'next-round', number: round + 1 };
   return { kind: 'contenders' };
 }

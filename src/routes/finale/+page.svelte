@@ -11,6 +11,7 @@
   type Lobby = Extract<FinaleData, { phase: 'waiting' | 'lineup' }>;
   type Running = Extract<FinaleData, { phase: 'trapdoor' }>;
   type Done = Extract<FinaleData, { phase: 'intermission' }>;
+  type Knife = Extract<FinaleData, { phase: 'knife' }>;
 
   // Which screen this phone shows, and how often it re-checks the server. Each kind carries only what its screen needs.
   type Phase = (
@@ -24,7 +25,8 @@
         fallen: Running['fallen'];
         yourSave: Running['yourSave'];
       }
-    | { kind: 'intermission'; remaining: Done['remaining'] }
+    | { kind: 'intermission'; remaining: Done['remaining']; nextRound: Done['nextRound'] }
+    | { kind: 'knife'; knife: Knife }
   ) & { pollRate: number };
 
   // Maps the server's phase to this phone's screen. leftBehind is this phone's own skip of the waiting screen.
@@ -49,7 +51,13 @@
         pollRate: 500
       };
     }
-    return { kind: 'intermission', remaining: data.remaining, pollRate: 500 };
+    if (data.phase === 'knife') return { kind: 'knife', knife: data, pollRate: 500 };
+    return {
+      kind: 'intermission',
+      remaining: data.remaining,
+      nextRound: data.nextRound,
+      pollRate: 500
+    };
   }
 
   const { data }: PageProps = $props();
@@ -84,5 +92,8 @@
     pollMs={phase.pollRate}
   />
 {:else if phase.kind === 'intermission'}
-  <Intermission remaining={phase.remaining} />
+  <Intermission remaining={phase.remaining} nextRound={phase.nextRound} />
+{:else if phase.kind === 'knife'}
+  <!-- Placeholder: the knife round has no screen yet, so this shows what the phone was sent. -->
+  <pre>{JSON.stringify(phase.knife, null, 2)}</pre>
 {/if}

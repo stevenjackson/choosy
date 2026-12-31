@@ -5,7 +5,7 @@
   // The games still standing after the last round, shown as the same cards as the trapdoor.
   export type IntermissionGame = { id: number; game: string; holder: string };
 
-  const { remaining }: { remaining: IntermissionGame[] } = $props();
+  const { remaining, nextRound }: { remaining: IntermissionGame[]; nextRound: number } = $props();
 
   const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
   const count = $derived(words[remaining.length] ?? String(remaining.length));
@@ -50,6 +50,7 @@
       };
     })}
   >
+    <input type="hidden" name="round" value={nextRound} />
     <button type="submit" class={['deal', { dealing }]} disabled={dealing}>
       <span class="label">Deal</span>
       <span class="note">Everyone Ready?</span>

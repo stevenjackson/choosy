@@ -1,7 +1,16 @@
 import { redirect } from '@sveltejs/kit';
-import { finalistRows, finalists, lineup, waitingVoters, type FinaleRow } from '#lib/core/finale';
+import type { Champion } from '#lib/core/champion';
+import {
+  finalistRows,
+  finalists,
+  lineup,
+  waitingVoters,
+  type Finale,
+  type FinaleRow
+} from '#lib/core/finale';
 import type { TrapdoorStage } from '#lib/components/finale/Trapdoor.svelte';
-import { replayFinale } from '#lib/core/finale/replay';
+import type { KnifeRound } from '#lib/core/finale/knife-round';
+import { MAX_ROUNDS, replayFinale } from '#lib/core/finale/replay';
 import type { RoundOne, RoundOneStage } from '#lib/core/finale/round-one';
 import type { Voter } from '#lib/core/voters';
 import type { CurrentSession } from '#lib/ports/sessions';
@@ -57,17 +66,23 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
 
   if (!finale) return lobbyPhase(session, rows, waiting);
 
-  const replay = replayFinale(finale, champions, Date.now());
-  if (replay.next.kind === 'winner') redirect(303, `/winner/${replay.next.game}?kind=group`);
-
-  // The latest round is over with more than one game standing: everyone sees what's left before the next round.
-  if (replay.next.kind !== 'wait') return intermissionPhase(rows, replay.fallen);
-
-  return roundOne({ session, rows, viewer: locals.personId, view }, replay.roundOne);
+  const { step, standing, fallen } = replayFinale(finale, champions, Date.now());
+  switch (step.kind) {
+    case 'trapdoor':
+      return roundOne({ session, rows, viewer: locals.personId, view }, step.round);
+    case 'knife':
+      return knifePhase(
+        { rows, viewer: locals.personId, view, finale, champions, standing },
+        step.round
+      );
+    case 'next-round':
+      return intermissionPhase(rows, fallen, step.number);
+    case 'winner':
+      return redirect(303, `/winner/${step.game}?kind=group`);
+    case 'contenders':
+      return redirect(303, `/contenders`);
+  }
 };
-
-// Display only: who the row reads as. The viewer shows as "Yours", e.g. "Yours + Jun".
-
 
 // The names as one viewer sees them: "Yours" and "You" for their own, otherwise the person's name.
 function asViewer(viewer: string, names: Map<string, string>) {
@@ -109,6 +124,55 @@ function roundOne(
   };
 }
 
+// A knife round is running, as this viewer sees it. Everything here goes to the phone, so it never says who has the
+// knife, or whose rope is whose. A viewer only learns about their own.
+function knifePhase(
+  input: {
+    rows: { id: number; game: string; holder: string }[];
+    viewer: string;
+    view: ReturnType<typeof asViewer>;
+    finale: Finale;
+    champions: Champion[];
+    standing: number[];
+  },
+  { stage, result }: KnifeRound
+) {
+  const { rows, viewer, view, finale, champions, standing } = input;
+  const { knife, moves } = finale.rounds[finale.rounds.length - 1];
+  const playing = champions.some(({ person }) => person === viewer);
+
+  // The games this round started with: the ones falling in the reveal are still on screen.
+  const games = [...standing, ...(result?.fallen ?? [])];
+
+  return {
+    phase: 'knife' as const,
+    games: rows.filter(({ id }) => games.includes(id)),
+    lastRound: finale.rounds.length === MAX_ROUNDS,
+    msLeft: stage.kind === 'over' ? 0 : stage.msLeft,
+    // Null for someone who's only watching.
+    youHold: playing ? (viewer === knife ? ('knife' as const) : ('rope' as const)) : null,
+    yourPick: moves.find(({ person }) => person === viewer)?.game ?? null,
+    // Everyone playing, and whether they've picked. Empty once the reveal starts.
+    players:
+      stage.kind === 'picking'
+        ? champions.map(({ person }) => ({
+            name: view.savedBy(person),
+            picked: stage.picked.includes(person)
+          }))
+        : [],
+    // Null until the reveal. ropes counts the ropes on each game before the cut.
+    reveal: result && {
+      ropes: games.map((game) => ({
+        game,
+        count: result.ropes.filter((rope) => rope.game === game).length
+      })),
+      cut: result.cut?.game ?? null,
+      yourRopeCut: result.cut?.person === viewer,
+      fallen: result.fallen
+    }
+  };
+}
+
 // Before the finale starts: waiting while anyone hasn't picked a champion yet, otherwise the lineup.
 function lobbyPhase(
   session: CurrentSession,
@@ -122,9 +186,15 @@ function lobbyPhase(
 }
 
 // The latest round is over with more than one game standing: the games still in play, before the next round.
-function intermissionPhase(rows: { id: number; game: string; holder: string }[], fallen: number[]) {
+// nextRound is the round the Deal button starts.
+function intermissionPhase(
+  rows: { id: number; game: string; holder: string }[],
+  fallen: number[],
+  nextRound: number
+) {
   return {
     phase: 'intermission' as const,
+    nextRound,
     remaining: rows.filter((row) => !fallen.includes(row.id))
   };
 }
@@ -184,11 +254,11 @@ export const actions: Actions = {
     ]);
     if (!finale) redirect(303, '/finale');
 
-    const { next } = replayFinale(finale, champions, now);
-    if (next.kind === 'next-round' && next.round === Number(form.get('round'))) {
+    const { step } = replayFinale(finale, champions, now);
+    if (step.kind === 'next-round' && step.number === Number(form.get('round'))) {
       const players = champions.map(({ person }) => person);
       const knife = players[Math.floor(Math.random() * players.length)];
-      await finaleStore().startRound(session.id, next.round, knife, now);
+      await finaleStore().startRound(session.id, step.number, knife, now);
     }
     redirect(303, '/finale');
   },
@@ -210,10 +280,11 @@ export const actions: Actions = {
     ]);
     if (!finale) redirect(303, '/finale');
 
-    const { stage } = replayFinale(finale, champions, now).roundOne;
+    const { step } = replayFinale(finale, champions, now);
+    const stage = step.kind === 'trapdoor' ? step.round.stage : null;
 
     const game = Number(form.get('game'));
-    if (stage.kind === 'up' && stage.game === game && stage.canSave.includes(person)) {
+    if (stage?.kind === 'up' && stage.game === game && stage.canSave.includes(person)) {
       await finaleStore().recordMove(session.id, 1, { person, game, time: now });
     }
     redirect(303, '/finale');

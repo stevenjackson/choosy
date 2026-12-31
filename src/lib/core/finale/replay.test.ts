@@ -53,11 +53,9 @@ const at = (now: number, ...knifeRounds: Round[]) =>
   replayFinale({ finalists, rounds: [trapdoor, ...knifeRounds] }, champions, now);
 
 describe('replayFinale', () => {
-  it('waits while the trapdoor is running', () => {
+  it('is on the trapdoor while round 1 is running', () => {
     expect(at(TRAPDOOR_OVER - 1)).toMatchObject({
-      roundOne: { stage: { kind: 'fell', game: AZUL } },
-      knifeRound: null,
-      next: { kind: 'wait' }
+      step: { kind: 'trapdoor', round: { stage: { kind: 'fell', game: AZUL } } }
     });
   });
 
@@ -65,7 +63,7 @@ describe('replayFinale', () => {
     expect(at(TRAPDOOR_OVER)).toMatchObject({
       standing: [WILD, MARS, TREK],
       fallen: [AZUL],
-      next: { kind: 'next-round', round: 2 }
+      step: { kind: 'next-round', number: 2 }
     });
   });
 
@@ -74,30 +72,28 @@ describe('replayFinale', () => {
     expect(replayFinale(nobodySaves, champions, ROUND_2)).toMatchObject({
       standing: [AZUL],
       fallen: [WILD, MARS, TREK],
-      next: { kind: 'winner', game: AZUL }
+      step: { kind: 'winner', game: AZUL }
     });
   });
 
   it('keeps every game standing while people pick', () => {
     expect(at(ROUND_2 + PICK_MS - 1, trekFalls)).toMatchObject({
-      knifeRound: { stage: { kind: 'picking' }, result: null },
+      step: { kind: 'knife', round: { stage: { kind: 'picking' }, result: null } },
       standing: [WILD, MARS, TREK],
-      fallen: [AZUL],
-      next: { kind: 'wait' }
+      fallen: [AZUL]
     });
   });
 
-  it('drops games when the reveal starts, but waits for it to end', () => {
+  it('drops games when the reveal starts, but stays on the knife round until it ends', () => {
     expect(at(ROUND_2 + PICK_MS, trekFalls)).toMatchObject({
-      knifeRound: { stage: { kind: 'reveal' } },
+      step: { kind: 'knife', round: { stage: { kind: 'reveal' } } },
       standing: [WILD, MARS],
-      fallen: [AZUL, TREK],
-      next: { kind: 'wait' }
+      fallen: [AZUL, TREK]
     });
   });
 
   it('goes to another round when it is still tied', () => {
-    expect(at(ROUND_2 + KNIFE_ROUND_MS, trekFalls).next).toEqual({ kind: 'next-round', round: 3 });
+    expect(at(ROUND_2 + KNIFE_ROUND_MS, trekFalls).step).toEqual({ kind: 'next-round', number: 3 });
   });
 
   it('has a winner after a knife round leaves one game', () => {
@@ -105,7 +101,7 @@ describe('replayFinale', () => {
     expect(at(ROUND_3 + KNIFE_ROUND_MS, trekFalls, marsHolds)).toMatchObject({
       standing: [MARS],
       fallen: [AZUL, TREK, WILD],
-      next: { kind: 'winner', game: MARS }
+      step: { kind: 'winner', game: MARS }
     });
   });
 
@@ -122,16 +118,16 @@ describe('replayFinale', () => {
 
   it('goes to contenders when it is still tied after round 4', () => {
     const rounds = [trekFalls, knifeRound(ROUND_3), knifeRound(ROUND_4)];
-    expect(at(ROUND_4 + KNIFE_ROUND_MS - 1, ...rounds).next).toEqual({ kind: 'wait' });
+    expect(at(ROUND_4 + KNIFE_ROUND_MS - 1, ...rounds).step.kind).toBe('knife');
     expect(at(ROUND_4 + KNIFE_ROUND_MS, ...rounds)).toMatchObject({
       standing: [WILD, MARS],
       fallen: [AZUL, TREK],
-      next: { kind: 'contenders' }
+      step: { kind: 'contenders' }
     });
   });
 
   it('can still have a winner in round 4', () => {
     const rounds = [trekFalls, knifeRound(ROUND_3), knifeRound(ROUND_4, [['mo', WILD]])];
-    expect(at(ROUND_4 + KNIFE_ROUND_MS, ...rounds).next).toEqual({ kind: 'winner', game: WILD });
+    expect(at(ROUND_4 + KNIFE_ROUND_MS, ...rounds).step).toEqual({ kind: 'winner', game: WILD });
   });
 });
