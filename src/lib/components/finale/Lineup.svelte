@@ -46,12 +46,12 @@
 <style>
   .screen {
     box-sizing: border-box;
-    min-height: min(100dvh, 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
+    height: min(100dvh, 932px);
   }
 
   .top {
@@ -61,29 +61,34 @@
   }
 
   h1 {
-    margin: 1.5rem 0 0;
-    font-size: 2.75rem;
+    margin: 0.75rem 0 0;
+    font-size: 2rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
   }
 
+  /* A long list scrolls, so the button stays on screen. */
   .champions {
     list-style: none;
-    margin: 1.5rem 0 0;
+    margin: 0.875rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
   }
   .champion {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.1rem 1.25rem;
+    padding: 0.7rem 1rem;
     border-radius: 12px;
     background: #243656;
+    flex: none;
   }
   .champion:nth-child(odd) {
     background: #664f99;
@@ -100,15 +105,15 @@
   }
 
   .tip {
-    margin: 1.5rem 0 0;
-    padding: 0.9rem 1rem;
+    margin: 0.75rem 0 0;
+    padding: 0.5rem 0.875rem;
     border-left: 4px solid #f5c451;
     border-radius: 8px;
     background: rgb(245 196 81 / 0.12);
   }
   .tip-label {
-    margin: 0 0 0.25rem;
-    font-size: 0.875rem;
+    margin: 0;
+    font-size: 0.75rem;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -116,21 +121,21 @@
   }
   .tip p {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.3;
   }
 
   .warning {
-    margin: 1.25rem 0 0;
-    padding: 0.9rem 1rem;
+    margin: 0.75rem 0 0;
+    padding: 0.5rem 0.875rem;
     border-left: 4px solid #c8402f;
     border-radius: 8px;
     background: rgb(200 67 47 / 0.15);
   }
   .warning-label {
-    margin: 0 0 0.25rem;
-    font-size: 0.875rem;
+    margin: 0;
+    font-size: 0.75rem;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -138,12 +143,13 @@
   }
   .warning p {
     margin: 0;
-    font-size: 1.05rem;
-    line-height: 1.4;
+    font-size: 0.9375rem;
+    line-height: 1.3;
   }
 
   .start {
     margin-top: auto;
+    padding-top: 0.875rem;
   }
 
   .trapdoor {

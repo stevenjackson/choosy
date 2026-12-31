@@ -27,7 +27,7 @@
 <svelte:window onpageshow={reloadIfRestored} />
 
 <main class="screen">
-  <h1>What are we<br />playing?</h1>
+  <h1>What are we playing?</h1>
 
   <Shelf games={data.shelf} />
 
@@ -69,31 +69,32 @@
 <style>
   .screen {
     box-sizing: border-box;
-    min-height: 100dvh;
+    min-height: min(100dvh, 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 2rem 1.25rem 1.5rem;
+    padding: 1.25rem 1.25rem 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.875rem;
   }
 
   h1 {
     margin: 0;
-    font-size: 2.5rem;
+    font-size: 1.875rem;
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .panel {
     box-sizing: border-box;
     background: #ffffff;
     border-radius: 24px;
-    padding: 1rem 1.25rem;
+    padding: 0.75rem 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.5rem;
   }
   .row {
     display: flex;

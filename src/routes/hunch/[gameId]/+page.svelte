@@ -144,15 +144,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 1.25rem 0;
+    padding: 1rem 1.25rem 0;
   }
 
   .progress {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.625rem;
-    margin: 1.5rem 1.25rem 0;
+    gap: 0.5rem;
+    margin: 0.75rem 1.25rem 0;
   }
   .marks {
     display: grid;
@@ -181,8 +181,8 @@
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-    padding-bottom: 0.875rem;
-    margin-bottom: 0.875rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.125rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   }
   .belief-label {
@@ -212,18 +212,21 @@
     flex: 1;
   }
 
+  /* Takes the space left over. The drawing scales to fit it, so a short phone gets a smaller envelope. */
   .envelope {
     position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     flex: 1;
-    padding: 2rem 2.5rem;
+    min-height: 120px;
+    margin: 0.75rem 0;
   }
   .envelope svg {
     display: block;
     width: 100%;
-    max-width: 300px;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    max-height: 250px;
+    margin: auto;
   }
   /* The card sits inside the envelope until it's opened, then pops up past the pocket. */
   .card {
@@ -244,11 +247,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     box-sizing: border-box;
     /* Same height as the answers it replaces, so the envelope doesn't move. */
-    min-height: 120px;
-    padding: 1rem 1.25rem;
+    min-height: 104px;
+    padding: 0.25rem 1.25rem;
     background: #ffffff;
     color: #1d1a2b;
     text-align: center;
@@ -258,8 +261,9 @@
   }
   .reveal h2 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 900;
+    line-height: 1.2;
   }
   .next {
     font-size: 1.0625rem;
@@ -268,21 +272,21 @@
   }
 
   .info {
-    padding: 0 1.25rem 1.5rem;
+    padding: 0 1.25rem 1rem;
     text-align: center;
   }
   .title {
     margin: 0;
-    font-size: 2.25rem;
+    font-size: 1.875rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
   }
   .pitch {
-    margin: 0.75rem 0 0;
-    font-size: 1.0625rem;
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.3;
   }
   .line {
     margin: 0.375rem 0 0;
@@ -294,7 +298,7 @@
     display: flex;
   }
   .answers button {
-    min-height: 120px;
+    min-height: 104px;
     border: 0;
     font: inherit;
     font-weight: 900;

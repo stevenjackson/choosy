@@ -151,7 +151,7 @@
   .tile {
     position: relative;
     box-sizing: border-box;
-    min-height: 72px;
+    min-height: 54px;
     padding: 5px 7px;
     display: flex;
     flex-direction: column;
@@ -184,8 +184,8 @@
     max-width: 100%;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
     overflow: hidden;
     overflow-wrap: break-word;
     font-weight: 700;
@@ -213,10 +213,11 @@
     line-height: 1.15;
   }
 
+  /* The stage is the space left over. It measures itself so the card can shrink to fit a short phone. */
   .stage {
     position: relative;
-    flex: 1;
-    min-height: 320px;
+    flex: 1 0 160px;
+    container-type: size;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -225,8 +226,10 @@
   }
   .slot {
     position: relative;
-    width: 280px;
-    height: 280px;
+    /* Leaves 20px above the card for the hop when it's saved. */
+    --side: min(280px, calc(100cqh - 20px));
+    width: var(--side);
+    height: var(--side);
   }
   .slot.saved {
     transform: translateY(-20px);
@@ -255,7 +258,8 @@
 
   .save {
     width: 100%;
-    min-height: 96px;
+    /* Same height as the Deal button and the rope panel, so all three line up. */
+    min-height: 104px;
     padding: 0 1.25rem;
     display: flex;
     flex-direction: column;

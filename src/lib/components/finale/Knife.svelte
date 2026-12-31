@@ -141,6 +141,16 @@
 
   <TimeBar msLeft={view.reveal ? 0 : view.msLeft} totalMs={PICK_MS} {pollMs} />
 
+  <ul class="players" aria-label="Players">
+    {#each view.players as player, index (index)}
+      <li>
+        <span class="name">{player.name}</span>
+        <span class="state">{player.picked ? 'Picked' : view.reveal ? 'No pick' : 'Choosing'}</span>
+      </li>
+    {/each}
+  </ul>
+
+  <!-- Last on the page, so it sits where the Deal button was. -->
   <div class={['hand', view.youHold]}>
     {#if view.youHold === 'knife'}
       <span class="held">{@render knife()}</span>
@@ -152,15 +162,6 @@
       <div class="note">{hand.note}</div>
     </div>
   </div>
-
-  <ul class="players" aria-label="Players">
-    {#each view.players as player, index (index)}
-      <li>
-        <span class="name">{player.name}</span>
-        <span class="state">{player.picked ? 'Picked' : view.reveal ? 'No pick' : 'Choosing'}</span>
-      </li>
-    {/each}
-  </ul>
 </Screen>
 
 {#snippet knife()}
@@ -240,10 +241,10 @@
     box-sizing: border-box;
     /* Room for a two-line note, so the board doesn't move when the note gets shorter. */
     min-height: 104px;
-    padding: 0.75rem 1.25rem;
+    padding: 0.5rem 1rem;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     border: 4px solid #3a3550;
     border-radius: 26px;
     background: #2a263b;
@@ -256,18 +257,18 @@
   }
   .held {
     flex: none;
-    width: 84px;
+    width: 68px;
     display: flex;
     justify-content: center;
   }
   .label {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     font-weight: 900;
     line-height: 1.1;
   }
   .note {
     margin-top: 4px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.25;
   }

@@ -137,7 +137,7 @@
   .art {
     position: relative;
     flex: 1;
-    min-height: 220px;
+    min-height: 140px;
   }
   .cover {
     position: absolute;

@@ -68,20 +68,23 @@
         {selected ? `Send in ${selected.game.name}` : 'Tap a game'}
       </button>
     </form>
-
-    <form class="redeal" method="POST" action="?/redeal">
-      <input
-        type="hidden"
-        name="seen"
-        value={[...data.seen, ...data.champions.map((card) => card.game.id)].join(',')}
-      />
-      <button type="submit" class="easy-button">Deal three more</button>
-    </form>
   {/if}
 
-  <form class="easy" method="POST" action="?/submit">
-    <button type="submit" class="easy-button">I'm easy</button>
-  </form>
+  <div class="others">
+    {#if data.champions.length > 0}
+      <form method="POST" action="?/redeal">
+        <input
+          type="hidden"
+          name="seen"
+          value={[...data.seen, ...data.champions.map((card) => card.game.id)].join(',')}
+        />
+        <button type="submit" class="easy-button">Deal three more</button>
+      </form>
+    {/if}
+    <form method="POST" action="?/submit">
+      <button type="submit" class="easy-button">I'm easy</button>
+    </form>
+  </div>
 </main>
 
 <style>
@@ -90,7 +93,7 @@
     min-height: min(100dvh, 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 1.25rem 1.25rem 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
   }
@@ -102,8 +105,8 @@
   }
 
   h1 {
-    margin: 1.5rem 0 0;
-    font-size: 2.25rem;
+    margin: 0.875rem 0 0;
+    font-size: 1.75rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -111,7 +114,7 @@
 
   .cards {
     list-style: none;
-    margin: 1.5rem -1.25rem 0;
+    margin: 0.875rem -1.25rem 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -123,7 +126,7 @@
   .pick {
     display: block;
     width: 100%;
-    padding: 1.25rem;
+    padding: 0.75rem 1.25rem;
     border: 0;
     background: none;
     color: inherit;
@@ -132,17 +135,17 @@
     cursor: pointer;
   }
   .details {
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 1.25rem 0.75rem;
   }
   .pitch {
     margin: 0;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.3;
   }
   .time {
-    margin: 0.75rem 0 0;
-    font-size: 1rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
     font-weight: 700;
   }
   .card.group {
@@ -150,16 +153,16 @@
   }
   .label {
     display: inline-block;
-    padding: 0.25rem 0.75rem;
+    padding: 0.125rem 0.625rem;
     border-radius: 999px;
     background: #ffffff;
     color: #1d1a2b;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
   }
   h2 {
-    margin: 0.75rem 0 0;
-    font-size: 1.75rem;
+    margin: 0.375rem 0 0;
+    font-size: 1.375rem;
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -167,7 +170,7 @@
 
   .footer {
     margin-top: auto;
-    padding-top: 1.5rem;
+    padding-top: 0.75rem;
   }
   .tap {
     width: 100%;
@@ -177,19 +180,24 @@
     background: #1d1a2b;
     color: #ffffff;
     font: inherit;
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     font-weight: 900;
     cursor: default;
+    line-height: 1.15;
   }
-  .redeal,
+  /* Side by side. With nothing left to deal, "I'm easy" gets the whole row. */
+  .others {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    margin-top: 0.625rem;
+  }
   .empty {
     margin: 1.5rem 0 0;
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.4;
-  }
-  .easy {
-    margin-top: 0.75rem;
   }
   .easy-button {
     width: 100%;
@@ -199,7 +207,7 @@
     background: none;
     color: #ffffff;
     font: inherit;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 900;
     cursor: pointer;
   }

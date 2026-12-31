@@ -16,6 +16,15 @@
   // Once no challengers are left, the king is the winner.
   const winner = $derived(queue.length === 0 ? king : null);
 
+  const heading = $derived(winner ? 'We have a winner!' : 'Who holds the hill?');
+  const challengersLeft = $derived(
+    queue.length === 1 ? '1 challenger left' : `${queue.length} challengers left`
+  );
+  const kingRole = $derived.by(() => {
+    if (winner) return 'King of the hill';
+    return king.id === data.contenders[0].id ? 'First on the hill' : 'Took the hill';
+  });
+
   // Which card is falling during a duel: the challenger on hold, the king on take.
   let lost = $state<'king' | 'challenger' | null>(null);
   const DUEL_MS = 480;
@@ -76,8 +85,8 @@
   </div>
 
   <div class="heading">
-    <h1>Who holds the hill?</h1>
-    <p class="challengers">{queue.length} challengers left</p>
+    <h1>{heading}</h1>
+    {#if !winner}<p class="challengers">{challengersLeft}</p>{/if}
   </div>
 
   <div class="slot king-slot">
@@ -87,25 +96,27 @@
     <section class="card king" style:transform={kingMove} style:transition={motion}>
       <div class="deco deco-dark" aria-hidden="true"></div>
       <div class="deco deco-gold" aria-hidden="true"></div>
-      <p class="role">First on the hill</p>
+      <p class="role">{kingRole}</p>
       <h2>{king.name}</h2>
       {#if king.pitch}<p class="pitch">{king.pitch}</p>{/if}
       <p class="facts">{gameFacts(king)}</p>
       <p class="facts">{leaves(king)}</p>
-      {#if !winner}<button type="button" class="action king-action" onclick={hold}>
-          Hold the hill
-        </button>{/if}
+      <!-- Crowning takes over the same spot, so the last tap is where the others were. -->
+      {#if winner}
+        <form method="POST" action="?/crown">
+          <input type="hidden" name="game" value={winner.id} />
+          <button type="submit" class="action king-action">Crown the winner</button>
+        </form>
+      {:else}
+        <button type="button" class="action king-action" onclick={hold}>Hold the hill</button>
+      {/if}
     </section>
   </div>
 
-  {#if winner}
-    <form class="crown-form" method="POST" action="?/crown">
-      <input type="hidden" name="game" value={winner.id} />
-      <button type="submit" class="action king-action">Crown {winner.name}</button>
-    </form>
-  {:else}
-    <div class="slot challenger-slot">
-      <div class="hill" aria-hidden="true"></div>
+  <!-- The hill stays once there's a winner, so the king's card doesn't move. -->
+  <div class="slot challenger-slot">
+    <div class="hill" aria-hidden="true"></div>
+    {#if challenger}
       <section class="card challenger" style:transform={challengerMove} style:transition={motion}>
         <div class="deco deco-dark" aria-hidden="true"></div>
         <div class="deco deco-white" aria-hidden="true"></div>
@@ -128,8 +139,8 @@
           <button type="submit" class="action challenger-action">Take the hill</button>
         </form>
       </section>
-    </div>
-  {/if}
+    {/if}
+  </div>
 </main>
 
 <style>
@@ -139,7 +150,7 @@
     min-height: min(100dvh, 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 1.25rem 1.25rem 0;
+    padding: 1rem 1.25rem 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -152,35 +163,44 @@
   }
 
   .heading {
+    /* As tall as with the count beside it, so nothing moves when the count goes. */
+    min-height: 25px;
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    margin-top: 1.5rem;
+    margin-top: 0.75rem;
   }
   h1 {
     margin: 0;
-    font-size: 2.25rem;
+    font-size: 1.3125rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   .challengers {
     margin: 0.25rem 0 0;
-    font-size: 1rem;
+    font-size: 0.875rem;
     font-weight: 500;
     white-space: nowrap;
   }
 
+  /* Split the page's height evenly, so the hill reaches the bottom on any screen. */
   .slot {
+    flex: 1 0 0;
+    display: flex;
+    flex-direction: column;
     position: relative;
   }
+  /* In front of the hill, so the king stands on it. */
   .king-slot {
-    margin-top: 2.5rem;
+    z-index: 1;
+    margin-top: 2.25rem;
   }
   .challenger-slot {
-    margin-top: 2.25rem;
-    padding-bottom: 1.25rem;
+    margin-top: 1.75rem;
+    padding-bottom: 1rem;
   }
 
   .crown {
@@ -196,7 +216,7 @@
   /* The green hill the challenger sits on */
   .hill {
     position: absolute;
-    top: -2rem;
+    top: -3rem;
     left: -1.25rem;
     right: -1.25rem;
     bottom: -4rem;
@@ -204,14 +224,19 @@
     background: #3d7a67;
   }
 
+  /* The text grows with the screen, and everything inside is sized from it. */
   .card {
+    isolation: isolate;
+    font-size: clamp(1rem, calc(1rem + (100dvh - 700px) * 0.028), 1.35rem);
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
     position: relative;
     box-sizing: border-box;
     overflow: hidden;
-    padding: 1.25rem 1.25rem 1.25rem;
+    padding: 0.75rem 1rem;
     border-radius: 1.5rem;
     border: 3px solid #ffffff;
-    min-height: 15rem;
   }
   .card.king {
     background: #22345a;
@@ -224,8 +249,9 @@
     z-index: 1;
   }
 
-  /* Two overlapping circles, cut off by the card edge */
+  /* Two overlapping circles, cut off by the card edge and behind everything on it */
   .deco {
+    z-index: -1;
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
@@ -258,43 +284,37 @@
   .role {
     position: relative;
     margin: 0;
-    font-size: 1rem;
+    font-size: 0.875em;
     font-weight: 500;
   }
   h2 {
     position: relative;
-    margin: 0.25rem 0 0;
+    margin: 0;
     font-weight: 900;
     line-height: 1.1;
-  }
-  .card.king h2 {
-    font-size: 1.85rem;
-  }
-  .card.challenger h2 {
-    font-size: 1.3rem;
+    font-size: 1.375em;
   }
   .pitch {
     position: relative;
-    margin: 0.5rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.35;
+    margin: 0.25em 0 0;
+    font-size: 0.9375em;
+    line-height: 1.3;
   }
   .facts {
     position: relative;
-    margin: 0.5rem 0 0;
-    font-size: 1rem;
+    margin: 0.25em 0 0;
+    font-size: 0.875em;
     font-weight: 500;
     line-height: 1.35;
   }
 
   .action {
     position: relative;
-    margin-top: 1.25rem;
-    padding: 0.7rem 1.5rem;
+    padding: 0.55em 1.25em;
     border: 0;
     border-radius: 999px;
     font: inherit;
-    font-size: 1.1rem;
+    font-size: 1em;
     font-weight: 900;
     color: #1d1a2b;
     cursor: pointer;
@@ -302,6 +322,15 @@
   /* Stretch the card's action button over the whole card, so the card itself is clickable */
   .card .action {
     position: static;
+    align-self: flex-start;
+  }
+  /* The button sits at the bottom of the card, however tall the card is. */
+  .card .king-action,
+  .card form {
+    margin-top: auto;
+  }
+  .facts:last-of-type {
+    margin-bottom: 0.625rem;
   }
   .card .action::after {
     content: '';
@@ -314,11 +343,6 @@
     .card {
       transition: none !important;
     }
-  }
-  .crown-form {
-    display: flex;
-    justify-content: center;
-    margin-top: 2.5rem;
   }
   .king-action {
     background: #f5c451;

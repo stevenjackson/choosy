@@ -50,7 +50,9 @@
 </div>
 
 <style>
+  /* Takes the page's spare height, so the spines grow on a taller phone. */
   .shelf {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -59,9 +61,10 @@
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 4px;
-    height: 160px;
+    flex: 1 0 130px;
   }
   .spine {
+    container-type: size;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,7 +75,8 @@
   .spine span {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 0.8125rem;
+    /* Grows with the spine, so a long name still fits a short one and a tall one doesn't look empty. */
+    font-size: clamp(0.75rem, 8.5cqh, 1.375rem);
     font-weight: 900;
     white-space: nowrap;
   }

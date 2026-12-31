@@ -55,11 +55,12 @@
   }
   .deal {
     width: 100%;
-    min-height: 120px;
+    /* Same height as the Save it button and the rope panel, so all three line up. */
+    min-height: 104px;
     padding: 0 1.25rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
     gap: 6px;
     border: 4px solid #ffffff;
@@ -67,7 +68,6 @@
     background: #f5c451;
     color: #1d1a2b;
     font: inherit;
-    text-align: left;
     cursor: pointer;
     touch-action: manipulation;
     transition: transform 80ms;

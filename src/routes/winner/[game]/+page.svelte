@@ -121,37 +121,40 @@
     box-sizing: border-box;
     max-width: 390px;
     margin: 0 auto;
-    min-height: 100vh;
+    min-height: min(100dvh, 932px);
     font-family: 'Rubik', system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
   }
 
   .top {
     position: relative;
     overflow: hidden;
-    height: 62vh;
-    padding: 2rem 1.5rem 0;
+    padding: 1.25rem 1.5rem 0;
     background: #26395c;
+    flex: 1 0 auto;
+    min-height: 190px;
   }
 
   .bottom {
-    padding: 2rem 1.5rem;
+    padding: 1rem 1.5rem;
   }
 
   .pitch {
-    margin: 0 0 0.75rem;
-    font-size: 1.375rem;
+    margin: 0 0 0.375rem;
+    font-size: 1.125rem;
     font-weight: 700;
     line-height: 1.3;
   }
 
   .facts {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 500;
   }
 
   .next {
-    padding: 0 1.5rem 2rem;
+    padding: 0 1.5rem 1rem;
   }
 
   .next h2 {
@@ -172,7 +175,7 @@
 
   .play {
     padding: 0 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
   }
 
   .play button {
@@ -192,7 +195,7 @@
 
   .secondary-action {
     margin: 0;
-    padding: 0 1.5rem 2.5rem;
+    padding: 0 1.5rem 1.25rem;
     text-align: center;
     font-weight: 700;
   }
@@ -247,7 +250,7 @@
     position: relative;
     z-index: 1;
     margin: 0.5rem 0 0;
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 800;
     line-height: 1.05;
   }
