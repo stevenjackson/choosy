@@ -1,6 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import GameCard from '#lib/components/finale/GameCard.svelte';
+  import { coverColor } from '#lib/components/cover-color';
   import { COUNTDOWN_MS } from '#lib/core/finale/round-one';
 
   // One game in the finale. holder is who sent it, reading "Yours" for the viewer's own champion.
@@ -77,6 +78,7 @@
             roped: savedBy.has(finalist.id)
           }
         ]}
+        style:background={fallen.includes(finalist.id) ? undefined : coverColor(finalist.game)}
       >
         <span class="place">{index + 1}</span>
         <span class="tile-name">{finalist.game}</span>
