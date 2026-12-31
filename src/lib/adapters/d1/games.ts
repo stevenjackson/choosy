@@ -49,6 +49,12 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
   const optionalNumber = (trait: string): number | undefined =>
     own?.has(trait) ? Number(own.get(trait)) : undefined;
 
+  // Yes/no traits are stored as 'yes' or 'no', but 'true' and '1' also count as yes. Anything else is no.
+  const flag = (trait: string): boolean | undefined =>
+    own?.has(trait)
+      ? ['yes', 'true', '1'].includes(own.get(trait)!.trim().toLowerCase())
+      : undefined;
+
   return {
     id: row.id,
     name: own?.get('name') ?? row.name,
@@ -59,7 +65,11 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
     teamMode: TRAITS.teamMode.values.find((value) => value === own?.get('team_mode')),
     pitch: own?.get('pitch'),
     recommendedMinPlayers: optionalNumber('recommended_min_players'),
-    complexity: optionalNumber('complexity')
+    complexity: optionalNumber('complexity'),
+    setupMinutes: optionalNumber('setup_minutes'),
+    partyGame: flag('party_game'),
+    dice: flag('dice'),
+    meanness: optionalNumber('meanness')
   };
 };
 

@@ -43,13 +43,13 @@ describe('filters', () => {
   const setup = { players: 4, minutes: 60, filters: ['noDice' as const] };
 
   it('drops a game tagged the wrong way for a filter that is on', () => {
-    expect(fitsSetup(game({ tags: { dice: 'yes' } }), setup)).toBe(false);
-    expect(fitsSetup(game({ tags: { dice: 'no' } }), setup)).toBe(true);
+    expect(fitsSetup(game({ dice: true }), setup)).toBe(false);
+    expect(fitsSetup(game({ dice: false }), setup)).toBe(true);
   });
 
-  it('keeps a game with no tag yet, and ignores filters that are off', () => {
-    expect(fitsSetup(game({}), setup)).toBe(true);
-    expect(fitsSetup(game({ tags: { dice: 'yes' } }), { ...setup, filters: [] })).toBe(true);
+  it('drops a game with unknown dice under the no-dice filter, and ignores filters that are off', () => {
+    expect(fitsSetup(game({}), setup)).toBe(false);
+    expect(fitsSetup(game({ dice: true }), { ...setup, filters: [] })).toBe(true);
   });
 });
 

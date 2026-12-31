@@ -12,5 +12,11 @@ export function changedTraits(original: GameSummary, updated: GameSummary): Trai
   return (Object.keys(updated) as (keyof GameSummary)[])
     .filter((field): field is TraitName => field !== 'id')
     .filter((field) => updated[field] !== undefined && original[field] !== updated[field])
-    .map((field) => ({ trait: field, value: String(updated[field]) }));
+    .map((field) => ({ trait: field, value: storedValue(updated[field]) }));
+
+  // Yes/no traits are stored as 'yes' or 'no'; everything else as its text.
+  function storedValue(value: unknown): string {
+    if (typeof value === 'boolean') return value ? 'yes' : 'no';
+    return String(value);
+  }
 }

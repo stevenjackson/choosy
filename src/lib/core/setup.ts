@@ -21,20 +21,19 @@ export function timeLabel(minutes: number): string {
 // An advanced filter: its switch label, and whether a game stays in while the filter is on.
 export type FilterRule = { label: string; fits: (game: GameSummary) => boolean };
 
-// Advanced filters. Each one decides for a game on its own, so a rule can read tags however it needs to.
-// A game with no tag yet stays in, so untagged games never disappear.
+// Advanced filters. Each one decides for a game on its own
 export const FILTERS = {
   party: {
     label: 'Party game',
-    fits: (game) => game.tags?.party_game !== 'no'
+    fits: (game) => game.partyGame === true
   },
   noDice: {
     label: 'No dice',
-    fits: (game) => game.tags?.dice !== 'yes'
+    fits: (game) => game.dice === false
   },
   shortSetup: {
     label: 'Short setup',
-    fits: (game) => game.tags?.short_setup !== 'no'
+    fits: (game) => !!game.setupMinutes && game.setupMinutes <= 10
   }
 } satisfies Record<string, FilterRule>;
 

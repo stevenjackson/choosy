@@ -1,5 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { SvelteURLSearchParams } from 'svelte/reactivity';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import {
@@ -28,7 +29,7 @@
   const FILTER_NAMES = Object.keys(FILTERS) as FilterName[];
 
   const setupHref = (setup: Setup) => {
-    const params = new URLSearchParams({
+    const params = new SvelteURLSearchParams({
       players: String(setup.players),
       time: String(setup.minutes)
     });

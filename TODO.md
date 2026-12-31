@@ -4,22 +4,17 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-- advanced options on new
-  - no dice rolling
-  - short setup
-
 - try to work in the "table is leaning view" https://claude.ai/artifact/GbbF18gUF53iceaXuJzDGp#page-dcb81aee8d83
-    - Maybe in insights, maybe some thing else
-    - Do we have room for it?  Do we want to sway voting this way?
+  - Maybe in insights, maybe some thing else
+  - Do we have room for it? Do we want to sway voting this way?
 
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.
 2. Some place to see and x'out your preferences/votes
-4. **Photos.** Uploads and a richer "How it plays".
-5. include setup time in estimate
-6. party game yes/no
-7. Tags on the game with abiltity to say "yes more, or no"
+3. **Photos.** Uploads and a richer "How it plays".
+4. include setup time in estimate
+5. Tags on the game with abiltity to say "yes more, or no"
 
 ## Not doing now
 
