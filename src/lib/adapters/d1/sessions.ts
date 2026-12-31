@@ -1,7 +1,17 @@
-import type { Setup } from '#lib/core/setup';
+import type { FilterName, Setup } from '#lib/core/setup';
 import type { SessionStore } from '#lib/ports/sessions';
 
-type SessionRow = { id: string; players: number; minutes: number; chosen_game_id: number | null };
+type SessionRow = {
+  id: string;
+  players: number;
+  minutes: number;
+  filters: string;
+  chosen_game_id: number | null;
+};
+
+// Filters are stored as a JSON array of names. Only our own writes reach this column, so reading it back needs no checks.
+const encodeFilters = (setup: Setup): string => JSON.stringify(setup.filters ?? []);
+const decodeFilters = (text: string): FilterName[] => JSON.parse(text) as FilterName[];
 
 // Sessions stay current for this many minutes after they're created. SQLite compares this text with CURRENT_TIMESTAMP's UTC format.
 // Number() keeps the value numeric, so nothing but a number reaches the SQL text.
@@ -12,8 +22,8 @@ export const d1SessionStore = (db: D1Database, windowMinutes = 180): SessionStor
   async create(setup: Setup) {
     const id = crypto.randomUUID();
     await db
-      .prepare('INSERT INTO sessions (id, players, minutes) VALUES (?, ?, ?)')
-      .bind(id, setup.players, setup.minutes)
+      .prepare('INSERT INTO sessions (id, players, minutes, filters) VALUES (?, ?, ?, ?)')
+      .bind(id, setup.players, setup.minutes, encodeFilters(setup))
       .run();
     return id;
   },
@@ -23,8 +33,8 @@ export const d1SessionStore = (db: D1Database, windowMinutes = 180): SessionStor
   async start(setup: Setup, openedWith: string | null) {
     await db
       .prepare(
-        `INSERT INTO sessions (id, players, minutes)
-         SELECT ?1, ?2, ?3
+        `INSERT INTO sessions (id, players, minutes, filters)
+         SELECT ?1, ?2, ?3, ?5
          WHERE COALESCE(
            (SELECT id FROM sessions
             WHERE created_at >= ${currentWindow(windowMinutes)}
@@ -32,20 +42,26 @@ export const d1SessionStore = (db: D1Database, windowMinutes = 180): SessionStor
            ?4
          ) IS ?4`
       )
-      .bind(crypto.randomUUID(), setup.players, setup.minutes, openedWith)
+      .bind(crypto.randomUUID(), setup.players, setup.minutes, openedWith, encodeFilters(setup))
       .run();
   },
 
   async current() {
     const row = await db
       .prepare(
-        `SELECT id, players, minutes, chosen_game_id FROM sessions
+        `SELECT id, players, minutes, filters, chosen_game_id FROM sessions
          WHERE created_at >= ${currentWindow(windowMinutes)}
          ORDER BY created_at DESC, id DESC LIMIT 1`
       )
       .first<SessionRow>();
     return row
-      ? { id: row.id, players: row.players, minutes: row.minutes, chosenGameId: row.chosen_game_id }
+      ? {
+          id: row.id,
+          players: row.players,
+          minutes: row.minutes,
+          filters: decodeFilters(row.filters),
+          chosenGameId: row.chosen_game_id
+        }
       : null;
   },
 

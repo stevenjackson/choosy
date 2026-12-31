@@ -33,10 +33,19 @@ describe('starting a session', () => {
   beforeEach(() => {
     sqlite = new DatabaseSync(':memory:');
     sqlite.exec('CREATE TABLE games (id INTEGER PRIMARY KEY)');
-    for (const file of ['0002_create_sessions', '0011_add_session_chosen_game']) {
+    for (const file of [
+      '0002_create_sessions',
+      '0011_add_session_chosen_game',
+      '0012_add_session_filters'
+    ]) {
       sqlite.exec(readFileSync(`migrations/${file}.sql`, 'utf8'));
     }
     store = d1SessionStore(asD1(sqlite));
+  });
+
+  it('keeps the filters the session started with', async () => {
+    await store.start({ players: 4, minutes: 60, filters: ['party', 'noDice'] }, null);
+    expect((await store.current())?.filters).toEqual(['party', 'noDice']);
   });
 
   it('starts one when there is none', async () => {
