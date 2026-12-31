@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { invalidateAll } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { coverColor } from '#lib/components/cover-color';
   import { timeLabel } from '#lib/core/setup';
@@ -25,7 +26,14 @@
     }
     return null;
   };
+
+  // Refresh once when the phone wakes or the app comes back, so an old board catches up without polling.
+  function refreshOnWake() {
+    if (document.visibilityState === 'visible') void invalidateAll();
+  }
 </script>
+
+<svelte:document onvisibilitychange={refreshOnWake} />
 
 <!-- "Play this": active for games still in play, outline for the rest. The winner is already selected and links back to the winner page. -->
 {#snippet playButton(game: number, variant: 'active' | 'outline' | 'selected')}

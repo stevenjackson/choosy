@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { invalidateAll } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { coverColor } from '#lib/components/cover-color';
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
@@ -51,7 +52,14 @@
         ? 'Takes the whole evening.'
         : `Then ${timeLabel(Math.round(evening - data.picks[0].minutes))} for more`
   );
+
+  // Refresh once when the phone wakes or the app comes back. If the group chose another game, the load redirects to it.
+  function refreshOnWake() {
+    if (document.visibilityState === 'visible') void invalidateAll();
+  }
 </script>
+
+<svelte:document onvisibilitychange={refreshOnWake} />
 
 <svelte:head>
   <title>Winner · Choosy</title>

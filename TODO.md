@@ -8,8 +8,6 @@ Build a demo version of choosy with session access
 
 - fix max height anywhere we can
 
-- leaders/winner page don't reflect the chosen winner on everyone's phone. It's a terminal state so I don't want to refresh forever, might want websockets.
-
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.

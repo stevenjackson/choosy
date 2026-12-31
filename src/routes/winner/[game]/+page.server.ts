@@ -18,6 +18,11 @@ export const load: PageServerLoad = async ({ params, url }) => {
   const game = games.find((candidate) => candidate.id === Number(params.game));
   if (!game) error(404, 'No such game');
 
+  // The group chose a different game, so show that one. Until they choose, this page keeps the URL's game.
+  // The chosen game must still be in the catalog, or /winner could send us straight back here.
+  const chosen = games.find((candidate) => candidate.id === session.chosenGameId);
+  if (chosen && chosen.id !== game.id) redirect(303, '/winner');
+
   const from = url.searchParams.get('kind');
   const kind: Winner['kind'] =
     from === 'solo' || from === 'group' || from === 'chosen' ? from : 'recommended';

@@ -232,7 +232,7 @@ The same code is deployed twice, as two Workers that share nothing.
 ## PWA
 
 - The service worker caches the app shell only. Votes need a connection.
-- Leaders refreshes when opened, then about every 10 seconds while visible.
+- Leaders and the winner page refresh when opened, and once each time the phone wakes or the app comes back. They don't poll.
 
 **Main risk: Access with an installed app.** When a login expires, background requests may be redirected to a login page and fail in confusing ways.
 
