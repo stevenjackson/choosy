@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { coverColor } from '#lib/components/cover-color';
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import SetupBadge from '#lib/components/SetupBadge.svelte';
   import { estimatedMinutes, OPEN_ENDED_MINUTES } from '#lib/core/setup';
@@ -13,6 +14,8 @@
   let king = $state(untrack(() => data.contenders[0]));
   let queue = $state(untrack(() => data.contenders.slice(1)));
   const challenger = $derived(queue[0]);
+  // Every game knocked off the hill so far, in the order they lost.
+  let defeated = $state<GameSummary[]>([]);
   // Once no challengers are left, the king is the winner.
   const winner = $derived(queue.length === 0 ? king : null);
 
@@ -40,6 +43,7 @@
     if (lost) return;
     lost = 'challenger';
     setTimeout(() => {
+      defeated = [...defeated, queue[0]];
       queue = queue.slice(1);
       lost = null;
     }, DUEL_MS);
@@ -50,6 +54,7 @@
     if (lost) return;
     lost = 'king';
     setTimeout(() => {
+      defeated = [...defeated, king];
       king = queue[0];
       queue = queue.slice(1);
       lost = null;
@@ -139,6 +144,12 @@
           <button type="submit" class="action challenger-action">Take the hill</button>
         </form>
       </section>
+    {:else}
+      <ul class="defeated" aria-label="Defeated games">
+        {#each defeated as game (game.id)}
+          <li style:background={coverColor(game.name)}><span>{game.name}</span></li>
+        {/each}
+      </ul>
     {/if}
   </div>
 </main>
@@ -249,6 +260,63 @@
     z-index: 1;
   }
 
+  /* The losers, strewn over the hill at odd angles as if they'd been knocked down. */
+  .defeated {
+    position: relative;
+    flex: 1;
+    margin: 0;
+    padding: 1rem 0.5rem 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1.25rem;
+    align-content: space-evenly;
+  }
+  .defeated li {
+    --tilt: -13deg;
+    box-sizing: border-box;
+    min-height: clamp(4rem, 11dvh, 6.5rem);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    /* Some covers are as green as the hill. */
+    border: 3px solid #ffffff;
+    border-radius: 14px;
+    color: #ffffff;
+    font-weight: 900;
+    line-height: 1.1;
+    transform: rotate(var(--tilt));
+    animation: topple 450ms cubic-bezier(0.5, 0, 0.8, 0.6) backwards;
+  }
+  .defeated li:nth-child(4n + 2) {
+    --tilt: 17deg;
+  }
+  .defeated li:nth-child(4n + 3) {
+    --tilt: 9deg;
+  }
+  .defeated li:nth-child(4n) {
+    --tilt: -19deg;
+  }
+  /* An odd one out lands in the middle. */
+  .defeated li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+  }
+  .defeated span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  @keyframes topple {
+    from {
+      transform: translateY(-3rem) rotate(0deg);
+      opacity: 0;
+    }
+  }
+
   /* Two overlapping circles, cut off by the card edge and behind everything on it */
   .deco {
     z-index: -1;
@@ -342,6 +410,9 @@
   @media (prefers-reduced-motion: reduce) {
     .card {
       transition: none !important;
+    }
+    .defeated li {
+      animation: none;
     }
   }
   .king-action {
