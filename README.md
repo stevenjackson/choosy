@@ -1,5 +1,12 @@
 # choosy
 
+Helps a group pick a board game. Say how many people are playing and how long you have, then Scout suggests games one at a time and narrows the shelf with every answer.
+
+<p>
+  <img src="docs/screenshots/new.png" width="300" alt="New session screen: a shelf of games, with controls for players and time" />
+  <img src="docs/screenshots/scout.png" width="300" alt="Scout screen: one suggested game, with Nope and Yes buttons" />
+</p>
+
 SvelteKit app running on a Cloudflare Worker. Login is handled by Cloudflare Access, so the Worker only has to read who the user is.
 
 ## Setup
