@@ -1,6 +1,10 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
+  import Doors from '#lib/components/finale/Doors.svelte';
   import GameCard from '#lib/components/finale/GameCard.svelte';
+  import Rope from '#lib/components/finale/Rope.svelte';
+  import Screen from '#lib/components/finale/Screen.svelte';
+  import TimeBar from '#lib/components/finale/TimeBar.svelte';
   import { coverColor } from '#lib/components/cover-color';
   import { COUNTDOWN_MS } from '#lib/core/finale/round-one';
 
@@ -38,13 +42,8 @@
   const savedBy = $derived(new Map(saved.map(({ game, by }) => [game, by])));
   const yourSaveName = $derived(finalists.find(({ id }) => id === yourSave)?.game);
 
-  // Where the bar should be by the next poll. It slides there over one poll, so it moves smoothly
-  // and corrects itself every time the server answers.
-  const barPercent = $derived(
-    stage.kind === 'up' && !stage.doomed
-      ? Math.max(0, ((stage.msLeft - pollMs) / COUNTDOWN_MS) * 100)
-      : 0
-  );
+  // Only a game someone can save has a countdown.
+  const countdown = $derived(stage.kind === 'up' && !stage.doomed ? stage.msLeft : 0);
 
   // True from the tap until the server answers, so the tap shows right away.
   let throwing = $state(false);
@@ -66,7 +65,7 @@
   });
 </script>
 
-<main class="screen">
+<Screen>
   <ol class="queue" aria-label="Fall order">
     {#each finalists as finalist, index (finalist.id)}
       <li
@@ -83,7 +82,7 @@
         <span class="place">{index + 1}</span>
         <span class="tile-name">{finalist.game}</span>
         {#if savedBy.has(finalist.id)}
-          <span class="rope">{savedBy.get(finalist.id)}</span>
+          <span class="tile-rope"><Rope label={savedBy.get(finalist.id) ?? ''} /></span>
         {:else}
           <span class="holder">{fallen.includes(finalist.id) ? 'Fell' : finalist.holder}</span>
         {/if}
@@ -99,22 +98,17 @@
         <div class={['slot', stage.kind]}>
           <GameCard game={current.game} holder={current.holder} />
           {#if stage.kind === 'saved'}
-            <span class="band"><span class="rope">{stage.by}</span></span>
+            <span class="band"><Rope label={stage.by} big /></span>
           {/if}
         </div>
       {/key}
     {/if}
-    <div class={['doors', { open: stage.kind === 'fell' }]} aria-hidden="true">
-      <span class="door left"></span>
-      <span class="door right"></span>
-    </div>
+    <div class="floor"><Doors open={stage.kind === 'fell'} /></div>
   </div>
 
-  <div class="time" aria-hidden="true">
-    {#key current?.id}
-      <div class="bar" style:width="{barPercent}%" style:transition-duration="{pollMs}ms"></div>
-    {/key}
-  </div>
+  {#key current?.id}
+    <TimeBar msLeft={countdown} totalMs={COUNTDOWN_MS} {pollMs} />
+  {/key}
 
   {#if stage.kind === 'up' && stage.youCanSave}
     <form
@@ -143,23 +137,9 @@
       <span class="note">{cannotSave.note}</span>
     </button>
   {/if}
-</main>
+</Screen>
 
 <style>
-  .screen {
-    box-sizing: border-box;
-    min-height: min(100dvh, 932px);
-    max-width: 390px;
-    margin: 0 auto;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    overflow: hidden;
-    background: #1d1a2b;
-    color: #ffffff;
-  }
-
   .queue {
     list-style: none;
     margin: 0;
@@ -220,19 +200,9 @@
     white-space: nowrap;
   }
 
-  .rope {
+  .tile-rope {
+    display: flex;
     max-width: calc(100% - 14px);
-    box-sizing: border-box;
-    padding: 2px 8px;
-    border: 1.5px solid #8a5a2b;
-    border-radius: 999px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    background: #f3ddb0;
-    color: #1d1a2b;
-    font-size: 0.8125rem;
-    font-weight: 700;
   }
 
   h1 {
@@ -277,50 +247,10 @@
     background: repeating-linear-gradient(90deg, #e8c48a 0 8px, #8a5a2b 8px 10px);
     animation: tie 250ms ease-out;
   }
-  .band .rope {
-    max-width: 80%;
-    padding: 4px 14px;
-    font-size: 1rem;
-  }
 
-  .doors {
+  .floor {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 10px;
-    display: flex;
-    gap: 2px;
-  }
-  .door {
-    flex: 1;
-    background: #f5c451;
-    transition: transform 220ms;
-  }
-  .left {
-    transform-origin: left top;
-  }
-  .right {
-    transform-origin: right top;
-  }
-  .open .left {
-    transform: rotate(80deg);
-  }
-  .open .right {
-    transform: rotate(-80deg);
-  }
-
-  .time {
-    height: 12px;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #3a3550;
-  }
-  .bar {
-    height: 100%;
-    background: #f5c451;
-    transition-property: width;
-    transition-timing-function: linear;
+    inset: auto 0 0;
   }
 
   .save {
@@ -375,9 +305,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .slot.saved,
-    .door,
-    .save,
-    .bar {
+    .save {
       transition: none;
     }
     .band {

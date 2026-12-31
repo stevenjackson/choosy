@@ -1,39 +1,30 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
+  import type { BoardGame } from '#lib/components/finale/board-game';
+  import GameBoard from '#lib/components/finale/GameBoard.svelte';
   import GameCard from '#lib/components/finale/GameCard.svelte';
+  import Screen from '#lib/components/finale/Screen.svelte';
+  import { MAX_ROUNDS } from '#lib/core/finale/replay';
 
-  // The games still standing after the last round, shown as the same cards as the trapdoor.
-  export type IntermissionGame = { id: number; game: string; holder: string };
-
-  const { remaining, nextRound }: { remaining: IntermissionGame[]; nextRound: number } = $props();
+  const { remaining, nextRound }: { remaining: BoardGame[]; nextRound: number } = $props();
 
   const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
   const count = $derived(words[remaining.length] ?? String(remaining.length));
+  const last = $derived(nextRound === MAX_ROUNDS ? 'Last deal. ' : '');
 
-  // Always two columns. Rows follow the card count.
-  const rows = $derived(Math.ceil(remaining.length / 2));
   let dealing = $state(false);
 </script>
 
-<main class="screen">
-  <h1>{count} saved. One wins.</h1>
-  <p class="sub">Everyone gets a new rope. One is secretly a knife.</p>
-
-  <!-- Cards are square, as big as the space allows, and sit on the doors at the bottom. -->
-  <div class="board">
-    <ul class="saved" aria-label="Remaining games" style:--rows={rows}>
-      {#each remaining as game (game.id)}
-        <li class="slot">
-          <GameCard game={game.game} holder={game.holder} />
-        </li>
-      {/each}
-    </ul>
-  </div>
-
-  <div class="doors" aria-hidden="true">
-    <span class="door left"></span>
-    <span class="door right"></span>
-  </div>
+<Screen>
+  <GameBoard
+    headline="{count} left"
+    sub="{last}Everyone gets a new rope. One is secretly a knife."
+    games={remaining}
+  >
+    {#snippet card(game: BoardGame)}
+      <GameCard game={game.game} holder={game.holder} />
+    {/snippet}
+  </GameBoard>
 
   <form
     method="POST"
@@ -56,78 +47,9 @@
       <span class="note">Everyone Ready?</span>
     </button>
   </form>
-</main>
+</Screen>
 
 <style>
-  .screen {
-    box-sizing: border-box;
-    min-height: min(100dvh, 932px);
-    max-width: 390px;
-    margin: 0 auto;
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    background: #1d1a2b;
-    color: #ffffff;
-  }
-
-  h1 {
-    margin: 1rem 0 0;
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 900;
-    line-height: 1.15;
-  }
-  .sub {
-    margin: 0;
-    text-align: center;
-    color: #a9a4bd;
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-
-  /* The board is the space left under the headline. It measures itself so the cards can size to it. */
-  .board {
-    flex: 1 0 380px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    container-type: size;
-  }
-  /* Each card is a square: as wide as half the board, or as tall as the rows allow, whichever is smaller. */
-  .saved {
-    --gap: 12px;
-    --side: min(
-      calc((100cqw - var(--gap)) / 2),
-      calc((100cqh - (var(--rows) - 1) * var(--gap)) / var(--rows))
-    );
-    margin: 0.5rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: var(--gap);
-    grid-template-columns: repeat(2, var(--side));
-    grid-template-rows: repeat(var(--rows), var(--side));
-    justify-content: center;
-    align-content: end;
-  }
-  .slot {
-    width: var(--side);
-    height: var(--side);
-  }
-
-  .doors {
-    height: 12px;
-    margin-top: auto;
-    display: flex;
-    gap: 2px;
-  }
-  .door {
-    flex: 1;
-    background: #f5c451;
-  }
-
   .deal-form {
     margin: 0;
   }
