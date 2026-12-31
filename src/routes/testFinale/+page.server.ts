@@ -1,7 +1,13 @@
 import { error } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { fitsSetup, parseSetup } from '#lib/core/setup';
-import { championStore, gameCatalog, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
+import {
+  championStore,
+  gameCatalog,
+  peopleStore,
+  sessionStore,
+  voteStore
+} from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
 
 // Made-up players. Their ids are fixed, so every visit reuses the same people.
@@ -30,10 +36,10 @@ export const load: PageServerLoad = async ({ url }) => {
   await Promise.all(players.map((player) => peopleStore().create(player)));
   const session = await sessionStore().create(setup);
   await Promise.all(
-    players.map(({ id }, index) => {
+    players.map(async ({ id }, index) => {
       const game = games[index].id;
-      voteStore().record({ session: session, person: id, game, choice: 'yes' });
-      championStore().record(session, id, { game, kind: 'best' })
+      await voteStore().record({ session: session, person: id, game, choice: 'yes' });
+      await championStore().record(session, id, { game, kind: 'best' });
     })
   );
 

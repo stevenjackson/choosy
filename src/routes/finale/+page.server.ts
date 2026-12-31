@@ -197,11 +197,7 @@ function intermissionPhase(
 }
 
 // The stage as one viewer sees it: names instead of person ids, and whether they can save this game.
-function stageFor(
-  stage: RoundOneStage,
-  viewer: string,
-  savedBy: (person: string) => string
-) {
+function stageFor(stage: RoundOneStage, viewer: string, savedBy: (person: string) => string) {
   if (stage.kind === 'up') {
     const { kind, game, canSave, msLeft } = stage;
     return {

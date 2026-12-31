@@ -8,31 +8,17 @@ Build a demo version of choosy with session access
 
 - fix max height anywhere we can
 
-- leaders shows:
-  - current winner
-  - champions ordered by reverse elimination order (finale)
-  - votes desc (out of what's left)
-  - winner on top with clear crown/pick whatever (if exists)
-  - if no winner (still in finale) make remaining games more prominent
-  - https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-291d48830a72
-  - champions tagged (Jun's champion) or whatever
-  - then votes received
-  -
-  - Button next to each game - Play this
-    - Obviously "selected" for the current winner, not actually clickable
-    - Changes the session chosen game, redirect to winner
+- leaders/winner page don't reflect the chosen winner on everyone's phone. It's a terminal state so I don't want to refresh forever, might want websockets.
 
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.
 2. Some place to see and x'out your preferences/votes
-3. **Build the core.** Algorithm, tests and simulations, using our real games.
-4. **Leaders and sessions.** Ranking, direct votes, ending and restarting.
-5. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
-6. **Photos.** Uploads and a richer "How it plays".
-7. include setup time in estimate
-8. party game yes/no
-9. Tags on the game with abiltity to say "yes more, or no"
+3. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
+4. **Photos.** Uploads and a richer "How it plays".
+5. include setup time in estimate
+6. party game yes/no
+7. Tags on the game with abiltity to say "yes more, or no"
 
 ## Not doing now
 
