@@ -11,7 +11,7 @@ import { orderLeaders, type LeaderFinale } from '#lib/core/leaders';
 import { finalistOrder, replayFinale } from '#lib/core/finale/replay';
 import { winnerOf } from '#lib/core/winner';
 import { peopleStore } from '#lib/wiring.server';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 // Every game with a Yes in the current session: the winner, then the finalists (still standing first,
 // then the fallen, last to fall first), then the rest by Yes votes.
@@ -43,4 +43,19 @@ export const load: PageServerLoad = async ({ locals }) => {
     viewer: locals.personId,
     names: Object.fromEntries(names)
   };
+};
+
+export const actions: Actions = {
+  // "Play this": the group chose this game for the session. The winner page then shows it.
+  play: async ({ request }) => {
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const form = await request.formData();
+    const game = Number(form.get('game'));
+    if (!Number.isInteger(game) || game <= 0) redirect(303, '/leaders');
+
+    await sessionStore().choose(session.id, game);
+    redirect(303, '/winner');
+  }
 };

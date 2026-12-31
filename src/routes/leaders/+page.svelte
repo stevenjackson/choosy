@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { coverColor } from '#lib/components/cover-color';
   import { timeLabel } from '#lib/core/setup';
   import type { Leader } from '#lib/core/leaders';
   import type { PageProps } from './$types';
@@ -26,8 +27,27 @@
   };
 </script>
 
+<!-- "Play this": active for games still in play, outline for the rest. The winner is already selected and links back to the winner page. -->
+{#snippet playButton(game: number, variant: 'active' | 'outline' | 'selected')}
+  {#if variant === 'selected'}
+    <a class="play selected" href={resolve('/winner')}>Selected</a>
+  {:else}
+    <form method="POST" action="?/play">
+      <input type="hidden" name="game" value={game} />
+      <button type="submit" class="play {variant}">Play this</button>
+    </form>
+  {/if}
+{/snippet}
+
 <svelte:head>
   <title>Leaders · Choosy</title>
+  <!-- The page takes the winner's ink, so the crown sits on ink. Removed again when leaving the page. -->
+  <style>
+    body {
+      background: #1d1a2b;
+      color: #ffffff;
+    }
+  </style>
 </svelte:head>
 
 <main class="screen">
@@ -41,13 +61,14 @@
   <h1>Leaders</h1>
 
   {#if winner}
-    <section class="card winner">
+    <section class="card winner" style:background={coverColor(winner.game.name)}>
       <svg class="crown" viewBox="0 0 80 48" aria-hidden="true">
         <path d="M4 44 L10 6 L28 26 L40 2 L52 26 L70 6 L76 44 Z" fill="#f5c451" />
       </svg>
       <p class="role">Winner</p>
       <h2>{winner.game.name}</h2>
       {#if roleOf(winner)}<p class="sub">{roleOf(winner)}</p>{/if}
+      {@render playButton(winner.game.id, 'selected')}
     </section>
   {/if}
 
@@ -55,10 +76,11 @@
     <p class="section">{standing.length > 1 ? 'Still in it' : 'Still in play'}</p>
     <ol class="cards">
       {#each standing as row (row.game.id)}
-        <li class="card tie">
+        <li class="card tie" style:background={coverColor(row.game.name)}>
           <p class="role">{roleOf(row) ?? 'In play'}</p>
           <h2>{row.game.name}</h2>
           <p class="sub">{row.yes} yes</p>
+          {@render playButton(row.game.id, 'active')}
         </li>
       {/each}
     </ol>
@@ -73,7 +95,10 @@
             <span class="name">{row.game.name}</span>
             {#if roleOf(row)}<span class="sub">{roleOf(row)}</span>{/if}
           </span>
-          <span class="count">{row.yes} yes</span>
+          <span class="side">
+            {@render playButton(row.game.id, 'outline')}
+            <span class="sub">{row.yes} yes</span>
+          </span>
         </li>
       {/each}
     </ol>
@@ -85,7 +110,10 @@
       {#each others as row (row.game.id)}
         <li>
           <span class="name">{row.game.name}</span>
-          <span class="count">{row.yes} yes</span>
+          <span class="side">
+            {@render playButton(row.game.id, 'outline')}
+            <span class="sub">{row.yes} yes</span>
+          </span>
         </li>
       {/each}
     </ol>
@@ -103,6 +131,7 @@
     max-width: 390px;
     margin: 0 auto;
     padding: 2rem 1.25rem 1.5rem;
+    background: #1a1d2c;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -143,15 +172,25 @@
     padding: 1rem 1.25rem;
     border-radius: 16px;
     background: #ffffff;
+    color: #1d1a2b;
     font-weight: 700;
   }
   .list li > span:first-child {
     display: flex;
+    flex: 1;
+    min-width: 0;
     flex-direction: column;
     gap: 0.125rem;
   }
-  .count {
-    font-weight: 500;
+  .list .side {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+  .list .side .sub {
+    padding-right: 1.25rem;
   }
 
   .card {
@@ -164,11 +203,7 @@
     color: #ffffff;
     background: #2a2638;
   }
-  .winner {
-    background: #1d1a2b;
-  }
   .tie {
-    background: #a0405e;
     list-style: none;
   }
   .crown {
@@ -193,6 +228,40 @@
 
   .empty {
     font-size: 1rem;
+  }
+
+  .play {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .active {
+    border: none;
+    background: #f5c451;
+    color: #1d1a2b;
+  }
+  .outline {
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+  }
+  .selected {
+    border: 2px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card .play {
+    align-self: flex-end;
+    margin-top: 0.5rem;
+  }
+  .list li form {
+    flex-shrink: 0;
   }
 
   .top {

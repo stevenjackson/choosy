@@ -1,5 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { coverColor } from '#lib/components/cover-color';
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { gameFacts } from '#lib/core/game';
   import { OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
@@ -31,7 +32,7 @@
   const segments = $derived(
     data.picks.map((pick, i) => ({
       game: pick.game,
-      bg: i === 0 ? '#FFC531' : hues[(i - 1) % hues.length],
+      bg: i === 0 ? coverColor(pick.game.name) : hues[(i - 1) % hues.length],
       pct: (pick.minutes / evening) * 100
     }))
   );
@@ -57,7 +58,7 @@
 </svelte:head>
 
 <main class="screen">
-  <section class="top">
+  <section class="top" style:background={coverColor(game.name)}>
     <p class="source">{source}</p>
     <h1>{game.name}</h1>
 
