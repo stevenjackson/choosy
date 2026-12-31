@@ -17,6 +17,24 @@ export const d1SessionStore = (db: D1Database): SessionStore => ({
     return id;
   },
 
+  // One statement, so two people starting at once can't both pass the check.
+  // With no current session, COALESCE falls back to openedWith and the check passes.
+  async start(setup: Setup, openedWith: string | null) {
+    await db
+      .prepare(
+        `INSERT INTO sessions (id, players, minutes)
+         SELECT ?1, ?2, ?3
+         WHERE COALESCE(
+           (SELECT id FROM sessions
+            WHERE created_at >= ${CURRENT_WINDOW}
+            ORDER BY created_at DESC, id DESC LIMIT 1),
+           ?4
+         ) IS ?4`
+      )
+      .bind(crypto.randomUUID(), setup.players, setup.minutes, openedWith)
+      .run();
+  },
+
   async current() {
     const row = await db
       .prepare(

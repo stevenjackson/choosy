@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { resolve } from '$app/paths';
   import { PLAYER_MAX, PLAYER_MIN } from '#lib/core/setup';
   import { TIME_OPTIONS } from '#lib/core/setup';
@@ -9,10 +10,21 @@
 
   const { data }: PageProps = $props();
 
+  // The session that was current when this page opened. Changing the setup reloads the data, so keep the first one:
+  // if it's no longer the current session when they press Start, someone else has started one.
+  const openedWith = untrack(() => data.sessionId);
+
   // The setup lives in the query string, so each control links to the page with its own value changed.
   const setupHref = (players: number, minutes: number) =>
     resolve(`/new?${new URLSearchParams({ players: String(players), time: String(minutes) })}`);
+
+  // Back can restore this page from memory with an old openedWith. Going back to change the setup should start over, so reload.
+  function reloadIfRestored(event: PageTransitionEvent) {
+    if (event.persisted) location.reload();
+  }
 </script>
+
+<svelte:window onpageshow={reloadIfRestored} />
 
 <main class="screen">
   <h1>What are we<br />playing?</h1>
@@ -41,6 +53,7 @@
   <!-- The setup travels in the URL, so the first pick starts from the same numbers. -->
   {#if data.fitCount > 0}
     <form method="POST" class="start-form">
+      <input type="hidden" name="openedWith" value={openedWith ?? ''} />
       <button type="submit" class="start">Start with {data.fitCount} games</button>
     </form>
   {:else}

@@ -21,13 +21,18 @@ export const load: PageServerLoad = async ({ url }) => {
 };
 
 // Starting records a session with this setup, then goes to the first pick.
+// If someone else started one since this page was opened, it goes to the first pick in theirs instead.
 export const actions: Actions = {
-  default: async ({ url }) => {
+  default: async ({ request, url }) => {
     const setup = parseSetup({
       players: url.searchParams.get('players'),
       time: url.searchParams.get('time')
     });
-    await sessionStore().create(setup);
+    const openedWith = (await request.formData()).get('openedWith');
+    await sessionStore().start(
+      setup,
+      typeof openedWith === 'string' && openedWith ? openedWith : null
+    );
     redirect(303, '/pick');
   }
 };
