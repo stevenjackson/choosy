@@ -6,25 +6,31 @@ import { handle } from './hooks.server';
 const whoIs = vi.fn();
 const findByEmail = vi.fn();
 const create = vi.fn();
+const current = vi.fn();
 vi.mock('#lib/wiring.server', () => ({
   selectIdentity: () => ({ whoIs }),
-  peopleStore: () => ({ findByEmail, create })
+  peopleStore: () => ({ findByEmail, create }),
+  sessionStore: () => ({ current })
 }));
 
 const COOKIE = 'choosy_person';
+const SESSION = 'choosy_session';
 
 const resetMocks = () => {
   whoIs.mockReset();
   findByEmail.mockReset();
   create.mockReset();
+  current.mockReset().mockResolvedValue(null);
 };
 
 // Runs handle with a cookie jar seeded from initial. Returns the jar so tests can check what was stored.
-const run = async (initial: Record<string, string> = {}) => {
+const run = async (initial: Record<string, string> = {}, method = 'GET', route = '/') => {
   const cookies = new Map(Object.entries(initial));
   const locals = {} as App.Locals;
   const event = {
     locals,
+    request: { method },
+    route: { id: route },
     url: new URL('http://localhost/'),
     cookies: {
       get: (name: string) => cookies.get(name),
@@ -36,7 +42,7 @@ const run = async (initial: Record<string, string> = {}) => {
   const resolve = vi.fn(() => new Response('ok'));
 
   await handle({ event, resolve } as unknown as Parameters<typeof handle>[0]);
-  return { cookies, locals };
+  return { cookies, locals, resolve };
 };
 
 describe('handle', () => {
@@ -83,5 +89,41 @@ describe('handle', () => {
     expect(created.id).toBeTruthy();
     expect(created.id).not.toBe('access-sub');
     expect(cookies.get(COOKIE)).toBe(created.id);
+  });
+});
+
+describe('when someone else starts a new session', () => {
+  const onOldSession = { [COOKIE]: 'mo', [SESSION]: 'old' };
+
+  beforeEach(() => {
+    resetMocks();
+    current.mockResolvedValue({ id: 'new' });
+  });
+
+  it('drops a vote from the old session and goes home', async () => {
+    await expect(run(onOldSession, 'POST', '/scout/[game]')).rejects.toMatchObject({
+      status: 303,
+      location: '/'
+    });
+  });
+
+  it('follows the new session once a page loads', async () => {
+    const { cookies } = await run(onOldSession, 'GET', '/pick');
+    expect(cookies.get(SESSION)).toBe('new');
+  });
+
+  it('lets a vote for the current session through', async () => {
+    const { resolve } = await run({ ...onOldSession, [SESSION]: 'new' }, 'POST', '/scout/[game]');
+    expect(resolve).toHaveBeenCalled();
+  });
+
+  it.each(['/new', '/games/[id]/edit', '/api/pick-for-us'])('leaves %s alone', async (route) => {
+    const { resolve } = await run(onOldSession, 'POST', route);
+    expect(resolve).toHaveBeenCalled();
+  });
+
+  it("keeps the old session while looking at setup, so going back to an old game still can't vote", async () => {
+    const { cookies } = await run(onOldSession, 'GET', '/new');
+    expect(cookies.get(SESSION)).toBe('old');
   });
 });

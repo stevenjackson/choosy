@@ -1,10 +1,17 @@
+import { redirect, type RequestEvent } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { dev } from '$app/env';
 import type { Person } from '#lib/core/person';
-import { peopleStore, selectIdentity } from '#lib/wiring.server';
+import { peopleStore, selectIdentity, sessionStore } from '#lib/wiring.server';
 
 // Holds the stored person id for this browser, so later requests don't look the person up again.
 const PERSON_COOKIE = 'choosy_person';
+
+// Holds the session this browser last loaded a page for.
+const SESSION_COOKIE = 'choosy_session';
+
+// These don't act on the current session. /new has its own check when someone presses Start.
+const SESSIONLESS_ROUTE = /^\/(new|games|api)(\/|$)/;
 
 const COOKIE_OPTIONS = {
   path: '/',
@@ -29,6 +36,20 @@ const storedIdFor = async (identity: Person): Promise<string> => {
   return person.id;
 };
 
+// If someone starts a new session while this browser still shows the old one, its next vote would land in the new session,
+// maybe on a game that doesn't fit. So drop what it sent and go home, which leads into the new session.
+const leaveOldSession = async ({ cookies, request, route }: RequestEvent): Promise<void> => {
+  if (!route.id || SESSIONLESS_ROUTE.test(route.id)) return;
+
+  const session = await sessionStore().current();
+  if (!session) return;
+
+  const seen = cookies.get(SESSION_COOKIE);
+  if (seen === session.id) return;
+  if (request.method === 'GET') cookies.set(SESSION_COOKIE, session.id, COOKIE_OPTIONS);
+  else if (seen) redirect(303, '/');
+};
+
 // Dev only: test-ana.localhost is always the test player test-ana, so one browser can be several people at once.
 const TEST_PLAYER_HOST = /^(test-[a-z0-9-]+)\.localhost$/;
 
@@ -36,6 +57,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const testPlayer = dev && TEST_PLAYER_HOST.exec(event.url.hostname)?.[1];
   if (testPlayer) {
     event.locals.personId = testPlayer;
+    await leaveOldSession(event);
     return resolve(event);
   }
 
@@ -46,5 +68,6 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.cookies.set(PERSON_COOKIE, personId, COOKIE_OPTIONS);
   }
   event.locals.personId = personId;
+  await leaveOldSession(event);
   return resolve(event);
 };
