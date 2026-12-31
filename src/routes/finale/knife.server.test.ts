@@ -117,7 +117,6 @@ describe('the knife round, as each phone sees it', () => {
     };
     expect(await seenBy('id-mo', PICK_MS)).toMatchObject({
       games: [{ id: ROOT }, { id: AZUL }, { id: RISK }],
-      players: [],
       reveal: { ...reveal, yourRopeCut: true }
     });
     expect(await seenBy('id-priya', PICK_MS)).toMatchObject({
@@ -146,9 +145,10 @@ describe('the knife round, as each phone sees it', () => {
     }
   });
 
-  it('never names anyone at the reveal', async () => {
+  it('never says whose rope is whose at the reveal', async () => {
     for (const viewer of [...PLAYERS, WATCHER]) {
-      const data = JSON.stringify(await seenBy(viewer, PICK_MS));
+      const { reveal } = (await seenBy(viewer, PICK_MS)) as { reveal: unknown };
+      const data = JSON.stringify(reveal);
       for (const name of NAMES.values()) expect(data).not.toContain(name);
     }
   });

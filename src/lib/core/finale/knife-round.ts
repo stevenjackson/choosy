@@ -5,7 +5,7 @@ import type { Move } from '#lib/core/finale';
 export const PICK_MS = 10_000;
 export const SETTLE_MS = 1500;
 // How long the reveal lasts: the ropes show, the knife cuts one, then the games with no rope fall.
-export const REVEAL_MS = 4000;
+export const REVEAL_MS = 5000;
 
 export type KnifeRoundInput = {
   // The game ids still standing when this deal started.

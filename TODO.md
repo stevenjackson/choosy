@@ -41,6 +41,10 @@ https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
 
 ## Not doing now
 
+- **Making knife rounds settle more often.** Try contenders as the tiebreak first, since people will probably bend over three deals. If real finales tie too much:
+  - First choice: on the last deal, the game with the most ropes after the cut wins. Equal ropes still go to contenders. This mostly helps five or more players.
+  - If four players tie too often, use most ropes on every deal. The catch is that games with little support fall right away.
+  - Not more knives: they can cut every rope, and then nothing falls. In a rough simulation that made three players tie more often.
 - **WebSockets or Durable Objects.** Regular refreshes are enough.
 - **Our own domain.** `workers.dev` is enough. Moving later means everyone reinstalls the app, but data stays.
 - **Several sessions at once.** The `sessions` table leaves room for it.

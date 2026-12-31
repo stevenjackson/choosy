@@ -152,14 +152,11 @@ function knifePhase(
     // Null for someone who's only watching.
     youHold: playing ? (viewer === knife ? ('knife' as const) : ('rope' as const)) : null,
     yourPick: moves.find(({ person }) => person === viewer)?.game ?? null,
-    // Everyone playing, and whether they've picked. Empty once the reveal starts.
-    players:
-      stage.kind === 'picking'
-        ? champions.map(({ person }) => ({
-            name: view.savedBy(person),
-            picked: stage.picked.includes(person)
-          }))
-        : [],
+    // Everyone playing, and whether they've picked.
+    players: champions.map(({ person }) => ({
+      name: view.savedBy(person),
+      picked: moves.some((move) => move.person === person)
+    })),
     // Null until the reveal. ropes counts the ropes on each game before the cut.
     reveal: result && {
       ropes: games.map((game) => ({
@@ -259,6 +256,36 @@ export const actions: Actions = {
       const players = champions.map(({ person }) => person);
       const knife = players[Math.floor(Math.random() * players.length)];
       await finaleStore().startRound(session.id, step.number, knife, now);
+    }
+    redirect(303, '/finale');
+  },
+
+  // Picks a game in a knife round, or switches to it. Refused once the reveal starts, or if the game has already fallen.
+  // Tapping the same game again changes nothing, so it can't make your rope the last one tied on.
+  pick: async ({ request, locals }) => {
+    // Taken first, so slow reads don't make a pick late.
+    const now = Date.now();
+    const person = locals.personId;
+
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const [form, champions, finale] = await Promise.all([
+      request.formData(),
+      championStore().forSession(session.id),
+      finaleStore().forSession(session.id)
+    ]);
+    if (!finale) redirect(303, '/finale');
+
+    const { step, standing } = replayFinale(finale, champions, now);
+    const picking = step.kind === 'knife' && step.round.stage.kind === 'picking';
+    const playing = champions.some((champion) => champion.person === person);
+    const round = finale.rounds.length;
+    const already = finale.rounds[round - 1].moves.find((move) => move.person === person)?.game;
+
+    const game = Number(form.get('game'));
+    if (picking && playing && standing.includes(game) && game !== already) {
+      await finaleStore().recordMove(session.id, round, { person, game, time: now });
     }
     redirect(303, '/finale');
   },

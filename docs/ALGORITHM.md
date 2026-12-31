@@ -271,7 +271,7 @@ This settles it when more than one game was saved. Fit plays no part.
 
 - **Not picking wastes your rope or knife.**
 - **If every game would fall, none do.** The deal still counts. This is mostly for two voters, where one rope faces one knife.
-- **With four voters, the first deal leaves at most two games.** Three ropes minus one cut can only hold two.
+- **With four voters, the first deal usually leaves at most two games.** Three ropes minus one cut can only hold two. If the knife cuts nothing, three can survive.
 - **How often it ties:** in 2,000 simulated finales with four voters, about 9% were still tied after three deals. The simulated tastes were made up, so treat that as a rough guess.
 
 **The wildcard can win often, on purpose.** It has the strongest fit of the games people haven't seen, so that's the algorithm doing its job. Simulate how often with these rules and real preferences.

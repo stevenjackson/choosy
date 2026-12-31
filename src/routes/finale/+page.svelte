@@ -2,6 +2,7 @@
   import { invalidate } from '$app/navigation';
   import Lineup from '#lib/components/finale/Lineup.svelte';
   import Trapdoor from '#lib/components/finale/Trapdoor.svelte';
+  import Knife from '#lib/components/finale/Knife.svelte';
   import Intermission from '#lib/components/finale/Intermission.svelte';
   import Waiting from '#lib/components/finale/Waiting.svelte';
   import type { PageProps } from './$types';
@@ -11,7 +12,7 @@
   type Lobby = Extract<FinaleData, { phase: 'waiting' | 'lineup' }>;
   type Running = Extract<FinaleData, { phase: 'trapdoor' }>;
   type Done = Extract<FinaleData, { phase: 'intermission' }>;
-  type Knife = Extract<FinaleData, { phase: 'knife' }>;
+  type KnifeRound = Extract<FinaleData, { phase: 'knife' }>;
 
   // Which screen this phone shows, and how often it re-checks the server. Each kind carries only what its screen needs.
   type Phase = (
@@ -26,7 +27,7 @@
         yourSave: Running['yourSave'];
       }
     | { kind: 'intermission'; remaining: Done['remaining']; nextRound: Done['nextRound'] }
-    | { kind: 'knife'; knife: Knife }
+    | { kind: 'knife'; knife: KnifeRound }
   ) & { pollRate: number };
 
   // Maps the server's phase to this phone's screen. leftBehind is this phone's own skip of the waiting screen.
@@ -94,6 +95,5 @@
 {:else if phase.kind === 'intermission'}
   <Intermission remaining={phase.remaining} nextRound={phase.nextRound} />
 {:else if phase.kind === 'knife'}
-  <!-- Placeholder: the knife round has no screen yet, so this shows what the phone was sent. -->
-  <pre>{JSON.stringify(phase.knife, null, 2)}</pre>
+  <Knife view={phase.knife} pollMs={phase.pollRate} />
 {/if}
