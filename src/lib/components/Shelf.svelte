@@ -52,7 +52,8 @@
 <style>
   /* Takes the page's spare height, so the spines grow on a taller phone. */
   .shelf {
-    flex: 1;
+    flex: 1 0 8.125rem;
+    container-type: size;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -61,7 +62,7 @@
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 4px;
-    flex: 1 0 130px;
+    flex: 1;
   }
   .spine {
     container-type: size;
@@ -82,5 +83,13 @@
   }
   .spine-out {
     opacity: 0.25;
+  }
+
+  /* One row when two won't fit. It goes by the shelf's own height, in em, so it also works when the phone's text size is
+     turned up and everything around the shelf is bigger. */
+  @container (max-height: 16.75em) {
+    .row + .row {
+      display: none;
+    }
   }
 </style>

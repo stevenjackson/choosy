@@ -117,7 +117,7 @@
     gap: 1rem;
     width: 100%;
     max-width: 390px;
-    height: 100dvh;
+    height: var(--screen, 100dvh);
     overflow: hidden;
     color: #ffffff;
   }

@@ -59,6 +59,13 @@
   strong {
     font-weight: 900;
   }
+  /* On a short screen the game's box needs the room more. The count stays.
+     Installed on Android, this height includes the menu/home/back bar, so the limit is higher than it looks. */
+  @media (max-height: 767px) {
+    .strip {
+      display: none;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .spine {
       transition: none;

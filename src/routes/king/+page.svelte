@@ -158,7 +158,7 @@
   .screen {
     box-sizing: border-box;
     position: relative;
-    min-height: min(100dvh, 932px);
+    min-height: min(var(--screen, 100dvh), 932px);
     max-width: 390px;
     margin: 0 auto;
     padding: 1rem 1.25rem 0;
@@ -238,7 +238,7 @@
   /* The text grows with the screen, and everything inside is sized from it. */
   .card {
     isolation: isolate;
-    font-size: clamp(1rem, calc(1rem + (100dvh - 700px) * 0.028), 1.35rem);
+    font-size: clamp(1rem, calc(1rem + (var(--screen, 100dvh) - 700px) * 0.028), 1.35rem);
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;

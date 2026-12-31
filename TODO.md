@@ -15,6 +15,10 @@ Build a demo version of choosy with session access
   - no dice rolling
   - short setup
 
+- try to work in the "table is leaning view" https://claude.ai/artifact/GbbF18gUF53iceaXuJzDGp#page-dcb81aee8d83
+    - Maybe in insights, maybe some thing else
+    - Do we have room for it?  Do we want to sway voting this way?
+
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.

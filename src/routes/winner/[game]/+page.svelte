@@ -68,7 +68,7 @@
 <main class="screen" data-page="ink">
   <section class="top" style:background={coverColor(game.name)}>
     <p class="source">{source}</p>
-    <h1>{game.name}</h1>
+    <h1 class={{ long: game.name.length > 24 }}>{game.name}</h1>
 
     <div class="sun" aria-hidden="true">
       <div class="halo"></div>
@@ -121,7 +121,7 @@
     box-sizing: border-box;
     max-width: 390px;
     margin: 0 auto;
-    min-height: min(100dvh, 932px);
+    min-height: min(var(--screen, 100dvh), 932px);
     font-family: 'Rubik', system-ui, sans-serif;
     display: flex;
     flex-direction: column;
@@ -253,6 +253,10 @@
     font-size: 2.5rem;
     font-weight: 800;
     line-height: 1.05;
+  }
+
+  h1.long {
+    font-size: 2rem;
   }
 
   /* The sun sits low on the right, half cut off by the panel edge */

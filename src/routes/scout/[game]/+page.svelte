@@ -92,7 +92,7 @@
   .screen {
     box-sizing: border-box;
     /* Fills a phone screen, but stops the cover stretching in a tall desktop window. */
-    min-height: min(100dvh, 932px);
+    min-height: min(var(--screen, 100dvh), 932px);
     max-width: 390px;
     margin: 0 auto;
     padding: 1rem;
@@ -137,7 +137,8 @@
   .art {
     position: relative;
     flex: 1;
-    min-height: 140px;
+    min-height: 6.5rem;
+    overflow: hidden;
   }
   .cover {
     position: absolute;
@@ -162,7 +163,8 @@
   .how {
     position: absolute;
     left: 0.875rem;
-    bottom: 0.875rem;
+    /* Art under 9rem tall only has room for the name, so this drops out of sight below it. */
+    bottom: calc(0.875rem - max(0px, 9rem - 100%) * 100);
     padding: 0.375rem 0.75rem;
     border: 0;
     border-radius: 14px;

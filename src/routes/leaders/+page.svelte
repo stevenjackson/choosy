@@ -126,7 +126,7 @@
 <style>
   .screen {
     box-sizing: border-box;
-    min-height: 100dvh;
+    min-height: var(--screen, 100dvh);
     max-width: 390px;
     margin: 0 auto;
     padding: 2rem 1.25rem 1.5rem;

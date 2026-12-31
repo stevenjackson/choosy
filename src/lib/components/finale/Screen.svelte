@@ -10,7 +10,7 @@
 <style>
   main {
     box-sizing: border-box;
-    min-height: min(100dvh, 932px);
+    min-height: min(var(--screen, 100dvh), 932px);
     max-width: 390px;
     margin: 0 auto;
     padding: 1.25rem;

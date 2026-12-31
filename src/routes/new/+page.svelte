@@ -69,20 +69,20 @@
 <style>
   .screen {
     box-sizing: border-box;
-    min-height: min(100dvh, 932px);
+    min-height: min(var(--screen, 100dvh), 932px);
     max-width: 390px;
     margin: 0 auto;
-    padding: 1.25rem 1.25rem 0.75rem;
+    padding: 1rem 1.25rem 0.5rem;
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
+    gap: 0.75rem;
   }
 
   h1 {
     margin: 0;
-    font-size: 1.875rem;
+    font-size: 1.75rem;
     font-weight: 900;
-    line-height: 1.05;
+    line-height: 1;
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
@@ -91,7 +91,7 @@
     box-sizing: border-box;
     background: #ffffff;
     border-radius: 24px;
-    padding: 0.75rem 1.25rem;
+    padding: 0.5rem 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

@@ -51,7 +51,7 @@
     padding: 1rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    height: min(100dvh, 932px);
+    height: min(var(--screen, 100dvh), 932px);
   }
 
   .top {
