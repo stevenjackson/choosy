@@ -21,6 +21,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 export const actions: Actions = {
+  // Taking the hill counts as a yes on the challenger. No redirect: the page keeps its place.
+  take: async ({ request, locals }) => {
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const form = await request.formData();
+    const game = Number(form.get('game'));
+    if (!Number.isInteger(game) || game <= 0) return;
+
+    await voteStore().record({ session: session.id, person: locals.personId, game, choice: 'yes' });
+  },
+
   //crown the king
   crown: async ({ request, locals }) => {
     const session = await sessionStore().current();

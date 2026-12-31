@@ -6,26 +6,23 @@ Build a demo version of choosy with session access
 
 - hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
 
-- knife phase renders Knife component
-
-- finish winner page with re-roll
-- re-roll is the same as choose for me
 - what does "we're going to play this" do?
   - stores the session chosen_game_id, chosen_at
   - So if / and session choosen go to /winner and see the chosen winner
-  - Chosen winner page has a link to leaders
-  - leaders shows champions then top vote getters
-  - chosen on top with clear crown/pick whatever
-  - Button next to game name - Play this instead
-  - Changes the session chosen game
-- Finish champions battle
-- After trapdoors we have a winner - should end up on the winner page
-- But what if I really want to look at one of the other games, have I forgotten somehow?
-  - Idea after choosing we show you the winner page again with a link to contenders?
-  - And then contenders page has play this instead?
-- Tying during face off - just go to contenders page
-
-https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-4551f0a3dea8
+- Chosen winner page has a link to leaders
+- leaders shows:
+  - current winner
+  - champions ordered by reverse elimination order (finale)
+  - votes desc (out of what's left)
+  - winner on top with clear crown/pick whatever (if exists)
+  - if no winner (still in finale) make remaining games more prominent
+  - https://claude.ai/artifact/5cYTAouFLgtVLcnXp7mvux#artboard-291d48830a72
+  - champions tagged (Jun's champion) or whatever
+  - then votes received
+  -
+  - Button next to each game - Play this
+    - Obviously "selected" for the current winner, not actually clickable
+    - Changes the session chosen game, redirect to winner
 
 ## Build order
 

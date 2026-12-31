@@ -41,6 +41,15 @@ export const actions: Actions = {
       : null;
 
     await championStore().record(session.id, locals.personId, pick);
+    // Picking a champion counts as a yes on that game. "I'm easy" records no vote.
+    if (pick) {
+      await voteStore().record({
+        session: session.id,
+        person: locals.personId,
+        game: pick.game,
+        choice: 'yes'
+      });
+    }
     redirect(303, '/finale');
   },
 

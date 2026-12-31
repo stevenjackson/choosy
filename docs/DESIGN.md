@@ -109,7 +109,10 @@ Saves need other people. With one voter, this replaces Champion and Finale. A ta
 
 ### Winner
 
-- **We're playing this** ends the session.
+- **We're playing this** saves the game as the group's choice. Anyone can tap it, and it decides for everyone.
+- **You stay on the winner screen,** now showing the chosen game. Re-roll goes away, next courses stay, and a link to **Leaders** lets you change the choice.
+- **Everyone else gets there too.** Once a game is chosen, opening the app goes straight to it.
+- **Choosing doesn't end the session,** because the group may come back for the next course. **New session** ends it.
 - **Re-roll** flicks through the top six games on the group's fit list and lands on one at random. Roll as often as you like. Games can come up again.
 - **Rolling is just seeing what comes up.** Each phone rolls for itself, and nothing is decided until someone taps **We're playing this**.
 - **Back to the winner:** after re-rolling a finale or king of the hill winner, one tap brings it back.

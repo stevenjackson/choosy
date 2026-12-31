@@ -8,7 +8,6 @@ import {
   type Finale,
   type FinaleRow
 } from '#lib/core/finale';
-import type { TrapdoorStage } from '#lib/components/finale/Trapdoor.svelte';
 import type { KnifeRound } from '#lib/core/finale/knife-round';
 import { MAX_ROUNDS, replayFinale } from '#lib/core/finale/replay';
 import type { RoundOne, RoundOneStage } from '#lib/core/finale/round-one';
@@ -92,11 +91,12 @@ function asViewer(viewer: string, names: Map<string, string>) {
     return row.senders
       .map((person) => (person === viewer ? 'Yours' : (names.get(person) ?? '')))
       .join(' + ');
-  }
+  };
 
   return {
     holderOf: (row: FinaleRow) => holderOf(row, viewer, names),
-    savedBy: (personId: string) => personId === viewer ? 'You' : (names.get(personId) ?? 'Someone')
+    savedBy: (personId: string) =>
+      personId === viewer ? 'You' : (names.get(personId) ?? 'Someone')
   };
 }
 
@@ -201,7 +201,7 @@ function stageFor(
   stage: RoundOneStage,
   viewer: string,
   savedBy: (person: string) => string
-): TrapdoorStage {
+) {
   if (stage.kind === 'up') {
     const { kind, game, canSave, msLeft } = stage;
     return {

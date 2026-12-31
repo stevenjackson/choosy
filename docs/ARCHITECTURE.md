@@ -134,6 +134,7 @@ migrations/
 - **Guesses tell us which votes came from Hunch.** Scout is finished based on the other votes only, so a surprising hunch answer can't send someone back to Scout.
 - **This is the one place we store a score.** It's a record of what the app believed at the time, which we'd lose once the algorithm changes. Fit never reads it.
 - **`champions` has one row per person.** An empty game means "I'm easy". No row means they haven't chosen yet. `kind` is which card they picked, or `hill` for a king of the hill winner.
+- **Sending a champion, and taking the hill, also save a `yes` vote** on that game in `votes`, so they count in fit. "I'm easy" and holding the hill save no vote.
 - **What Champion and king of the hill offered isn't stored.** Deal three more passes the first three in the link. King of the hill runs on the client and saves only the winner, so a reload starts it over.
 - **`finale_rounds` has one row per round started.** Round 1 is the trapdoor. Rounds 2 to 4 are the knife deals. The first click starts a round for everyone.
 - **`finalists` is saved once, when round 1 starts.** It holds the lineup and each game's position, which is the order they come up in round 1, so late votes can't change a finale that's running. Until then the lineup is computed live. Each game has one row, however many people sent it. Who sent it comes from `champions`.

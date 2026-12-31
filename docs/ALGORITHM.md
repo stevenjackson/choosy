@@ -229,6 +229,8 @@ Deal three different games, leaving out any you said Nope to:
 
 **Deal three more** does the same again without the first three. **I'm easy** sends nothing. If everyone is easy, there's no finale, and the winner is the top of the fit list.
 
+**Sending a champion counts as a yes** on that game, the same as a Yes in Scout or Hunch, so it moves your fit and everyone's group fit. I'm easy records no vote.
+
 ## Finale
 
 **Lineup:** everyone's champions, plus two extras that nobody sent:
@@ -283,6 +285,7 @@ For one voter, instead of Champion and Finale.
 - Take three of their best matches, then their two best among games they haven't seen. Leave out any they said Nope to, and avoid two from the same family.
 - Order them weakest match first, so the strongest arrives last.
 - The game they tap holds the hill against the next one. Four taps give a winner.
+- **Taking the hill counts as a yes** on the challenger, the same as a Yes in Scout or Hunch. Holding the hill records nothing. The page doesn't reload, so the duel carries on where it was.
 
 ## Re-rolls and Pick for us
 

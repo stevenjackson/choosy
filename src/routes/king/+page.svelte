@@ -2,6 +2,7 @@
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { estimatedMinutes, OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
   import { gameFacts, type GameSummary } from '#lib/core/game';
+  import { enhance } from '$app/forms';
   import { untrack } from 'svelte';
   import type { PageProps } from './$types';
 
@@ -114,7 +115,19 @@
         {#if challenger.pitch}<p class="pitch">{challenger.pitch}</p>{/if}
         <p class="facts">{gameFacts(challenger)}</p>
         <p class="facts">{leaves(challenger)}</p>
-        <button type="button" class="action challenger-action" onclick={take}>Take the hill</button>
+        <form
+          method="POST"
+          action="?/take"
+          {@attach enhance(() => () => {})}
+          onsubmit={(event) => {
+            // A duel is already running: don't record a second take.
+            if (lost) return event.preventDefault();
+            take();
+          }}
+        >
+          <input type="hidden" name="game" value={challenger.id} />
+          <button type="submit" class="action challenger-action">Take the hill</button>
+        </form>
       </section>
     </div>
   {/if}
