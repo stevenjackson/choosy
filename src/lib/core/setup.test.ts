@@ -14,15 +14,40 @@ const game = (overrides: Partial<GameSummary>): GameSummary => ({
 
 describe('parseSetup', () => {
   it('reads valid players and time', () => {
-    expect(parseSetup({ players: '6', time: '120' })).toEqual({ players: 6, minutes: 120 });
-    expect(parseSetup({ players: '1', time: '240' })).toEqual({ players: 1, minutes: 240 });
+    expect(parseSetup({ players: '6', time: '120' })).toEqual({
+      players: 6,
+      minutes: 120,
+      party: false,
+      noDice: false,
+      shortSetup: false
+    });
+    expect(parseSetup({ players: '1', time: '240' })).toMatchObject({ players: 1, minutes: 240 });
   });
 
   it('falls back to the default for missing or invalid values', () => {
-    expect(parseSetup({})).toEqual({ players: 4, minutes: 60 });
-    expect(parseSetup({ players: '0', time: '61' })).toEqual({ players: 4, minutes: 60 });
-    expect(parseSetup({ players: '9', time: 'soon' })).toEqual({ players: 4, minutes: 60 });
-    expect(parseSetup({ players: '3.5' })).toEqual({ players: 4, minutes: 60 });
+    expect(parseSetup({})).toEqual({
+      players: 4,
+      minutes: 60,
+      party: false,
+      noDice: false,
+      shortSetup: false
+    });
+    expect(parseSetup({ players: '0', time: '61' })).toMatchObject({ players: 4, minutes: 60 });
+    expect(parseSetup({ players: '9', time: 'soon' })).toMatchObject({ players: 4, minutes: 60 });
+    expect(parseSetup({ players: '3.5' })).toMatchObject({ players: 4, minutes: 60 });
+  });
+
+  it('turns a filter on only when its value is 1', () => {
+    expect(parseSetup({ party: '1', noDice: '1', shortSetup: '1' })).toMatchObject({
+      party: true,
+      noDice: true,
+      shortSetup: true
+    });
+    expect(parseSetup({ party: 'yes', noDice: '0' })).toMatchObject({
+      party: false,
+      noDice: false,
+      shortSetup: false
+    });
   });
 });
 

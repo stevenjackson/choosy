@@ -8,7 +8,10 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ url, locals }) => {
   const setup = parseSetup({
     players: url.searchParams.get('players'),
-    time: url.searchParams.get('time')
+    time: url.searchParams.get('time'),
+    party: url.searchParams.get('party'),
+    noDice: url.searchParams.get('noDice'),
+    shortSetup: url.searchParams.get('shortSetup')
   });
   const games = await gameCatalog().listGames();
   const shelf = pickShelf(games).map((game) => ({
@@ -26,7 +29,10 @@ export const actions: Actions = {
   default: async ({ request, url }) => {
     const setup = parseSetup({
       players: url.searchParams.get('players'),
-      time: url.searchParams.get('time')
+      time: url.searchParams.get('time'),
+      party: url.searchParams.get('party'),
+      noDice: url.searchParams.get('noDice'),
+      shortSetup: url.searchParams.get('shortSetup')
     });
     const openedWith = (await request.formData()).get('openedWith');
     await sessionStore().start(

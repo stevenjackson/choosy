@@ -22,15 +22,32 @@ export function timeLabel(minutes: number): string {
 export type Setup = {
   players: number;
   minutes: number;
+  // Advanced filters
+  party?: boolean;
+  noDice?: boolean;
+  shortSetup?: boolean;
 };
 
 export const PLAYER_MIN = 1;
 export const PLAYER_MAX = 8;
 
-export const DEFAULT_SETUP: Setup = { players: 4, minutes: 60 };
+export const DEFAULT_SETUP: Setup = {
+  players: 4,
+  minutes: 60,
+  party: false,
+  noDice: false,
+  shortSetup: false
+};
 
 // Reads the setup from query text. Anything missing or out of range falls back to the default.
-export function parseSetup(raw: { players?: string | null; time?: string | null }): Setup {
+// A filter is on only when its value is '1', so a missing or odd value keeps it off.
+export function parseSetup(raw: {
+  players?: string | null;
+  time?: string | null;
+  party?: string | null;
+  noDice?: string | null;
+  shortSetup?: string | null;
+}): Setup {
   const players = Number(raw.players);
   const minutes = Number(raw.time);
   return {
@@ -38,7 +55,12 @@ export function parseSetup(raw: { players?: string | null; time?: string | null 
       Number.isInteger(players) && players >= PLAYER_MIN && players <= PLAYER_MAX
         ? players
         : DEFAULT_SETUP.players,
-    minutes: (TIME_OPTIONS as readonly number[]).includes(minutes) ? minutes : DEFAULT_SETUP.minutes
+    minutes: (TIME_OPTIONS as readonly number[]).includes(minutes)
+      ? minutes
+      : DEFAULT_SETUP.minutes,
+    party: raw.party === '1',
+    noDice: raw.noDice === '1',
+    shortSetup: raw.shortSetup === '1'
   };
 }
 

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { PLAYER_MAX, PLAYER_MIN } from '#lib/core/setup';
+  import { PLAYER_MAX, PLAYER_MIN, type Setup } from '#lib/core/setup';
   import { TIME_OPTIONS } from '#lib/core/setup';
   import Shelf from '#lib/components/Shelf.svelte';
   import Stepper from '#lib/components/Stepper.svelte';
@@ -15,8 +16,25 @@
   const openedWith = untrack(() => data.sessionId);
 
   // The setup lives in the query string, so each control links to the page with its own value changed.
-  const setupHref = (players: number, minutes: number) =>
-    resolve(`/new?${new URLSearchParams({ players: String(players), time: String(minutes) })}`);
+  // Filters are only written when on, so the default setup keeps a plain URL.
+  const FILTERS = [
+    { key: 'party', label: 'Party game' },
+    { key: 'noDice', label: 'No dice' },
+    { key: 'shortSetup', label: 'Short setup' }
+  ] as const;
+
+  const setupHref = (setup: Setup) => {
+    const params = new URLSearchParams({
+      players: String(setup.players),
+      time: String(setup.minutes)
+    });
+    for (const { key } of FILTERS) if (setup[key]) params.set(key, '1');
+    return resolve(`/new?${params}`);
+  };
+
+  // A checkbox change reloads the page with that one filter flipped.
+  const toggleFilter = (key: (typeof FILTERS)[number]['key'], on: boolean) =>
+    goto(setupHref({ ...data.setup, [key]: on }));
 
   // Back can restore this page from memory with an old openedWith. Going back to change the setup should start over, so reload.
   function reloadIfRestored(event: PageTransitionEvent) {
@@ -39,15 +57,33 @@
         value={data.setup.players}
         min={PLAYER_MIN}
         max={PLAYER_MAX}
-        hrefFor={(players: number) => setupHref(players, data.setup.minutes)}
+        hrefFor={(players: number) => setupHref({ ...data.setup, players })}
       />
     </div>
 
     <TimeSlider
       value={data.setup.minutes}
       options={TIME_OPTIONS}
-      hrefFor={(minutes: number) => setupHref(data.setup.players, minutes)}
+      hrefFor={(minutes: number) => setupHref({ ...data.setup, minutes })}
     />
+
+    <details class="advanced">
+      <summary>Advanced</summary>
+      {#each FILTERS as { key, label } (key)}
+        <button
+          type="button"
+          class="row filter"
+          role="switch"
+          aria-checked={data.setup[key] ?? false}
+          onclick={() => toggleFilter(key, !(data.setup[key] ?? false))}
+        >
+          <span class="label">{label}</span>
+          <span class="switch {data.setup[key] ? 'on' : ''}" aria-hidden="true">
+            <span class="knob"></span>
+          </span>
+        </button>
+      {/each}
+    </details>
   </div>
 
   <!-- The setup travels in the URL, so the first pick starts from the same numbers. -->
@@ -104,6 +140,68 @@
   .label {
     font-size: 1rem;
     font-weight: 700;
+  }
+  .advanced summary {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .advanced summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A chevron on the right says the summary opens, and turns when it's open. */
+  .advanced summary::after {
+    content: '▸';
+    margin-left: auto;
+    font-size: 1.75rem;
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+  .advanced[open] summary::after {
+    transform: rotate(90deg);
+  }
+  .filter {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 51px;
+    height: 31px;
+    border-radius: 999px;
+    background: #d1d1d6;
+    transition: background 0.2s;
+  }
+  .switch.on {
+    background: #1d1a2b;
+  }
+  .knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+  }
+  .switch.on .knob {
+    transform: translateX(20px);
   }
   .start-form {
     margin-top: auto;
