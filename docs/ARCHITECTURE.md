@@ -194,7 +194,7 @@ migrations/
 
 - One session is open at a time, enforced by the database.
 - Opening the app joins the open session.
-- "We're playing this" ends the session and records the game.
+- "We're playing this" records the chosen game but doesn't end the session. **New session** ends it.
 - A session with one voter after Hunch goes to king of the hill. Otherwise it goes to Champion.
 - Someone starts the finale by hand. That time is saved with round 1.
 - After about 12 hours without a vote, the app offers to start a new one.
@@ -263,5 +263,4 @@ Family use should be far below these. Ten photos for each of 120 games, at about
 
 ## Open questions
 
-- **When does a session end?** "We're playing this" ends it now, but next courses mean the group may come back after the first game.
 - **What if someone joins late,** after the session has gone to king of the hill, or after the finale has started?

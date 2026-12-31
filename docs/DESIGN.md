@@ -258,7 +258,6 @@ Tapping a fact swaps the row for its answers.
 - **Two taps for a direction:** does it feel slow compared with one?
 - **Leaders reorder as you vote:** should rows hold still until you leave the screen?
 - **Who knows which games:** the prototype assumes you know a game unless you say otherwise. Better to record it once per person, outside a session?
-- **Ending a session:** can anyone tap "We're playing this", or only the person who started it?
 - **Running out of cards:** repeat games, or send people to Leaders as the prototype does?
 
 ## Not in the prototype yet

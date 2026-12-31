@@ -6,10 +6,8 @@ Build a demo version of choosy with session access
 
 - hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
 
-- what does "we're going to play this" do?
-  - stores the session chosen_game_id, chosen_at
-  - So if / and session choosen go to /winner and see the chosen winner
-- Chosen winner page has a link to leaders
+- fix max height anywhere we can
+
 - leaders shows:
   - current winner
   - champions ordered by reverse elimination order (finale)
