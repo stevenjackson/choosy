@@ -1,13 +1,15 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { freshGameCatalog } from '#lib/wiring.server';
+import { demo, freshGameCatalog } from '#lib/wiring.server';
 import { changedTraits } from '#lib/core/game-changes';
 import type { GameSummary } from '#lib/core/game';
 import { TRAITS } from '#lib/core/traits';
 import { parseChoice } from '#lib/core/traits/choice';
 import type { Actions, PageServerLoad } from './$types';
 
-// Finds one game in the catalog, or 404s.
+// Finds one game in the catalog, or 404s. The page and the save both start here, so this also turns off editing in the demo.
 const findGame = async (id: string): Promise<GameSummary> => {
+  if (demo) error(404, 'No such game');
+
   const games = await freshGameCatalog().listGames();
   const game = games.find((candidate) => candidate.id === Number(id));
   if (!game) error(404, 'No such game');
