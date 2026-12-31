@@ -6,6 +6,7 @@
   import ScoutShelf from '#lib/components/ScoutShelf.svelte';
   import SetupBadge from '#lib/components/SetupBadge.svelte';
   import { traitLabels } from '#lib/core/traits';
+  import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
 
@@ -41,7 +42,8 @@
     {/if}
   </h2>
 
-  <form method="POST" class="pick">
+  <!-- Enhanced so a vote updates this page in place, which lets the shelf's spines fall. -->
+  <form method="POST" class="pick" {@attach enhance()}>
     <input type="hidden" name="until" value={data.until} />
     <div class="card">
       <div class="art">
@@ -80,7 +82,7 @@
     {/if}
   </form>
   <!-- The preference choices submit this form by id, so no JavaScript is needed to record them. -->
-  <form id="preference" method="POST" action="?/preference" hidden>
+  <form id="preference" method="POST" action="?/preference" hidden {@attach enhance()}>
     <input type="hidden" name="trait" value={open?.name ?? ''} />
     <input type="hidden" name="until" value={data.until} />
   </form>
