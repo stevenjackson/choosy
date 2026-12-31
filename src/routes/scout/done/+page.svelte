@@ -9,7 +9,7 @@
   <title>Scout done · Choosy</title>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="purple">
   <div class="count">
     <p class="number">{data.gamesLeft}</p>
     <p class="caption">games left, down from {data.gamesStart}</p>
@@ -34,8 +34,6 @@
     padding: 1.5rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    background: #674f97;
-    color: #ffffff;
   }
 
   .count {

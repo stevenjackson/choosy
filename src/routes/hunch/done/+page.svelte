@@ -18,7 +18,7 @@
 </svelte:head>
 
 {#if data.others.length > 0}
-  <main class="screen">
+  <main class="screen" data-page="brick">
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
@@ -37,7 +37,7 @@
     </div>
   </main>
 {:else}
-  <main class="screen king">
+  <main class="screen king" data-page="sky">
     <div class="count">
       <p class="number">{data.gamesLeft}</p>
       <p class="caption">
@@ -65,8 +65,6 @@
     padding: 1.5rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    background: #c8432f;
-    color: #ffffff;
   }
 
   .count {
@@ -120,10 +118,6 @@
     cursor: pointer;
   }
 
-  .king {
-    background: #c5dfe8;
-    color: #1d1a2b;
-  }
   .king .deal {
     background: #1d1a2b;
     color: #ffffff;

@@ -69,7 +69,7 @@
   <title>King of the hill · Choosy</title>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="sky">
   <div class="top">
     <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
@@ -142,8 +142,6 @@
     padding: 1.25rem 1.25rem 0;
     display: flex;
     flex-direction: column;
-    background: #c5dfe8;
-    color: #1d1a2b;
     overflow: hidden;
   }
 
@@ -221,7 +219,7 @@
     border-color: #f5c451;
   }
   .card.challenger {
-    background: #634f96;
+    background: #664f99;
     color: #ffffff;
     z-index: 1;
   }

@@ -5,7 +5,7 @@
   const { children }: { children: Snippet } = $props();
 </script>
 
-<main>{@render children()}</main>
+<main data-page="ink">{@render children()}</main>
 
 <style>
   main {
@@ -18,7 +18,5 @@
     flex-direction: column;
     gap: 1rem;
     overflow: hidden;
-    background: #1d1a2b;
-    color: #ffffff;
   }
 </style>

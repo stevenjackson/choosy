@@ -65,7 +65,7 @@
   <title>Winner · Choosy</title>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="ink">
   <section class="top" style:background={coverColor(game.name)}>
     <p class="source">{source}</p>
     <h1>{game.name}</h1>
@@ -122,8 +122,6 @@
     max-width: 390px;
     margin: 0 auto;
     min-height: 100vh;
-    background: #1a1d2c;
-    color: #ffffff;
     font-family: 'Rubik', system-ui, sans-serif;
   }
 
@@ -185,7 +183,7 @@
     border: 0;
     border-radius: 999px;
     background: #f5c451;
-    color: #1a1d2c;
+    color: #1d1a2b;
     font: inherit;
     font-size: 1.5rem;
     font-weight: 800;

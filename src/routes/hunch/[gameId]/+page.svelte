@@ -27,7 +27,7 @@
   <title>Hunch · Choosy</title>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="purple">
   <div class="top">
     <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
@@ -131,8 +131,6 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    background: #674f97;
-    color: #ffffff;
   }
 
   .top {

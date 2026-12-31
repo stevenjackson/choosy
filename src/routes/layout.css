@@ -1,8 +1,41 @@
 @import 'tailwindcss';
 
+/* A page picks its color with data-page on its <main>. Without one it gets marigold.
+   On a phone the body paints the whole screen, and page containers stay transparent on top of it. */
 body {
+  --page: #ffc531;
+  --page-text: #1d1a2b;
   margin: 0;
-  background: #ffc531;
-  color: #1d1a2b;
+  background: var(--page);
+  color: var(--page-text);
   font-family: 'Rubik', system-ui, sans-serif;
+}
+
+body:has([data-page='ink']) {
+  --page: #1d1a2b;
+  --page-text: #ffffff;
+}
+body:has([data-page='brick']) {
+  --page: #c8402f;
+  --page-text: #ffffff;
+}
+body:has([data-page='purple']) {
+  --page: #664f99;
+  --page-text: #ffffff;
+}
+body:has([data-page='sky']) {
+  --page: #c5dfe8;
+}
+
+/* Wider than a phone, the page is a box on a darker shade of its own color. */
+@media (min-width: 480px) {
+  body {
+    background: color-mix(in srgb, var(--page) 75%, #000000);
+  }
+  body:has([data-page='ink']) {
+    background: color-mix(in srgb, var(--page) 45%, #000000);
+  }
+  main {
+    background: var(--page);
+  }
 }

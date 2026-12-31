@@ -6,7 +6,7 @@
   const { waiting, onadvance }: { waiting: WaitingVoter[]; onadvance?: () => void } = $props();
 </script>
 
-<main class="screen">
+<main class="screen" data-page="ink">
   <h1>Hold on!</h1>
 
   <p class="status">Waiting on...</p>
@@ -29,8 +29,6 @@
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    background: #1d1a2b;
-    color: #ffffff;
   }
 
   h1 {

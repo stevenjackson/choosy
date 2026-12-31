@@ -12,7 +12,7 @@
   }: { players: number; minutes: number; champions: FinaleChampion[] } = $props();
 </script>
 
-<main class="screen">
+<main class="screen" data-page="ink">
   <div class="top">
     <SetupBadge {players} {minutes} />
   </div>
@@ -52,8 +52,6 @@
     padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    background: #1d1a2b;
-    color: #ffffff;
   }
 
   .top {
@@ -126,7 +124,7 @@
   .warning {
     margin: 1.25rem 0 0;
     padding: 0.9rem 1rem;
-    border-left: 4px solid #c8432f;
+    border-left: 4px solid #c8402f;
     border-radius: 8px;
     background: rgb(200 67 47 / 0.15);
   }

@@ -24,7 +24,7 @@
   <title>Champion · Choosy</title>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="brick">
   <div class="top">
     <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
@@ -93,8 +93,6 @@
     padding: 1.25rem 1.25rem 1.25rem;
     display: flex;
     flex-direction: column;
-    background: #c8432f;
-    color: #ffffff;
   }
 
   .top {

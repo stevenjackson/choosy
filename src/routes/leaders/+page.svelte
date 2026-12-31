@@ -49,16 +49,9 @@
 
 <svelte:head>
   <title>Leaders · Choosy</title>
-  <!-- The page takes the winner's ink, so the crown sits on ink. Removed again when leaving the page. -->
-  <style>
-    body {
-      background: #1d1a2b;
-      color: #ffffff;
-    }
-  </style>
 </svelte:head>
 
-<main class="screen">
+<main class="screen" data-page="ink">
   <div class="top">
     <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <a class="again" href={resolve('/new')}>New session</a>
@@ -137,7 +130,6 @@
     max-width: 390px;
     margin: 0 auto;
     padding: 2rem 1.25rem 1.5rem;
-    background: #1a1d2c;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
@@ -207,7 +199,7 @@
     padding: 1.25rem;
     border-radius: 20px;
     color: #ffffff;
-    background: #2a2638;
+    background: #2a263b;
   }
   .tie {
     list-style: none;
