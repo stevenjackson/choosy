@@ -1,4 +1,4 @@
-import type { Finalist, Move } from '#lib/core/finale';
+import type { Finalist, Move, Round } from '#lib/core/finale';
 import type { FinaleStore } from '#lib/ports/finale';
 
 // Round 1 and its lineup are saved in one D1 batch, which runs as a single transaction.
@@ -53,26 +53,35 @@ export const d1FinaleStore = (db: D1Database): FinaleStore => ({
     return meta.changes === 1;
   },
 
-  // One batch, so the round, its finalists and its moves all come from the same moment.
+  // One batch, so the rounds, the finalists and the moves all come from the same moment.
   async forSession(session) {
     const [rounds, finalists, moves] = await db.batch([
-      db.prepare('SELECT started FROM finale_rounds WHERE session = ? AND round = 1').bind(session),
+      db
+        .prepare('SELECT round, started, knife FROM finale_rounds WHERE session = ? ORDER BY round')
+        .bind(session),
       db
         .prepare('SELECT game, source FROM finalists WHERE session = ? ORDER BY position')
         .bind(session),
       db
         .prepare(
-          'SELECT person, game, time FROM finale_moves WHERE session = ? AND round = 1 ORDER BY time'
+          'SELECT round, person, game, time FROM finale_moves WHERE session = ? ORDER BY time'
         )
         .bind(session)
     ]);
 
-    const round = (rounds.results as { started: number }[])[0];
-    if (!round) return null;
+    if (!rounds.results.length) return null;
+
+    const roundRows = rounds.results as (Omit<Round, 'moves'> & { round: number })[];
+    const moveRows = moves.results as (Move & { round: number })[];
     return {
-      started: round.started,
       finalists: finalists.results as Finalist[],
-      moves: moves.results as Move[]
+      rounds: roundRows.map(({ round, started, knife }) => ({
+        started,
+        knife,
+        moves: moveRows
+          .filter((move) => move.round === round)
+          .map(({ person, game, time }) => ({ person, game, time }))
+      }))
     };
   }
 });

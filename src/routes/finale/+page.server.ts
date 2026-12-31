@@ -59,8 +59,8 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
   const { stage, saved, fallen } = replayRoundOne({
     finalists: finale.finalists.map(({ game }) => game),
     champions,
-    moves: finale.moves,
-    started: finale.started,
+    moves: finale.rounds[0].moves,
+    started: finale.rounds[0].started,
     now: Date.now()
   });
 
@@ -205,8 +205,8 @@ export const actions: Actions = {
     const { stage } = replayRoundOne({
       finalists: finale.finalists.map(({ game }) => game),
       champions,
-      moves: finale.moves,
-      started: finale.started,
+      moves: finale.rounds[0].moves,
+      started: finale.rounds[0].started,
       now
     });
 

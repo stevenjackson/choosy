@@ -20,11 +20,14 @@ export type Move = { person: string; game: number; time: number };
 
 export type Finalist = { game: number; source: 'champion' | 'wildcard' | 'house' };
 
-// A finale that has started, with everything needed to replay round 1.
+// A round that has started. knife is the person id of whoever holds it, or null in round 1, the trapdoor.
+// It's a secret, so a round must never be sent to a phone.
+export type Round = { started: number; knife: string | null; moves: Move[] };
+
+// A finale that has started, with everything needed to replay it.
 export type Finale = {
-  started: number;
   finalists: Finalist[]; // in position order
-  moves: Move[]; // round 1 only
+  rounds: Round[]; // in order: the trapdoor, then any knife rounds. Never empty
 };
 
 // Each champion counts as a yes on its game, so the group fit sees what the group chose.

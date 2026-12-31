@@ -19,13 +19,12 @@ const ROOT = 2;
 const AZUL = 3;
 
 const STARTED: Finale = {
-  started: START,
   finalists: [
     { game: ROOT, source: 'champion' },
     { game: WILD, source: 'wildcard' },
     { game: AZUL, source: 'champion' }
   ],
-  moves: []
+  rounds: [{ started: START, knife: null, moves: [] }]
 };
 
 // The action always ends in a redirect, which SvelteKit throws.
@@ -79,10 +78,13 @@ describe('saving a game from the trapdoor', () => {
   });
 
   it('refuses a second save by the same person', async () => {
-    finale.mockResolvedValue({
-      ...STARTED,
-      moves: [{ person: 'jun', game: ROOT, time: START + 1000 }]
-    });
+    const saved: Finale = {
+      finalists: STARTED.finalists,
+      rounds: [
+        { started: START, knife: null, moves: [{ person: 'jun', game: ROOT, time: START + 1000 }] }
+      ]
+    };
+    finale.mockResolvedValue(saved);
     await save('jun', WILD, 4000);
     expect(recordMove).not.toHaveBeenCalled();
   });
