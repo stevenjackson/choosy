@@ -51,6 +51,12 @@ export function replayFinale(finale: Finale, champions: Champion[], now: number)
   return { step, standing, fallen };
 }
 
+// The finalists for the leaders page. standing is what's still in play, in position order: more than one game
+// means a tie, so the page can make them prominent. fallen is newest first, so the last to fall comes first.
+export function finalistOrder(replay: FinaleReplay): { standing: number[]; fallen: number[] } {
+  return { standing: [...replay.standing], fallen: [...replay.fallen].reverse() };
+}
+
 // What comes after a round that's over.
 function stepAfter(round: number, standing: number[]): FinaleStep {
   if (standing.length === 1) return { kind: 'winner', game: standing[0] };
