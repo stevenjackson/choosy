@@ -112,6 +112,11 @@ describe('when someone else starts a new session', () => {
     expect(cookies.get(SESSION)).toBe('new');
   });
 
+  it('hands the current session to the page', async () => {
+    const { locals } = await run(onOldSession);
+    expect(locals.session).toEqual({ id: 'new' });
+  });
+
   it('lets a vote for the current session through', async () => {
     const { resolve } = await run({ ...onOldSession, [SESSION]: 'new' }, 'POST', '/scout/[game]');
     expect(resolve).toHaveBeenCalled();

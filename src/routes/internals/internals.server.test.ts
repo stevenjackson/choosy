@@ -4,7 +4,8 @@ import type { Vote } from '#lib/core/votes';
 import { load } from './+page.server';
 import type { PageData } from './$types';
 
-const current = vi.fn();
+// What the hook puts in locals.
+let session: { id: string; players: number; minutes: number } | null;
 const forSession = vi.fn();
 const games: GameSummary[] = [1, 2, 3].map((id) => ({
   id,
@@ -17,7 +18,6 @@ const games: GameSummary[] = [1, 2, 3].map((id) => ({
   teamMode: 'co-op'
 }));
 vi.mock('#lib/wiring.server', () => ({
-  sessionStore: () => ({ current }),
   voteStore: () => ({ forSession }),
   gameCatalog: () => ({ listGames: () => Promise.resolve(games) }),
   peopleStore: () => ({ names: () => Promise.resolve(new Map([['p1', 'Ada']])) })
@@ -33,16 +33,16 @@ const vote = (id: string, person: string, overrides: Partial<Vote> = {}): Vote =
   ...overrides
 });
 
-const loaded = async () => (await load({} as never)) as PageData;
+const loaded = async () => (await load({ locals: { session } } as never)) as PageData;
 
 describe('internals load', () => {
   beforeEach(() => {
-    current.mockReset().mockResolvedValue({ id: 's1', players: 4, minutes: 60 });
+    session = { id: 's1', players: 4, minutes: 60 };
     forSession.mockReset().mockResolvedValue([]);
   });
 
   it('goes home when there is no current session', async () => {
-    current.mockResolvedValue(null);
+    session = null;
     await expect(loaded()).rejects.toMatchObject({ location: '/' });
   });
 

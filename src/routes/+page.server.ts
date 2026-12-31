@@ -1,10 +1,10 @@
 import { redirect } from '@sveltejs/kit';
 import { winnerOf } from '#lib/core/winner';
-import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { championStore, gameCatalog, voteStore } from '#lib/wiring.server';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(307, '/new');
 
   const [votes, champions, games] = await Promise.all([

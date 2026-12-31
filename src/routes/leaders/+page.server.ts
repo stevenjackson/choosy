@@ -17,7 +17,7 @@ import type { Actions, PageServerLoad } from './$types';
 // then the fallen, last to fall first), then the rest by Yes votes.
 // names and viewer let the page say whose champion each one was.
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const [games, votes, champions, finale, names] = await Promise.all([
@@ -47,8 +47,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 export const actions: Actions = {
   // "Play this": the group chose this game for the session. The winner page then shows it.
-  play: async ({ request }) => {
-    const session = await sessionStore().current();
+  play: async ({ request, locals }) => {
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const form = await request.formData();

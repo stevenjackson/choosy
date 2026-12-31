@@ -7,7 +7,6 @@ import { actions } from './+page.server';
 const finale = vi.fn();
 const recordMove = vi.fn();
 vi.mock('#lib/wiring.server', () => ({
-  sessionStore: () => ({ current: () => Promise.resolve({ id: 'session' }) }),
   championStore: () => ({
     forSession: () =>
       Promise.resolve(['mo', 'jun', 'kit'].map((person) => ({ person, pick: null })))
@@ -36,7 +35,7 @@ const pick = async (person: string, game: number, after: number) => {
   body.set('game', String(game));
   const request = new Request('http://localhost/finale?/pick', { method: 'POST', body });
   await expect(
-    actions.pick({ request, locals: { personId: person } } as never)
+    actions.pick({ request, locals: { personId: person, session: { id: 'session' } } } as never)
   ).rejects.toMatchObject({ location: '/finale' });
 };
 

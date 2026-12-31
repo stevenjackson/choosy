@@ -1,12 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, voteStore } from '#lib/wiring.server';
 import { nextScoutGame } from '#lib/core/scout';
 import type { PersonInput } from '#lib/core/input';
 import type { PageServerLoad } from './$types';
 
 // Sends the person to the next game to scout. Pick decides whether scouting is needed at all.
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();

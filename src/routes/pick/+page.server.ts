@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, voteStore } from '#lib/wiring.server';
 import type { PersonInput } from '#lib/core/input';
 import { scoutDone } from '#lib/core/scout';
 import { hunchDone } from '#lib/core/hunch';
@@ -7,7 +7,7 @@ import type { PageServerLoad } from './$types';
 
 // Picks a game for this person and sends them to its page
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();

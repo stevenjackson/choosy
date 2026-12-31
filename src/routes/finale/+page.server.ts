@@ -18,7 +18,6 @@ import {
   finaleStore,
   gameCatalog,
   peopleStore,
-  sessionStore,
   voteStore
 } from '#lib/wiring.server';
 import type { Actions, PageServerLoad } from './$types';
@@ -39,7 +38,7 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
   // The page re-runs this load when it polls, so every phone follows the shared state.
   depends('finale:state');
 
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const [{ votes, champions, games }, names, finale] = await Promise.all([
@@ -217,8 +216,8 @@ function stageFor(stage: RoundOneStage, viewer: string, savedBy: (person: string
 
 // Opens the trapdoor: saves the lineup in trapdoor order and round 1 together. A second click saves nothing.
 export const actions: Actions = {
-  start: async () => {
-    const session = await sessionStore().current();
+  start: async ({ locals }) => {
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const { votes, champions, games } = await lineupInputs(session.id);
@@ -235,9 +234,9 @@ export const actions: Actions = {
 
   // Starts the next knife round with a random knife holder. The button sends the round it's starting, so a slow
   // second tap can't start the one after. A refused deal does nothing: the page reloads and shows what really happened.
-  deal: async ({ request }) => {
+  deal: async ({ request, locals }) => {
     const now = Date.now();
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const [form, champions, finale] = await Promise.all([
@@ -263,7 +262,7 @@ export const actions: Actions = {
     const now = Date.now();
     const person = locals.personId;
 
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const [form, champions, finale] = await Promise.all([
@@ -293,7 +292,7 @@ export const actions: Actions = {
     const now = Date.now();
     const person = locals.personId;
 
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const [form, champions, finale] = await Promise.all([

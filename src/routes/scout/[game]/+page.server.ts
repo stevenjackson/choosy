@@ -1,5 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
-import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, voteStore } from '#lib/wiring.server';
 import { traitsFor } from '#lib/core/scout';
 import type { Choice } from '#lib/ports/votes';
 import type { TraitName } from '#lib/core/traits';
@@ -7,7 +7,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 // Shows one game. The trait being answered comes from the URL (?trait=playtime), so opening it keeps the same game.
 export const load: PageServerLoad = async ({ params, url, locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();
@@ -25,7 +25,7 @@ export const actions: Actions = {
   // Records the yes or nope for this game, then picks again.
   choice: async (event) => {
     const form = await event.request.formData();
-    const session = await sessionStore().current();
+    const session = event.locals.session;
     if (!session) redirect(303, '/');
 
     await voteStore().record({
@@ -40,7 +40,7 @@ export const actions: Actions = {
   // Records an answer about one trait of this game. Just right stays on the game; anything else picks again.
   preference: async (event) => {
     const form = await event.request.formData();
-    const session = await sessionStore().current();
+    const session = event.locals.session;
     if (!session) redirect(303, '/');
 
     const game = Number(event.params.game);

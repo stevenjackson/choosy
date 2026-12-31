@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { championStore, gameCatalog, voteStore } from '#lib/wiring.server';
 import { kingContenders } from '#lib/core/champion';
 import type { PersonInput } from '#lib/core/input';
 import type { Actions, PageServerLoad } from './$types';
@@ -7,7 +7,7 @@ import type { Actions, PageServerLoad } from './$types';
 const KING_GAMES = 5;
 
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();
@@ -23,7 +23,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 export const actions: Actions = {
   // Taking the hill counts as a yes on the challenger. No redirect: the page keeps its place.
   take: async ({ request, locals }) => {
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const form = await request.formData();
@@ -35,7 +35,7 @@ export const actions: Actions = {
 
   //crown the king
   crown: async ({ request, locals }) => {
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const form = await request.formData();

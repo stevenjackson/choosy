@@ -6,7 +6,6 @@ import { load, type FinaleData } from './+page.server';
 
 const finale = vi.fn();
 vi.mock('#lib/wiring.server', () => ({
-  sessionStore: () => ({ current: () => Promise.resolve({ id: 's', players: 4, minutes: 60 }) }),
   championStore: () => ({
     forSession: () => Promise.resolve(PLAYERS.map((person) => ({ person, pick: null })))
   }),
@@ -70,7 +69,10 @@ const seenBy = async (
     ]
   };
   finale.mockResolvedValue(started);
-  return load({ locals: { personId: viewer }, depends: () => undefined } as never);
+  return load({
+    locals: { personId: viewer, session: { id: 's', players: 4, minutes: 60 } },
+    depends: () => undefined
+  } as never);
 };
 
 describe('the knife round, as each phone sees it', () => {

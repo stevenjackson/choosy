@@ -12,6 +12,10 @@ Build a demo version of choosy with session access
 
 - move intermission up so the deal button stays at the same height that use rope does
 
+- advanced options on new
+  - no dice rolling
+  - short setup
+
 ## Build order
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.

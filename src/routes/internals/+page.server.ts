@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, peopleStore, voteStore } from '#lib/wiring.server';
 import { beliefsFor, type Belief } from '#lib/core/beliefs';
 import type { GameSummary } from '#lib/core/game';
 import { personVotes, type Vote } from '#lib/core/votes';
@@ -36,8 +36,8 @@ const factLabels = (game: GameSummary): string[] =>
   gameTraits(game).map((trait) => traitLabels({ ...trait, options: [] }).value);
 
 // What the algorithm thinks each voter in the current session wants. Read-only, and shows everyone's votes.
-export const load: PageServerLoad = async () => {
-  const session = await sessionStore().current();
+export const load: PageServerLoad = async ({ locals }) => {
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const [games, votes, names] = await Promise.all([

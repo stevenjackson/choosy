@@ -3,12 +3,12 @@ import type { Finale } from '#lib/core/finale';
 import { COUNTDOWN_MS } from '#lib/core/finale/round-one';
 import { actions } from './+page.server';
 
-const current = vi.fn();
+// What the hook puts in locals.
+let session: { id: string; players: number; minutes: number } | null;
 const champions = vi.fn();
 const finale = vi.fn();
 const recordMove = vi.fn();
 vi.mock('#lib/wiring.server', () => ({
-  sessionStore: () => ({ current }),
   championStore: () => ({ forSession: champions }),
   finaleStore: () => ({ forSession: finale, recordMove })
 }));
@@ -34,7 +34,7 @@ const save = async (person: string, game: number, after: number): Promise<string
   body.set('game', String(game));
   const request = new Request('http://localhost/finale?/save', { method: 'POST', body });
   try {
-    await actions.save({ request, locals: { personId: person } } as never);
+    await actions.save({ request, locals: { personId: person, session } } as never);
   } catch (thrown) {
     const { location } = thrown as { location?: string };
     if (!location) throw thrown;
@@ -47,7 +47,7 @@ describe('saving a game from the trapdoor', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     recordMove.mockReset().mockResolvedValue(true);
-    current.mockReset().mockResolvedValue({ id: 'session', players: 4, minutes: 60 });
+    session = { id: 'session', players: 4, minutes: 60 };
     champions.mockReset().mockResolvedValue([
       { person: 'mo', pick: { game: ROOT, kind: 'best' } },
       { person: 'jun', pick: { game: AZUL, kind: 'best' } }

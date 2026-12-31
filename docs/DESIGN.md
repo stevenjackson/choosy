@@ -136,6 +136,8 @@ The winner is the main course. If it leaves time over, the app fills the rest of
 - Player stepper (2 to 8) and time slider (15 min to 4 hours).
 - A shelf of game spines. Games that don't fit fade and drop as you adjust.
 - The start button shows how many games fit.
+- Below it, a link joins the session already running. It says **Rejoin session** when there is one.
+- **The setup badge** ("4 players, 1 hour") sits top left on Scout, Hunch, Champion, king of the hill, the finale lineup and Leaders. Tapping it opens Setup on the same numbers. Starting from there makes a new session for everyone.
 
 ### Cards
 
@@ -233,10 +235,13 @@ Tapping a fact swaps the row for its answers.
 | Lilac grey    | `#ECEAF2` | Quiet buttons and tags on white               |
 | Pale marigold | `#FFE9A8` | "Just right"                                  |
 | Brick red     | `#C8402F` | Champion background                           |
+| Purple        | `#664F99` | Hunch background                              |
+| Sky blue      | `#C5DFE8` | King of the hill background                   |
 
 - **Type:** Rubik. 900 for titles and game names, 700 for buttons, 400 to 500 for body. Nothing below 13px.
 - **Shape:** 24px corners on cards, 18px on fact buttons, full pills for actions.
 - **Layout:** designed at 390 × 844, one-handed, with main actions near the bottom.
+- **Page color:** set with `data-page` on `<main>`. The colors live in `layout.css`. On a phone the color fills the screen. From 480px wide, the page is a box on a darker shade of its own color.
 - **Covers:** prototype art is a stand-in. Real box covers will need a layout that doesn't print the name over them.
 - **Motion:** short (250ms), and off when the phone asks for reduced motion.
 

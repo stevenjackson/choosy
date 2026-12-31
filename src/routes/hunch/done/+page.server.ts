@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, peopleStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, peopleStore, voteStore } from '#lib/wiring.server';
 import { voters } from '#lib/core/voters';
 import { matchesFor } from '#lib/core/matches';
 import type { PersonInput } from '#lib/core/input';
@@ -8,7 +8,7 @@ import type { PageServerLoad } from './$types';
 
 // Interstitial after Hunch when more than one person has voted: who else is sending a champion.
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();

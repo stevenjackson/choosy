@@ -46,6 +46,7 @@ Worker (SvelteKit)       pages and API
 | R2 for images                      | Free tier covers us, no download charges, S3-like                                 | Images in the repo, S3                  |
 | Server picks cards                 | It needs everyone's votes                                                         | Picking on the phone                    |
 | Refresh every few seconds          | Only the finale is timed, and refreshing every second is enough for it            | WebSockets                              |
+| One conditional insert for Start   | Stops duplicate sessions, and an open setup page costs nothing                    | Polling, Durable Objects                |
 | Finale worked out from saved moves | The same moves and times always give the same finale                              | A server process running the countdown  |
 
 ## Code layout
@@ -192,12 +193,26 @@ migrations/
 
 ## Sessions
 
-- One session is open at a time, enforced by the database.
-- Opening the app joins the open session.
-- "We're playing this" records the chosen game but doesn't end the session. **New session** ends it.
+- **The newest session is the current one,** for 3 hours after it starts. Older ones are kept but nobody sees them.
+- **Opening the app never starts a session.** `/` reads the current one and sends you to the right round, or to `/new` if there is none.
+- "We're playing this" records the chosen game but doesn't end the session. Starting a new one replaces it.
+- **A session's setup never changes.** Different players or time means a new session with no votes, so votes always match the pool they were made in.
 - A session with one voter after Hunch goes to king of the hill. Otherwise it goes to Champion.
 - Someone starts the finale by hand. That time is saved with round 1.
-- After about 12 hours without a vote, the app offers to start a new one.
+
+**Starting together**
+
+- **The first Start wins.** `/new` sends the session that was current when it opened. If another one has started since, Start joins that one, and the setup on this phone is dropped.
+- The check and the insert are one SQL statement, so two people can't both pass it.
+- `/new` doesn't poll. Someone waiting there taps Start or Join to get in.
+- **Join only links to `/`,** so it can't start a session by accident.
+
+**When someone starts over**
+
+- `hooks.server.ts` reads the current session once per request, into `locals.session`. Routes use that instead of asking the database again.
+- A cookie holds the session this browser last loaded a page for. If a newer one has started, the hook drops whatever the old page sends and goes to `/`. Otherwise that vote would land in the new session.
+- `/new`, `/games` and `/api` skip that check.
+- The cookie is per browser, so an old tab next to a new one can still get a vote through.
 
 ## Algorithm
 
@@ -231,13 +246,16 @@ The same code is deployed twice, as two Workers that share nothing.
 
 ## PWA
 
-- The service worker caches the app shell only. Votes need a connection.
+- **Installing needs only the manifest and icons,** in `static/`. It opens at `/`.
+- The manifest link has `crossorigin="use-credentials"`. Without it the browser sends no cookies, and Access answers with its login page.
+- All icons are exported by hand from `static/icon.svg`. Its art stays in the center 80%, so Android can crop it.
+- There's no service worker yet. When there is, it should cache the app shell only. Votes need a connection.
 - Leaders and the winner page refresh when opened, and once each time the phone wakes or the app comes back. They don't poll.
 
-**Main risk: Access with an installed app.** When a login expires, background requests may be redirected to a login page and fail in confusing ways.
+**Main risk: Access with an installed app.** Not handled yet. When a login expires, background requests may be redirected to a login page and fail in confusing ways.
 
 - Detect that case and reload the whole page so the person can sign in again.
-- Check that the manifest and service worker load from behind Access.
+- Check that the manifest, icons and any service worker load from behind Access. If icons come up blank, let their paths bypass Access.
 - The Cloudflare pages we checked don't cover PWAs, so test this first on real phones.
 
 ## Free tier limits

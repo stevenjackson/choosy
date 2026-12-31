@@ -6,8 +6,8 @@ import type { Actions, PageServerLoad } from './$types';
 const FILLER_COUNT = 3;
 
 // Shows the winning game for the URL's id. ?kind=solo marks a king of the hill winner and ?kind=group a finale winner; anything else is picked.
-export const load: PageServerLoad = async ({ params, url }) => {
-  const session = await sessionStore().current();
+export const load: PageServerLoad = async ({ params, url, locals }) => {
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const [votes, games] = await Promise.all([
@@ -49,8 +49,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
 
 // "We're playing this": records the winning game as the session's chosen game, then reloads this winner page.
 export const actions: Actions = {
-  choose: async ({ params, url }) => {
-    const session = await sessionStore().current();
+  choose: async ({ params, url, locals }) => {
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const games = await gameCatalog().listGames();

@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, voteStore } from '#lib/wiring.server';
 import { hunchForGame, hunchTotal } from '#lib/core/hunch';
 import type { PersonInput } from '#lib/core/input';
 import { personVotes } from '#lib/core/votes';
@@ -9,7 +9,7 @@ import type { Actions, PageServerLoad } from './$types';
 // Shows the hunch for one game. The guess stays sealed: it's recomputed here and sent back as hidden fields, not shown.
 // Loading saves nothing.
 export const load: PageServerLoad = async ({ params, locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();
@@ -41,7 +41,7 @@ export const actions: Actions = {
   // Stays on this game: "Next envelope" picks again.
   answer: async (event) => {
     const form = await event.request.formData();
-    const session = await sessionStore().current();
+    const session = event.locals.session;
     if (!session) redirect(303, '/');
 
     const game = Number(event.params.gameId);

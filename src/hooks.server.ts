@@ -10,8 +10,8 @@ const PERSON_COOKIE = 'choosy_person';
 // Holds the session this browser last loaded a page for.
 const SESSION_COOKIE = 'choosy_session';
 
-// These don't act on the current session. /new has its own check when someone presses Start.
-const SESSIONLESS_ROUTE = /^\/(new|games|api)(\/|$)/;
+// Old pages can still post to these. /new has its own check when someone presses Start, and the others don't save votes.
+const UNCHECKED_ROUTE = /^\/(new|games|api)(\/|$)/;
 
 const COOKIE_OPTIONS = {
   path: '/',
@@ -38,11 +38,9 @@ const storedIdFor = async (identity: Person): Promise<string> => {
 
 // If someone starts a new session while this browser still shows the old one, its next vote would land in the new session,
 // maybe on a game that doesn't fit. So drop what it sent and go home, which leads into the new session.
-const leaveOldSession = async ({ cookies, request, route }: RequestEvent): Promise<void> => {
-  if (!route.id || SESSIONLESS_ROUTE.test(route.id)) return;
-
-  const session = await sessionStore().current();
-  if (!session) return;
+const leaveOldSession = ({ cookies, locals, request, route }: RequestEvent): void => {
+  const { session } = locals;
+  if (!session || !route.id || UNCHECKED_ROUTE.test(route.id)) return;
 
   const seen = cookies.get(SESSION_COOKIE);
   if (seen === session.id) return;
@@ -54,10 +52,12 @@ const leaveOldSession = async ({ cookies, request, route }: RequestEvent): Promi
 const TEST_PLAYER_HOST = /^(test-[a-z0-9-]+)\.localhost$/;
 
 export const handle: Handle = async ({ event, resolve }) => {
+  event.locals.session = await sessionStore().current();
+
   const testPlayer = dev && TEST_PLAYER_HOST.exec(event.url.hostname)?.[1];
   if (testPlayer) {
     event.locals.personId = testPlayer;
-    await leaveOldSession(event);
+    leaveOldSession(event);
     return resolve(event);
   }
 
@@ -68,6 +68,6 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.cookies.set(PERSON_COOKIE, personId, COOKIE_OPTIONS);
   }
   event.locals.personId = personId;
-  await leaveOldSession(event);
+  leaveOldSession(event);
   return resolve(event);
 };

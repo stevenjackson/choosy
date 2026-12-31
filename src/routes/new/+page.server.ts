@@ -5,7 +5,7 @@ import { pickShelf } from '#lib/core/shelf';
 import type { Actions, PageServerLoad } from './$types';
 
 // The setup is read from the query string, so it's shareable and the controls work without JavaScript.
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ url, locals }) => {
   const setup = parseSetup({
     players: url.searchParams.get('players'),
     time: url.searchParams.get('time')
@@ -16,7 +16,7 @@ export const load: PageServerLoad = async ({ url }) => {
     fits: fitsSetup(game, setup)
   }));
   // Lets the page notice when someone else starts a session while it's open.
-  const session = await sessionStore().current();
+  const { session } = locals;
   return { setup, fitCount: countFitting(games, setup), shelf, sessionId: session?.id ?? null };
 };
 

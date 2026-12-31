@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { load } from './+page.server';
 
-const current = vi.fn();
+// What the hook puts in locals.
+let session: { id: string; players: number; minutes: number } | null;
 const votes = vi.fn();
 const champions = vi.fn();
 const listGames = vi.fn();
 vi.mock('#lib/wiring.server', () => ({
-  sessionStore: () => ({ current }),
   voteStore: () => ({ forSession: votes }),
   championStore: () => ({ forSession: champions }),
   gameCatalog: () => ({ listGames })
@@ -26,7 +26,7 @@ const yesFrom = (person: string) => ({
 // SvelteKit's redirect() throws, so capture the thrown redirect's location.
 const redirectedTo = async (personId = 'mo'): Promise<string> => {
   try {
-    await load({ locals: { personId } } as never);
+    await load({ locals: { personId, session } } as never);
   } catch (thrown) {
     const { location } = thrown as { location?: string };
     if (!location) throw thrown;
@@ -37,14 +37,14 @@ const redirectedTo = async (personId = 'mo'): Promise<string> => {
 
 describe('home redirect', () => {
   beforeEach(() => {
-    current.mockReset().mockResolvedValue({ id: 'session', players: 4, minutes: 60 });
+    session = { id: 'session', players: 4, minutes: 60 };
     votes.mockReset().mockResolvedValue([]);
     champions.mockReset().mockResolvedValue([]);
     listGames.mockReset().mockResolvedValue([{ id: ROOT, name: 'Root' }]);
   });
 
   it('goes to new when there is no current session', async () => {
-    current.mockResolvedValue(null);
+    session = null;
     expect(await redirectedTo()).toBe('/new');
   });
 

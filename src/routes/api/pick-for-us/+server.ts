@@ -1,12 +1,12 @@
 import { json, error } from '@sveltejs/kit';
 import { topSixByGroupFit } from '#lib/core/winner';
-import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, voteStore } from '#lib/wiring.server';
 import type { RequestHandler } from './$types';
 
 // Pick for us: the group's six best fits, and one of them chosen at random. The roll animates to that winner.
 // An optional body { skip: number[] } leaves those game ids out, for re-rolls.
-export const POST: RequestHandler = async ({ request }) => {
-  const session = await sessionStore().current();
+export const POST: RequestHandler = async ({ request, locals }) => {
+  const { session } = locals;
   if (!session) error(401, 'No session');
 
   const body = (await request.json().catch(() => ({}))) as { skip?: unknown };

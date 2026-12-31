@@ -1,12 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { championStore, gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
+import { championStore, gameCatalog, voteStore } from '#lib/wiring.server';
 import { dealChampions } from '#lib/core/champion';
 import type { PersonInput } from '#lib/core/input';
 import type { ChampionPick, NoPick } from '#lib/core/champion';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();
@@ -31,7 +31,7 @@ function parseIds(raw: string | null): number[] {
 // Saves the champion the person picked. No game means "I'm easy". Nothing is checked against the deal.
 export const actions: Actions = {
   submit: async ({ request, locals }) => {
-    const session = await sessionStore().current();
+    const { session } = locals;
     if (!session) redirect(303, '/');
 
     const form = await request.formData();

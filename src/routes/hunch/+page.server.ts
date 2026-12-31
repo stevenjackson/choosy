@@ -1,12 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { gameCatalog, guessStore, sessionStore, voteStore } from '#lib/wiring.server';
+import { gameCatalog, guessStore, voteStore } from '#lib/wiring.server';
 import { nextHunch } from '#lib/core/hunch';
 import type { PersonInput } from '#lib/core/input';
 import type { PageServerLoad } from './$types';
 
 // Sends the person to their next hunch. Pick decides whether hunches are due at all.
 export const load: PageServerLoad = async ({ locals }) => {
-  const session = await sessionStore().current();
+  const { session } = locals;
   if (!session) redirect(303, '/');
 
   const games = await gameCatalog().listGames();
