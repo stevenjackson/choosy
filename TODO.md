@@ -4,11 +4,7 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-- hunch pick "next envelope" is too big. mockup looks like a link (whole bottom is clickable). But we want the buttons if it's last for "more hunches".
-
 - fix max height anywhere we can
-
-- more scouting option similar to more guesses
 
 - move intermission up so the deal button stays at the same height that use rope does
 

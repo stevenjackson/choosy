@@ -3,6 +3,7 @@ import { gameCatalog, guessStore, peopleStore, voteStore } from '#lib/wiring.ser
 import { voters } from '#lib/core/voters';
 import { matchesFor } from '#lib/core/matches';
 import type { PersonInput } from '#lib/core/input';
+import { unvotedFits } from '#lib/core/pool';
 import { personVotes } from '#lib/core/votes';
 import type { PageServerLoad } from './$types';
 
@@ -28,6 +29,8 @@ export const load: PageServerLoad = async ({ locals }) => {
     gamesLeft: Math.round(matchesFor(input).gamesInPlay),
     called,
     total: guesses.length,
+    // False when they've voted on every game that fits, so there is nothing left to guess on.
+    canGuessMore: unvotedFits(input).length > 0,
     others: voters(votes, names).filter((voter) => voter.id !== locals.personId)
   };
 };

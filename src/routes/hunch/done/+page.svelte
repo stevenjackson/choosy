@@ -33,7 +33,12 @@
           data.others.map((other) => other.name)
         )} each send one too.
       </p>
-      <a class="deal" href={resolve('/champion')}>Deal me three</a>
+      <div class="next-row">
+        {#if data.canGuessMore}
+          <a class="more" href={resolve('/hunch')}>One more guess</a>
+        {/if}
+        <a class="deal" href={resolve('/champion')}>Deal me three</a>
+      </div>
     </div>
   </main>
 {:else}
@@ -51,7 +56,12 @@
         Five games, two at a time. Tap the one you would rather play. Whoever is left on the hill is
         tonight's game.
       </p>
-      <a class="deal" href={resolve('/king')}>Start the climb</a>
+      <div class="next-row">
+        {#if data.canGuessMore}
+          <a class="more" href={resolve('/hunch')}>One more guess</a>
+        {/if}
+        <a class="deal" href={resolve('/king')}>Start the climb</a>
+      </div>
     </div>
   </main>
 {/if}
@@ -103,19 +113,30 @@
     line-height: 1.4;
   }
 
-  .deal {
+  .next-row {
+    display: flex;
+    gap: 0.625rem;
+  }
+  .next-row a {
+    box-sizing: border-box;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 64px;
-    border: 0;
     text-decoration: none;
+  }
+  .more {
+    border: 2px solid currentColor;
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .deal {
     background: #ffffff;
     color: #1d1a2b;
-    font: inherit;
     font-size: 1.375rem;
     font-weight: 900;
-    cursor: pointer;
   }
 
   .king .deal {

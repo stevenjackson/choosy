@@ -19,9 +19,13 @@
     <h1>My turn to guess</h1>
     <p class="body">
       I have a read on you now. Three games, three sealed guesses. Answer honestly and we'll see if
-      I'm right.
+      I'm right. Or show me a little more first.
     </p>
-    <a class="test" href={resolve('/hunch')}>Test me</a>
+    <div class="next-row">
+      <!-- Goes straight to Scout: pick would send them back here, since the round is over. -->
+      <a class="more" href={resolve('/scout')}>One more game</a>
+      <a class="test" href={resolve('/hunch')}>Test me</a>
+    </div>
   </div>
 </main>
 
@@ -72,15 +76,29 @@
     line-height: 1.4;
   }
 
-  .test {
+  .next-row {
+    display: flex;
+    gap: 0.625rem;
+  }
+  .next-row a {
+    box-sizing: border-box;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 64px;
+    text-decoration: none;
+  }
+  .more {
+    border: 2px solid currentColor;
+    color: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .test {
     background: #ffffff;
     color: #1d1a2b;
     font-size: 1.375rem;
     font-weight: 900;
-    text-decoration: none;
   }
 </style>

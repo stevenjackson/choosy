@@ -105,15 +105,11 @@
     </div>
 
     {#if form}
-      <div class={['reveal', { miss: !called }]}>
+      <!-- The whole panel is the link, so there's one big tap target. -->
+      <a class={['reveal', { miss: !called }]} href={resolve('/pick')}>
         <h2>{called ? 'Called it' : 'You surprised me'}</h2>
-        <div class="next-row">
-          {#if lastEnvelope}
-            <a class="more" href={resolve('/hunch')}>One more guess</a>
-          {/if}
-          <a class="next" href={resolve('/pick')}>{lastEnvelope ? 'Move on' : 'Next envelope'}</a>
-        </div>
-      </div>
+        <span class="next">{lastEnvelope ? 'Move on' : 'Next envelope'}</span>
+      </a>
     {:else}
       <div class="answers">
         <button type="submit" name="choice" value="no" class="nope">Not for me</button>
@@ -208,8 +204,12 @@
     text-decoration: none;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
-    padding: 1.5rem 1.25rem 2rem;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    /* Same height as the answers it replaces, so the envelope doesn't move. */
+    min-height: 120px;
+    padding: 1rem 1.25rem;
     background: #ffffff;
     color: #1d1a2b;
     text-align: center;
@@ -222,30 +222,10 @@
     font-size: 2rem;
     font-weight: 900;
   }
-  .next-row {
-    align-self: stretch;
-    display: flex;
-    gap: 0.5rem;
-  }
-  .next-row a {
-    flex: 1;
-    min-height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    font-size: 1.5rem;
-    font-weight: 900;
-    text-decoration: none;
-  }
   .next {
-    background: #2d2658;
-    color: #ffffff;
-  }
-  .more {
-    background: #ffffff;
-    color: #1d1a2b;
-    border: 2px solid #1d1a2b;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-decoration: underline;
   }
 
   .info {
