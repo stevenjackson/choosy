@@ -15,6 +15,10 @@
     data.traits.map((trait) => ({ name: trait.trait, labels: traitLabels(trait) }))
   );
   const open = $derived(labelled.find((trait) => trait.name === data.openTrait));
+
+  // Only set while playing the extra games they asked for, so those links and forms lead back to more of them.
+  const untilQuery = $derived(data.until ? `&until=${data.until}` : '');
+  const countdown = $derived(data.extraLeft === 1 ? 'Last one' : `${data.extraLeft} to go`);
 </script>
 
 <svelte:head>
@@ -27,9 +31,15 @@
     <PickForUsButton />
   </div>
 
-  <h2>What about?</h2>
+  <h2>
+    What about?
+    {#if data.extraLeft > 0}
+      <span class="countdown">{countdown}</span>
+    {/if}
+  </h2>
 
   <form method="POST" class="pick">
+    <input type="hidden" name="until" value={data.until} />
     <div class="card">
       <div class="art">
         <div class="cover"><Cover name={data.game.name} /></div>
@@ -49,7 +59,9 @@
           <TraitButton
             value={labels.value}
             prompt={labels.prompt}
-            href={resolve(`/scout/[game]?trait=${name}`, { game: String(data.game.id) })}
+            href={resolve(`/scout/[game]?trait=${name}${untilQuery}`, {
+              game: String(data.game.id)
+            })}
           />
         {/each}
       </div>
@@ -67,6 +79,7 @@
   <!-- The preference choices submit this form by id, so no JavaScript is needed to record them. -->
   <form id="preference" method="POST" action="?/preference" hidden>
     <input type="hidden" name="trait" value={open?.name ?? ''} />
+    <input type="hidden" name="until" value={data.until} />
   </form>
 </main>
 
@@ -94,6 +107,10 @@
     font-size: 1.0625rem;
     font-weight: 700;
     line-height: 1.3;
+  }
+
+  .countdown {
+    font-weight: 500;
   }
 
   .pick {
