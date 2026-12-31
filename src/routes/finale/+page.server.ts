@@ -1,7 +1,8 @@
 import { redirect } from '@sveltejs/kit';
 import { finalistRows, finalists, lineup, waitingVoters, type FinaleRow } from '#lib/core/finale';
 import type { TrapdoorStage } from '#lib/components/finale/Trapdoor.svelte';
-import { replayRoundOne, type RoundOneStage } from '#lib/core/finale/round-one';
+import { replayFinale } from '#lib/core/finale/replay';
+import type { RoundOne, RoundOneStage } from '#lib/core/finale/round-one';
 import type { Voter } from '#lib/core/voters';
 import type { CurrentSession } from '#lib/ports/sessions';
 import {
@@ -56,24 +57,13 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
 
   if (!finale) return lobbyPhase(session, rows, waiting);
 
-  const { stage, saved, fallen } = replayRoundOne({
-    finalists: finale.finalists.map(({ game }) => game),
-    champions,
-    moves: finale.rounds[0].moves,
-    started: finale.rounds[0].started,
-    now: Date.now()
-  });
+  const replay = replayFinale(finale, champions, Date.now());
+  if (replay.next.kind === 'winner') redirect(303, `/winner/${replay.next.game}?kind=group`);
 
-  // One game left means it won. With more, the group stays here until there's a next round to go to.
-  const standing = finale.finalists.filter(({ game }) => !fallen.includes(game));
-  if (stage.kind === 'over' && standing.length === 1) {
-    redirect(303, `/winner/${standing[0].game}?kind=group`);
-  }
+  // The latest round is over with more than one game standing: everyone sees what's left before the next round.
+  if (replay.next.kind !== 'wait') return intermissionPhase(rows, replay.fallen);
 
-  // Round 1 is over with more than one game standing: everyone sees the saved games before round 2.
-  if (stage.kind === 'over') return intermissionPhase(rows, fallen);
-
-  return roundOne({ session, rows, viewer: locals.personId, view }, { stage, saved, fallen });
+  return roundOne({ session, rows, viewer: locals.personId, view }, replay.roundOne);
 };
 
 // Display only: who the row reads as. The viewer shows as "Yours", e.g. "Yours + Jun".
@@ -103,7 +93,7 @@ function roundOne(
     viewer: string;
     view: ReturnType<typeof asViewer>;
   },
-  replay: ReturnType<typeof replayRoundOne>
+  replay: RoundOne
 ) {
   const { session, rows, viewer, view } = input;
   const { stage, saved, fallen } = replay;
@@ -131,7 +121,7 @@ function lobbyPhase(
   return { phase: 'lineup' as const, setup: session, champions: rows, waiting };
 }
 
-// Round 1 is over with more than one game standing: the games still in play, before round 2.
+// The latest round is over with more than one game standing: the games still in play, before the next round.
 function intermissionPhase(rows: { id: number; game: string; holder: string }[], fallen: number[]) {
   return {
     phase: 'intermission' as const,
@@ -180,12 +170,30 @@ export const actions: Actions = {
     redirect(303, '/finale');
   },
 
-  // Stub: round 2 isn't built yet, so Deal only reloads the page for now.
-  deal: async () => {
+  // Starts the next knife round with a random knife holder. The button sends the round it's starting, so a slow
+  // second tap can't start the one after. A refused deal does nothing: the page reloads and shows what really happened.
+  deal: async ({ request }) => {
+    const now = Date.now();
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const [form, champions, finale] = await Promise.all([
+      request.formData(),
+      championStore().forSession(session.id),
+      finaleStore().forSession(session.id)
+    ]);
+    if (!finale) redirect(303, '/finale');
+
+    const { next } = replayFinale(finale, champions, now);
+    if (next.kind === 'next-round' && next.round === Number(form.get('round'))) {
+      const players = champions.map(({ person }) => person);
+      const knife = players[Math.floor(Math.random() * players.length)];
+      await finaleStore().startRound(session.id, next.round, knife, now);
+    }
     redirect(303, '/finale');
   },
 
-  // Saves the game on the trapdoor. Replays round 1 first, so only the game that's up now can be saved, by someone allowed to.
+  // Saves the game on the trapdoor. Replays the finale first, so only the game that's up now can be saved, by someone allowed to.
   // A refused save does nothing: the page reloads and shows what really happened.
   save: async ({ request, locals }) => {
     // Taken first, so slow reads don't make a save late.
@@ -202,13 +210,7 @@ export const actions: Actions = {
     ]);
     if (!finale) redirect(303, '/finale');
 
-    const { stage } = replayRoundOne({
-      finalists: finale.finalists.map(({ game }) => game),
-      champions,
-      moves: finale.rounds[0].moves,
-      started: finale.rounds[0].started,
-      now
-    });
+    const { stage } = replayFinale(finale, champions, now).roundOne;
 
     const game = Number(form.get('game'));
     if (stage.kind === 'up' && stage.game === game && stage.canSave.includes(person)) {
