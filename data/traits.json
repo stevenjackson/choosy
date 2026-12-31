@@ -392,7 +392,7 @@
   {
     "bgg_id": 30549,
     "trait": "setup_minutes",
-    "value": "5"
+    "value": "10"
   },
   {
     "bgg_id": 30549,
@@ -527,7 +527,7 @@
   {
     "bgg_id": 43443,
     "trait": "setup_minutes",
-    "value": "5"
+    "value": "10"
   },
   {
     "bgg_id": 43443,
@@ -617,7 +617,7 @@
   {
     "bgg_id": 54043,
     "trait": "setup_minutes",
-    "value": "2"
+    "value": "5"
   },
   {
     "bgg_id": 54043,
@@ -1997,7 +1997,7 @@
   {
     "bgg_id": 205322,
     "trait": "setup_minutes",
-    "value": "2"
+    "value": "5"
   },
   {
     "bgg_id": 205322,
@@ -2437,7 +2437,7 @@
   {
     "bgg_id": 224517,
     "trait": "setup_minutes",
-    "value": "15"
+    "value": "30"
   },
   {
     "bgg_id": 224517,
@@ -4037,7 +4037,7 @@
   {
     "bgg_id": 291457,
     "trait": "setup_minutes",
-    "value": "15"
+    "value": "30"
   },
   {
     "bgg_id": 291457,
