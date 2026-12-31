@@ -16,7 +16,7 @@ body:has([data-page='ink']) {
   --page-text: #ffffff;
 }
 body:has([data-page='brick']) {
-  --page: #c8402f;
+  --page: #a93324;
   --page-text: #ffffff;
 }
 body:has([data-page='purple']) {

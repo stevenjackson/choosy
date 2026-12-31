@@ -234,11 +234,11 @@ Tapping a fact swaps the row for its answers.
 | White         | `#FFFFFF` | Cards, secondary buttons                      |
 | Lilac grey    | `#ECEAF2` | Quiet buttons and tags on white               |
 | Pale marigold | `#FFE9A8` | "Just right"                                  |
-| Brick red     | `#C8402F` | Champion background                           |
+| Brick red     | `#A93324` | Champion background                           |
 | Purple        | `#664F99` | Hunch background                              |
 | Sky blue      | `#C5DFE8` | King of the hill background                   |
 
-- **Type:** Rubik. 900 for titles and game names, 700 for buttons, 400 to 500 for body. Nothing below 13px.
+- **Type:** Rubik. 900 for titles and game names, 700 for buttons, 400 to 500 for body. Nothing below 13px, except short labels and shelf names at 12px.
 - **Shape:** 24px corners on cards, 18px on fact buttons, full pills for actions.
 - **Layout:** designed at 390 × 844, one-handed, with main actions near the bottom.
 - **Page color:** set with `data-page` on `<main>`. The colors live in `layout.css`. On a phone the color fills the screen. From 480px wide, the page is a box on a darker shade of its own color.

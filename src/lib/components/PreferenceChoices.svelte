@@ -70,7 +70,7 @@
     min-height: 72px;
   }
   .answers button p + p {
-    font-size: 0.6rem;
+    font-size: 0.8125rem;
     font-weight: 400;
   }
   .just-right {
