@@ -242,7 +242,10 @@
     font-weight: 600;
   }
 
+  /* Positioned above the absolute .sun so the title always sits in front of it */
   h1 {
+    position: relative;
+    z-index: 1;
     margin: 0.5rem 0 0;
     font-size: 3rem;
     font-weight: 800;
