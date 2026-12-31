@@ -51,6 +51,6 @@ console.error(`Exported ${rows.length} trait rows from ${local ? 'local' : 'remo
 function requireDatabaseId(): string {
   const databaseId = process.env.CHOOSY_D1_ID;
   if (!databaseId)
-    throw new Error('CHOOSY_D1_ID is not set. Set it in .env.deploy, or pass --local.');
+    throw new Error('CHOOSY_D1_ID is not set. Set it in .env.prod, or pass --local.');
   return databaseId;
 }

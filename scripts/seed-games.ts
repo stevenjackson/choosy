@@ -133,7 +133,7 @@ if (local) {
 } else {
   const databaseId = process.env.CHOOSY_D1_ID;
   if (!databaseId) {
-    throw new Error('CHOOSY_D1_ID is not set. Run through db:seed:prod, or set it in .env.deploy.');
+    throw new Error('CHOOSY_D1_ID is not set. Run through db:seed:prod, or set it in .env.prod.');
   }
   await seedRemote(games, traits, databaseId, dryRun);
   console.log(

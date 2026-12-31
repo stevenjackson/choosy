@@ -23,11 +23,11 @@
     "test": "pnpm run test:unit --run && pnpm run test:e2e",
     "test:e2e": "pnpm db:migrate && pnpm db:seed:local && playwright install && playwright test",
     "db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000000 --local",
-    "db:migrate:prod": ". ./.env.deploy && cf d1 migrations apply $CHOOSY_D1_ID",
+    "db:migrate:prod": ". ./.env.prod && cf d1 migrations apply $CHOOSY_D1_ID",
     "db:seed:local": "node scripts/seed-games.ts --local",
     "db:console": "node scripts/db-console.ts",
-    "db:seed:prod": ". ./.env.deploy && node scripts/seed-games.ts",
-    "deploy": ". ./.env.deploy && cf deploy"
+    "db:seed:prod": ". ./.env.prod && node scripts/seed-games.ts",
+    "deploy": ". ./.env.prod && cf deploy"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
