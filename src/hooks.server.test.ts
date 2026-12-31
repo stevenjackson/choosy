@@ -25,6 +25,7 @@ const run = async (initial: Record<string, string> = {}) => {
   const locals = {} as App.Locals;
   const event = {
     locals,
+    url: new URL('http://localhost/'),
     cookies: {
       get: (name: string) => cookies.get(name),
       set: (name: string, value: string) => {

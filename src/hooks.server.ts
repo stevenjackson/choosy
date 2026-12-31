@@ -1,4 +1,5 @@
 import type { Handle } from '@sveltejs/kit/hooks';
+import { dev } from '$app/env';
 import type { Person } from '#lib/core/person';
 import { peopleStore, selectIdentity } from '#lib/wiring.server';
 
@@ -28,7 +29,16 @@ const storedIdFor = async (identity: Person): Promise<string> => {
   return person.id;
 };
 
+// Dev only: test-ana.localhost is always the test player test-ana, so one browser can be several people at once.
+const TEST_PLAYER_HOST = /^(test-[a-z0-9-]+)\.localhost$/;
+
 export const handle: Handle = async ({ event, resolve }) => {
+  const testPlayer = dev && TEST_PLAYER_HOST.exec(event.url.hostname)?.[1];
+  if (testPlayer) {
+    event.locals.personId = testPlayer;
+    return resolve(event);
+  }
+
   let personId = event.cookies.get(PERSON_COOKIE);
   if (!personId) {
     const identity = await selectIdentity().whoIs(event);
