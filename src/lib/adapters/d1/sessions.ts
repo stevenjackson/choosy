@@ -26,5 +26,12 @@ export const d1SessionStore = (db: D1Database): SessionStore => ({
       )
       .first<SessionRow>();
     return row ? { id: row.id, players: row.players, minutes: row.minutes } : null;
+  },
+
+  async choose(sessionId: string, gameId: number) {
+    await db
+      .prepare('UPDATE sessions SET chosen_game_id = ?, chosen_at = CURRENT_TIMESTAMP WHERE id = ?')
+      .bind(gameId, sessionId)
+      .run();
   }
 });

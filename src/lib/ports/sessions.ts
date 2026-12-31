@@ -8,4 +8,6 @@ export interface SessionStore {
   create(setup: Setup): Promise<string>;
   // The latest session if it's still current, or null if there's none or it has expired.
   current(): Promise<CurrentSession | null>;
+  // Records the game the group chose to play in this session, and when.
+  choose(sessionId: string, gameId: number): Promise<void>;
 }

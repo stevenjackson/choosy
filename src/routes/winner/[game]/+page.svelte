@@ -89,6 +89,10 @@
     {/if}
   </section>
 
+  <form class="play" method="POST" action="?/choose">
+    <button type="submit">We're playing this</button>
+  </form>
+
   <p class="reroll">
     <PickForUsButton skip={[...data.skip, game.id]} label="Groan. Re-roll it" link />
   </p>
@@ -148,6 +152,26 @@
     border-radius: 7px;
     overflow: hidden;
     background: #3a3550;
+  }
+
+  .play {
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .play button {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f5c451;
+    color: #1a1d2c;
+    font: inherit;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
   }
 
   .reroll {

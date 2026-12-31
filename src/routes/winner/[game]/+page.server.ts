@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { recommendedSession, type Winner } from '#lib/core/winner';
 import { gameCatalog, sessionStore, voteStore } from '#lib/wiring.server';
-import type { PageServerLoad } from './$types';
+import type { Actions, PageServerLoad } from './$types';
 
 const FILLER_COUNT = 3;
 
@@ -36,4 +36,19 @@ export const load: PageServerLoad = async ({ params, url }) => {
     picks,
     skip
   };
+};
+
+// "We're playing this": records the winning game as the session's chosen game, then reloads this winner page.
+export const actions: Actions = {
+  choose: async ({ params, url }) => {
+    const session = await sessionStore().current();
+    if (!session) redirect(303, '/');
+
+    const games = await gameCatalog().listGames();
+    const game = games.find((candidate) => candidate.id === Number(params.game));
+    if (!game) error(404, 'No such game');
+
+    await sessionStore().choose(session.id, game.id);
+    redirect(303, `/winner/${game.id}${url.search}`);
+  }
 };
