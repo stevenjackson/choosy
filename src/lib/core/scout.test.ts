@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import { expectedGamesLeft, matchesFor } from './matches';
 import type { PersonInput } from './input';
-import { nextScoutGame, scoutDone, traitsFor } from './scout';
+import { nextScoutGame, scoutDone, scoutShelf, traitsFor } from './scout';
 import type { Vote } from './votes';
 
 const ME = 'p1';
@@ -319,5 +319,49 @@ describe('traitsFor', () => {
         ]
       }
     ]);
+  });
+});
+
+describe('scoutShelf', () => {
+  // Odd ids are quick games and even ids are long ones, so fit order differs from id order.
+  const games = catalog(10).map((game) =>
+    game.id % 2 === 0 ? { ...game, minMinutes: 180, maxMinutes: 180 } : game
+  );
+  const shorterThan = (game: number) => vote({ game, trait: 'playtime', value: 'shorter' });
+  const shorterVotes = [shorterThan(2), shorterThan(4), shorterThan(6)];
+  const standingIds = (value: PersonInput) =>
+    scoutShelf(value)
+      .filter((spine) => spine.standing)
+      .map((spine) => spine.game.id);
+
+  it('has every game standing before any votes', () => {
+    expect(standingIds(input(games))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  it('leaves out games that do not fit the session', () => {
+    const tooManyPlayers = { ...games[0], id: 11, minPlayers: 3 };
+    const shelf = scoutShelf(input([...games, tooManyPlayers]));
+    expect(shelf.map((spine) => spine.game.id)).not.toContain(11);
+  });
+
+  it('drops the games that fit this person least', () => {
+    const standing = standingIds(input(games, shorterVotes));
+    expect(standing.length).toBeLessThan(10);
+    expect(standing).toEqual(expect.arrayContaining([1, 3, 5, 7, 9]));
+  });
+
+  it('keeps as many standing as there are games in play', () => {
+    const value = input(games, shorterVotes);
+    expect(standingIds(value)).toHaveLength(Math.round(matchesFor(value).gamesInPlay));
+  });
+
+  it('keeps every spine in id order after votes, whatever order the catalog is in', () => {
+    const shelf = scoutShelf(input([...games].reverse(), shorterVotes));
+    expect(shelf.map((spine) => spine.game.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  it('ignores other people’s votes', () => {
+    const votes = shorterVotes.map((v) => ({ ...v, person: OTHER }));
+    expect(scoutShelf(input(games, votes))).toEqual(scoutShelf(input(games)));
   });
 });

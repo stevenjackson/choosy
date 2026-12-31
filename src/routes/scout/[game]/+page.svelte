@@ -3,6 +3,7 @@
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import TraitButton from '#lib/components/TraitButton.svelte';
+  import ScoutShelf from '#lib/components/ScoutShelf.svelte';
   import SetupBadge from '#lib/components/SetupBadge.svelte';
   import { traitLabels } from '#lib/core/traits';
   import { resolve } from '$app/paths';
@@ -30,6 +31,8 @@
     <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
   </div>
+
+  <ScoutShelf spines={data.shelf} />
 
   <h2>
     What about?

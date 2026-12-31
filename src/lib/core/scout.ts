@@ -1,4 +1,4 @@
-import { expectedGamesLeft, matchesFor } from './matches';
+import { expectedGamesLeft, fitFor, matchesFor } from './matches';
 import type { GameSummary } from './game';
 import { nudgeMiss } from './nudges';
 import type { PersonInput } from './input';
@@ -73,4 +73,16 @@ export function traitsFor(game: GameSummary, input: PersonInput): TraitPrompt[] 
     traits.push({ trait, value, options } as TraitPrompt);
   }
   return traits;
+}
+
+export type Spine = { game: GameSummary; standing: boolean };
+
+// Scout's shelf: every game that fits the session, in id order so spines keep their place between cards.
+// This person's best fits stay standing, as many as there are games in play. The rest have fallen.
+export function scoutShelf(input: PersonInput): Spine[] {
+  const matches = fitFor(input);
+  const inPlay = Math.round(matchesFor(input).gamesInPlay);
+  return matches
+    .map(({ game }, rank) => ({ game, standing: rank < inPlay }))
+    .sort((a, b) => a.game.id - b.game.id);
 }

@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { gameCatalog, voteStore } from '#lib/wiring.server';
-import { traitsFor } from '#lib/core/scout';
+import { scoutShelf, traitsFor } from '#lib/core/scout';
 import type { PersonInput } from '#lib/core/input';
 import { unvotedFits } from '#lib/core/pool';
 import { cardCount } from '#lib/core/votes';
@@ -36,7 +36,11 @@ export const load: PageServerLoad = async ({ params, url, locals }) => {
   const cards = cardCount(votes, locals.personId);
   const stopAt = Math.min(until, cards + others + 1);
   const extraLeft = Math.max(0, stopAt - cards);
-  return { setup: session, game, traits, openTrait, until, extraLeft };
+  const shelf = scoutShelf(input).map((spine) => ({
+    name: spine.game.name,
+    standing: spine.standing
+  }));
+  return { setup: session, game, traits, openTrait, until, extraLeft, shelf };
 };
 
 export const actions: Actions = {
