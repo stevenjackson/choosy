@@ -13,7 +13,7 @@ export const load: PageServerLoad = async () => {
     gameCatalog().listGames()
   ]);
 
-  const winner = winnerOf(votes, champions, games);
+  const winner = winnerOf(session, votes, champions, games);
   if (!winner) redirect(303, '/');
 
   redirect(303, `/winner/${winner.game.id}?kind=${winner.kind}`);

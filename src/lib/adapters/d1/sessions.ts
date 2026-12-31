@@ -1,7 +1,7 @@
 import type { Setup } from '#lib/core/setup';
 import type { SessionStore } from '#lib/ports/sessions';
 
-type SessionRow = { id: string; players: number; minutes: number };
+type SessionRow = { id: string; players: number; minutes: number; chosen_game_id: number | null };
 
 // Sessions stay current for this long after they're created. SQLite compares this text with CURRENT_TIMESTAMP's UTC format.
 const CURRENT_WINDOW = "datetime('now', '-3 hours')";
@@ -20,12 +20,14 @@ export const d1SessionStore = (db: D1Database): SessionStore => ({
   async current() {
     const row = await db
       .prepare(
-        `SELECT id, players, minutes FROM sessions
+        `SELECT id, players, minutes, chosen_game_id FROM sessions
          WHERE created_at >= ${CURRENT_WINDOW}
          ORDER BY created_at DESC, id DESC LIMIT 1`
       )
       .first<SessionRow>();
-    return row ? { id: row.id, players: row.players, minutes: row.minutes } : null;
+    return row
+      ? { id: row.id, players: row.players, minutes: row.minutes, chosenGameId: row.chosen_game_id }
+      : null;
   },
 
   async choose(sessionId: string, gameId: number) {

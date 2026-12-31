@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { GameSummary } from './game';
 import type { GroupInput } from './input';
 import { groupFit } from './matches';
-import { topSixByGroupFit } from './winner';
+import { topSixByGroupFit, winnerOf } from './winner';
 
 const game = (id: number, name: string): GameSummary => ({
   id,
@@ -57,5 +57,22 @@ describe('topSixByGroupFit', () => {
   it('returns every game when there are fewer than six', () => {
     const few = { ...input, games: games.slice(0, 4) };
     expect(topSixByGroupFit(few)).toHaveLength(4);
+  });
+});
+
+describe('winnerOf', () => {
+  it('returns the chosen game as the chosen winner, with no votes needed', () => {
+    expect(winnerOf({ chosenGameId: 3 }, [], [], games)).toEqual({
+      game: games[2],
+      kind: 'chosen'
+    });
+  });
+
+  it('returns null with no chosen game and no king of the hill', () => {
+    expect(winnerOf({ chosenGameId: null }, [], [], games)).toBeNull();
+  });
+
+  it('ignores a chosen id that is not in the games', () => {
+    expect(winnerOf({ chosenGameId: 999 }, [], [], games)).toBeNull();
   });
 });

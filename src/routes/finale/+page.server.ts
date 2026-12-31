@@ -79,7 +79,7 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
     case 'winner':
       return redirect(303, `/winner/${step.game}?kind=group`);
     case 'contenders':
-      return redirect(303, `/contenders`);
+      return redirect(303, `/leaders`);
   }
 };
 

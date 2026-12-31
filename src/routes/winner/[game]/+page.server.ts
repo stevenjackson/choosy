@@ -19,7 +19,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
   if (!game) error(404, 'No such game');
 
   const from = url.searchParams.get('kind');
-  const kind: Winner['kind'] = from === 'solo' || from === 'group' ? from : 'recommended';
+  const kind: Winner['kind'] =
+    from === 'solo' || from === 'group' || from === 'chosen' ? from : 'recommended';
   const winner: Winner = { game, kind };
 
   const picks = recommendedSession({ session, games, votes }, winner.game, FILLER_COUNT);
@@ -30,11 +31,14 @@ export const load: PageServerLoad = async ({ params, url }) => {
     .map(Number)
     .filter((id) => Number.isInteger(id) && id > 0);
 
+  const complete = session.chosenGameId !== null;
+
   return {
     session,
     winner,
     picks,
-    skip
+    skip,
+    complete
   };
 };
 

@@ -5,15 +5,21 @@ import { groupFit } from './matches';
 import { estimatedMinutes, OPEN_ENDED_MINUTES } from './setup';
 import type { Vote } from './votes';
 
-type WinnerKind = 'solo' | 'group' | 'recommended';
+type WinnerKind = 'solo' | 'group' | 'recommended' | 'chosen';
 export type Winner = { game: GameSummary; kind: WinnerKind };
 
-// The winning game, or null when no winner yet. Only king of the hill is wired so far.
+// The winning game, or null when no winner yet. A game the group chose for the session wins outright.
+// Otherwise only king of the hill is wired so far.
 export function winnerOf(
+  session: { chosenGameId: number | null },
   votes: Vote[],
   champions: Champion[],
   games: GameSummary[]
 ): Winner | null {
+  if (session.chosenGameId !== null) {
+    const chosen = games.find((game) => game.id === session.chosenGameId);
+    if (chosen) return { game: chosen, kind: 'chosen' };
+  }
   if (!isKingOfTheHill(votes, champions)) return null;
   const pick = champions.find((champion) => champion.person === votes[0].person)?.pick;
   const game = games.find((game) => game.id === pick?.game)!;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import { gameFacts } from '#lib/core/game';
   import { OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
@@ -13,6 +14,8 @@
         return 'Last game standing';
       case 'recommended':
         return 'Picked for you';
+      case 'chosen':
+        return 'Chosen by the group';
       default: {
         const unhandled: never = data.winner.kind;
         throw new Error(`Unknown winner kind: ${String(unhandled)}`);
@@ -89,12 +92,18 @@
     {/if}
   </section>
 
-  <form class="play" method="POST" action="?/choose">
-    <button type="submit">We're playing this</button>
-  </form>
+  {#if !data.complete}
+    <form class="play" method="POST" action="?/choose">
+      <button type="submit">We're playing this</button>
+    </form>
+  {/if}
 
-  <p class="reroll">
-    <PickForUsButton skip={[...data.skip, game.id]} label="Groan. Re-roll it" link />
+  <p class="secondary-action">
+    {#if data.complete}
+      <a href={resolve('/leaders')}>Show leaderboard</a>
+    {:else}
+      <PickForUsButton skip={[...data.skip, game.id]} label="Groan. Re-roll it" link />
+    {/if}
   </p>
 </main>
 
@@ -174,11 +183,17 @@
     cursor: pointer;
   }
 
-  .reroll {
+  .secondary-action {
     margin: 0;
     padding: 0 1.5rem 2.5rem;
     text-align: center;
     font-weight: 700;
+  }
+
+  .secondary-action a {
+    color: inherit;
+    font-size: 1rem;
+    text-decoration: underline;
   }
 
   .next ul {

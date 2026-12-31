@@ -1,7 +1,7 @@
 import type { Setup } from '#lib/core/setup';
 
-// The current session: its id, for recording votes against, and the setup it began with.
-export type CurrentSession = Setup & { id: string };
+// The current session: its id, for recording votes against, the setup it began with, and the game chosen to play (null until one is).
+export type CurrentSession = Setup & { id: string; chosenGameId: number | null };
 
 export interface SessionStore {
   // Starts a session with this setup and returns its id.

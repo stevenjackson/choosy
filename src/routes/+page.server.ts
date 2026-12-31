@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ locals }) => {
   ]);
 
   // All done!
-  if (winnerOf(votes, champions, games)) redirect(307, '/winner');
+  if (winnerOf(session, votes, champions, games)) redirect(307, '/winner');
 
   // User needs to join the finale
   const sentChampion = champions.some((champion) => champion.person === locals.personId);
