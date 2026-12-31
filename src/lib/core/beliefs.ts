@@ -68,6 +68,16 @@ function learnedOptions(options: BeliefOption[]): BeliefOption[] {
   return options.filter(({ share }) => highest - share < TIE);
 }
 
+// The likeliest values for one trait as text, or null while none stands out yet.
+// Ties on a scale read as a range, e.g. '15 min to 1.5 hours'.
+export function bestLabel({ trait, best }: Belief): string | null {
+  if (best.length === 0) return null;
+  const labels = best.map(({ label }) => label);
+  if (TRAITS[trait].kind === 'scale' && labels.length > 1)
+    return `${labels[0]} to ${labels.at(-1)}`;
+  return labels.join(' or ');
+}
+
 // What this person seems to want from each trait, from their own votes only.
 // An answer about one trait moves only that trait.
 // A Yes or Nope moves them all, since we don't know which one mattered.

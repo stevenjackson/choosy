@@ -34,6 +34,16 @@
   </div>
 
   <div class="progress">
+    {#if data.belief}
+      <div class="belief">
+        <span class="belief-label">I think you want</span>
+        <ul class="tags">
+          {#each data.belief as tag (tag)}
+            <li class="tag">{tag}</li>
+          {/each}
+        </ul>
+      </div>
+    {/if}
     <div class="marks">
       {#each dots as mark, i (i)}
         <span aria-hidden="true" class={['mark', mark]}></span>
@@ -102,6 +112,7 @@
     <div class="info">
       <h1 class="title">{data.hunch.game.name}</h1>
       <p class="pitch">{data.hunch.game.pitch ?? "It's a secret to everybody"}</p>
+      <p class="line">{data.hunch.line}</p>
     </div>
 
     {#if form}
@@ -165,6 +176,34 @@
     margin: 0;
     font-size: 1rem;
     font-weight: 500;
+  }
+  .belief {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding-bottom: 0.875rem;
+    margin-bottom: 0.875rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .belief-label {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1a2b;
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
 
   .hunch {
@@ -244,6 +283,11 @@
     font-size: 1.0625rem;
     font-weight: 500;
     line-height: 1.4;
+  }
+  .line {
+    margin: 0.375rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
 
   .answers {

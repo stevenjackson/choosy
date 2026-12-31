@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, peopleStore, voteStore } from '#lib/wiring.server';
-import { beliefsFor, type Belief } from '#lib/core/beliefs';
+import { beliefsFor, bestLabel } from '#lib/core/beliefs';
 import type { GameSummary } from '#lib/core/game';
 import { personVotes, type Vote } from '#lib/core/votes';
 import { matchesFor } from '#lib/core/matches';
@@ -12,15 +12,6 @@ const FACT_NAMES: Record<TraitName, string> = {
   playtime: 'Length',
   complexity: 'Complexity',
   teamMode: 'Team mode'
-};
-
-// The likeliest values as text. Ties on a scale read as a range, e.g. '15 min to 1.5 hours'.
-const bestLabel = ({ trait, best }: Belief): string | null => {
-  if (best.length === 0) return null;
-  const labels = best.map(({ label }) => label);
-  if (TRAITS[trait].kind === 'scale' && labels.length > 1)
-    return `${labels[0]} to ${labels.at(-1)}`;
-  return labels.join(' or ');
 };
 
 // What a vote said, in the words the person tapped.

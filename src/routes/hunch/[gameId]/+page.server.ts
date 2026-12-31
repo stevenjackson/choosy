@@ -1,10 +1,21 @@
 import { redirect } from '@sveltejs/kit';
 import { gameCatalog, guessStore, voteStore } from '#lib/wiring.server';
 import { hunchForGame, hunchTotal } from '#lib/core/hunch';
+import { beliefsFor, bestLabel } from '#lib/core/beliefs';
 import type { PersonInput } from '#lib/core/input';
 import { personVotes } from '#lib/core/votes';
+import { gameLine } from '#lib/core/traits';
 import type { Choice } from '#lib/ports/votes';
 import type { Actions, PageServerLoad } from './$types';
+
+// The likeliest value for each trait that has one, as short tags, e.g. ['Work together', 'Medium', '30 min'].
+// Null while no trait has a clear favourite, so the page can hide it.
+const beliefTags = (input: PersonInput): string[] | null => {
+  const tags = beliefsFor(input)
+    .map(bestLabel)
+    .filter((label): label is string => label !== null);
+  return tags.length ? tags : null;
+};
 
 // Shows the hunch for one game. The guess stays sealed: it's recomputed here and sent back as hidden fields, not shown.
 // Loading saves nothing.
@@ -30,7 +41,13 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 
   return {
     setup: session,
-    hunch: { game: hunch.game, guess: hunch.guess, chance: hunch.chance },
+    hunch: {
+      game: hunch.game,
+      line: gameLine(hunch.game),
+      guess: hunch.guess,
+      chance: hunch.chance
+    },
+    belief: beliefTags(input),
     marks,
     total: hunchTotal(guesses, locals.personId)
   };

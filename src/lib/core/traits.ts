@@ -137,6 +137,15 @@ export function gameLabels(game: GameSummary): { rules: string; mode: string } {
   };
 }
 
+// The game's time, rules and team mode on one line, e.g. '45 min, some rules, free-for-all'.
+// Rules read as easy, some or deep by complexity, which is how the hunch prototype words them.
+export function gameLine(game: GameSummary): string {
+  const complexity = game.complexity ?? TRAITS.complexity.scoringDefault;
+  const rules = complexity < 1.5 ? 'easy rules' : complexity < 2.2 ? 'some rules' : 'deep rules';
+  const { mode } = gameLabels(game);
+  return `${timeLabel(Math.round(estimatedMinutes(game)))}, ${rules}, ${mode.toLowerCase()}`;
+}
+
 // Alternate options for this trait (those that don't match the game)
 export function alternateOptions(traitName: TraitName, game: GameSummary): TraitMatcher[] {
   const trait = TRAITS[traitName];

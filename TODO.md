@@ -5,6 +5,9 @@ Build a demo version of choosy with session access
 ## Next up
 
 - fix max height anywhere we can
+  - every screen should fit without scrolling at 375×647 (iPhone SE, installed), and stop growing at 932px
+  - each screen picks what gives up the space
+  - Scout: Yes and Nope are cut off on small phones now that the shelf is there. Card art can shrink (`.art` min-height, 220px)
 
 - move intermission up so the deal button stays at the same height that use rope does
 
@@ -16,7 +19,6 @@ Build a demo version of choosy with session access
 
 1. Labels for next bucket [Under 1 hour, 1 hour +] rather than shorter/longer. But might not work for meaner/nicer.
 2. Some place to see and x'out your preferences/votes
-3. **Demo copy.** Its own Worker and database, sample games, nightly wipe.
 4. **Photos.** Uploads and a richer "How it plays".
 5. include setup time in estimate
 6. party game yes/no
