@@ -1,5 +1,6 @@
 <script lang="ts">
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
   import { estimatedMinutes, timeLabel } from '#lib/core/setup';
   import type { PageProps } from './$types';
 
@@ -25,9 +26,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">
-      {data.setup.players} players, {timeLabel(data.setup.minutes)}
-    </span>
+    <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
   </div>
 
@@ -102,10 +101,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  .badge {
-    font-size: 1rem;
-    font-weight: 500;
   }
 
   h1 {

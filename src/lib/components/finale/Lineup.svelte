@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { timeLabel } from '#lib/core/setup';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
 
   // One row per champion: the game that was picked and who is bringing it.
   // "Yours" is the viewer's own champion, "Wildcard" is the game the group didn't choose.
@@ -14,7 +14,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">{players} players, {timeLabel(minutes)}</span>
+    <SetupBadge {players} {minutes} />
   </div>
 
   <h1>Final Battle!</h1>
@@ -60,10 +60,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  .badge {
-    font-size: 1rem;
-    font-weight: 700;
   }
 
   h1 {

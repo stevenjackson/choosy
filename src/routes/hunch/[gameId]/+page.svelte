@@ -2,7 +2,7 @@
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
-  import { timeLabel } from '#lib/core/setup';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
   import type { PageProps } from './$types';
 
   const { data, form }: PageProps = $props();
@@ -29,9 +29,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">
-      {data.setup.players} players, {timeLabel(data.setup.minutes)}
-    </span>
+    <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
   </div>
 
@@ -142,10 +140,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 1.25rem 1.25rem 0;
-  }
-  .badge {
-    font-size: 1rem;
-    font-weight: 500;
   }
 
   .progress {

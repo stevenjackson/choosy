@@ -2,7 +2,7 @@
   import { invalidateAll } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { coverColor } from '#lib/components/cover-color';
-  import { timeLabel } from '#lib/core/setup';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
   import type { Leader } from '#lib/core/leaders';
   import type { PageProps } from './$types';
 
@@ -60,9 +60,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">
-      {data.setup.players} players, {timeLabel(data.setup.minutes)}
-    </span>
+    <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <a class="again" href={resolve('/new')}>New session</a>
   </div>
 
@@ -277,10 +275,6 @@
     align-items: center;
     justify-content: space-between;
     margin: -0.5rem 0 -0.75rem;
-  }
-  .badge {
-    font-size: 1rem;
-    font-weight: 500;
   }
 
   .again {

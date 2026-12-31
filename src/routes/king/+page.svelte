@@ -1,6 +1,7 @@
 <script lang="ts">
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
-  import { estimatedMinutes, OPEN_ENDED_MINUTES, timeLabel } from '#lib/core/setup';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
+  import { estimatedMinutes, OPEN_ENDED_MINUTES } from '#lib/core/setup';
   import { gameFacts, type GameSummary } from '#lib/core/game';
   import { enhance } from '$app/forms';
   import { untrack } from 'svelte';
@@ -70,9 +71,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">
-      {data.setup.players} players, {timeLabel(data.setup.minutes)}
-    </span>
+    <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
   </div>
 
@@ -152,10 +151,6 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  .badge {
-    font-size: 1rem;
-    font-weight: 500;
   }
 
   .heading {

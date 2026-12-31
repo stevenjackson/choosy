@@ -3,7 +3,7 @@
   import PickForUsButton from '#lib/components/PickForUsButton.svelte';
   import PreferenceChoices from '#lib/components/PreferenceChoices.svelte';
   import TraitButton from '#lib/components/TraitButton.svelte';
-  import { timeLabel } from '#lib/core/setup';
+  import SetupBadge from '#lib/components/SetupBadge.svelte';
   import { traitLabels } from '#lib/core/traits';
   import { resolve } from '$app/paths';
   import type { PageProps } from './$types';
@@ -23,9 +23,7 @@
 
 <main class="screen">
   <div class="top">
-    <span class="badge">
-      {data.setup.players} players, {timeLabel(data.setup.minutes)}
-    </span>
+    <SetupBadge players={data.setup.players} minutes={data.setup.minutes} />
     <PickForUsButton />
   </div>
 
@@ -89,16 +87,6 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-  }
-  .badge {
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 0.875rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.55);
-    font-size: 0.9375rem;
-    font-weight: 500;
   }
 
   h2 {
