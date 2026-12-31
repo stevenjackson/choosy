@@ -18,10 +18,8 @@ export type FinaleStep =
 
 export type FinaleReplay = {
   step: FinaleStep;
-  // The games still in play, in position order, and the ones that fell, first to fall first.
-  // A knife round changes these as soon as its reveal starts.
+  // The games still in play, in position order. A knife round changes this as soon as its reveal starts.
   standing: number[];
-  fallen: number[];
 };
 
 // Replays every round started so far, up to now. Each knife round is played with the games the round before left standing.
@@ -31,8 +29,7 @@ export function replayFinale(finale: Finale, champions: Champion[], now: number)
   const players = champions.map(({ person }) => person);
 
   const roundOne = replayRoundOne({ ...trapdoor, finalists, champions, now });
-  const fallen = [...roundOne.fallen];
-  let standing = finalists.filter((game) => !fallen.includes(game));
+  let standing = finalists.filter((game) => !roundOne.fallen.includes(game));
   let latest: KnifeRound | null = null;
 
   for (const { started, knife, moves } of knifeRounds) {
@@ -40,7 +37,6 @@ export function replayFinale(finale: Finale, champions: Champion[], now: number)
     latest = replayKnifeRound({ games: standing, players, knife: knife!, moves, started, now });
     if (!latest.result) break;
     standing = latest.result.standing;
-    fallen.push(...latest.result.fallen);
   }
 
   const running: FinaleStep = latest
@@ -48,7 +44,7 @@ export function replayFinale(finale: Finale, champions: Champion[], now: number)
     : { kind: 'trapdoor', round: roundOne };
   const over = running.round.stage.kind === 'over';
   const step = over ? stepAfter(finale.rounds.length, standing) : running;
-  return { step, standing, fallen };
+  return { step, standing };
 }
 
 // What comes after a round that's over.

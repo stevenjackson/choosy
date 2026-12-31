@@ -66,7 +66,7 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
 
   if (!finale) return lobbyPhase(session, rows, waiting);
 
-  const { step, standing, fallen } = replayFinale(finale, champions, Date.now());
+  const { step, standing } = replayFinale(finale, champions, Date.now());
   switch (step.kind) {
     case 'trapdoor':
       return roundOne({ session, rows, viewer: locals.personId, view }, step.round);
@@ -76,7 +76,7 @@ export const load = async ({ locals, depends }: Parameters<PageServerLoad>[0]) =
         step.round
       );
     case 'next-round':
-      return intermissionPhase(rows, fallen, step.number);
+      return intermissionPhase(rows, standing, step.number);
     case 'winner':
       return redirect(303, `/winner/${step.game}?kind=group`);
     case 'contenders':
@@ -189,13 +189,13 @@ function lobbyPhase(
 // nextRound is the round the Deal button starts.
 function intermissionPhase(
   rows: { id: number; game: string; holder: string }[],
-  fallen: number[],
+  standing: number[],
   nextRound: number
 ) {
   return {
     phase: 'intermission' as const,
     nextRound,
-    remaining: rows.filter((row) => !fallen.includes(row.id))
+    remaining: rows.filter((row) => standing.includes(row.id))
   };
 }
 

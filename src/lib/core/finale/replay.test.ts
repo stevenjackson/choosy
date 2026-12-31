@@ -62,7 +62,6 @@ describe('replayFinale', () => {
   it('goes to round 2 when several games were saved', () => {
     expect(at(TRAPDOOR_OVER)).toMatchObject({
       standing: [WILD, MARS, TREK],
-      fallen: [AZUL],
       step: { kind: 'next-round', number: 2 }
     });
   });
@@ -71,7 +70,6 @@ describe('replayFinale', () => {
     const nobodySaves: Finale = { finalists, rounds: [{ ...trapdoor, moves: [] }] };
     expect(replayFinale(nobodySaves, champions, ROUND_2)).toMatchObject({
       standing: [AZUL],
-      fallen: [WILD, MARS, TREK],
       step: { kind: 'winner', game: AZUL }
     });
   });
@@ -79,16 +77,14 @@ describe('replayFinale', () => {
   it('keeps every game standing while people pick', () => {
     expect(at(ROUND_2 + PICK_MS - 1, trekFalls)).toMatchObject({
       step: { kind: 'knife', round: { stage: { kind: 'picking' }, result: null } },
-      standing: [WILD, MARS, TREK],
-      fallen: [AZUL]
+      standing: [WILD, MARS, TREK]
     });
   });
 
   it('drops games when the reveal starts, but stays on the knife round until it ends', () => {
     expect(at(ROUND_2 + PICK_MS, trekFalls)).toMatchObject({
       step: { kind: 'knife', round: { stage: { kind: 'reveal' } } },
-      standing: [WILD, MARS],
-      fallen: [AZUL, TREK]
+      standing: [WILD, MARS]
     });
   });
 
@@ -100,7 +96,6 @@ describe('replayFinale', () => {
     const marsHolds = knifeRound(ROUND_3, [['priya', MARS]]);
     expect(at(ROUND_3 + KNIFE_ROUND_MS, trekFalls, marsHolds)).toMatchObject({
       standing: [MARS],
-      fallen: [AZUL, TREK, WILD],
       step: { kind: 'winner', game: MARS }
     });
   });
@@ -111,8 +106,7 @@ describe('replayFinale', () => {
       ['mo', MARS]
     ]);
     expect(at(ROUND_3 + KNIFE_ROUND_MS, trekFalls, onTrek)).toMatchObject({
-      standing: [MARS],
-      fallen: [AZUL, TREK, WILD]
+      standing: [MARS]
     });
   });
 
@@ -121,7 +115,6 @@ describe('replayFinale', () => {
     expect(at(ROUND_4 + KNIFE_ROUND_MS - 1, ...rounds).step.kind).toBe('knife');
     expect(at(ROUND_4 + KNIFE_ROUND_MS, ...rounds)).toMatchObject({
       standing: [WILD, MARS],
-      fallen: [AZUL, TREK],
       step: { kind: 'contenders' }
     });
   });
