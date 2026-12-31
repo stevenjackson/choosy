@@ -28,11 +28,14 @@ export const d1FinaleStore = (
     return results[results.length - 1].meta.changes === 1;
   },
 
-  // No conflict target, so it covers both rules: one move per person per round, and one save per game in round 1.
+  // One move per person per round. In a knife round a new pick replaces the old one, unless the old one is later.
+  // In round 1 a save can't change, and the last clause refuses a second save on the same game.
   async recordMove(session, round, { person, game, time }: Move) {
     const { meta } = await db
       .prepare(
         `INSERT INTO finale_moves (session, round, person, game, time) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT (session, round, person) DO UPDATE SET game = excluded.game, time = excluded.time
+           WHERE finale_moves.round > 1 AND excluded.time >= finale_moves.time
          ON CONFLICT DO NOTHING`
       )
       .bind(session, round, person, game, time)
