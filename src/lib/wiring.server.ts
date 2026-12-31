@@ -21,6 +21,9 @@ import { d1VoteStore } from '#lib/adapters/d1/votes';
 
 export const gameCatalog = (): GameCatalog => d1GameCatalog(env.DB);
 
+// Always reads D1 skipping the cache. For the pages that list and edit games
+export const freshGameCatalog = (): GameCatalog => d1GameCatalog(env.DB, 0);
+
 export const peopleStore = (): PeopleStore => d1PeopleStore(env.DB);
 
 export const sessionStore = (): SessionStore => d1SessionStore(env.DB);

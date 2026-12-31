@@ -1,5 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { gameCatalog } from '#lib/wiring.server';
+import { freshGameCatalog } from '#lib/wiring.server';
 import { changedTraits } from '#lib/core/game-changes';
 import type { GameSummary } from '#lib/core/game';
 import { TRAITS } from '#lib/core/traits';
@@ -8,7 +8,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 // Finds one game in the catalog, or 404s.
 const findGame = async (id: string): Promise<GameSummary> => {
-  const games = await gameCatalog().listGames();
+  const games = await freshGameCatalog().listGames();
   const game = games.find((candidate) => candidate.id === Number(id));
   if (!game) error(404, 'No such game');
   return game;
@@ -75,7 +75,7 @@ export const actions: Actions = {
     const result = readEdit(original.id, form);
     if (!result.ok) return fail(400, { message: result.problem });
 
-    await gameCatalog().saveTraits(original.id, changedTraits(original, result.game));
+    await freshGameCatalog().saveTraits(original.id, changedTraits(original, result.game));
     redirect(303, '/games');
   }
 };
