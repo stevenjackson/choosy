@@ -15,7 +15,9 @@ export const load: PageServerLoad = async ({ url }) => {
     name: game.name,
     fits: fitsSetup(game, setup)
   }));
-  return { setup, fitCount: countFitting(games, setup), shelf };
+  // Lets the page notice when someone else starts a session while it's open.
+  const session = await sessionStore().current();
+  return { setup, fitCount: countFitting(games, setup), shelf, sessionId: session?.id ?? null };
 };
 
 // Starting records a session with this setup, then goes to the first pick.

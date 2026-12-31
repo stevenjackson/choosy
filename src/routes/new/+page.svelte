@@ -46,6 +46,11 @@
   {:else}
     <button type="button" class="start" disabled>No games fit</button>
   {/if}
+
+  <!-- Home finds the current session, or comes back here if there isn't one. It never creates one. -->
+  <a class="join" href={resolve('/')}>
+    {data.sessionId ? 'Rejoin session' : 'Join existing session'}
+  </a>
 </main>
 
 <style>
@@ -110,5 +115,14 @@
   .start:disabled {
     opacity: 0.6;
     cursor: default;
+  }
+  .join {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -0.5rem;
+    color: inherit;
+    font-weight: 700;
   }
 </style>
