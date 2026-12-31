@@ -31,7 +31,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
     .map(Number)
     .filter((id) => Number.isInteger(id) && id > 0);
 
-  const complete = session.chosenGameId !== null;
+  const complete = session.chosenGameId === game.id;
 
   return {
     session,
