@@ -1,7 +1,13 @@
 // Chooses which adapter backs each port. Routes import from here, never from adapters.
 import { env } from 'cloudflare:workers';
 import { dev } from '$app/env';
-import { ACCESS_AUD, ACCESS_TEAM_DOMAIN, GAME_CACHE_MINUTES, IDENTITY } from '$app/env/private';
+import {
+  ACCESS_AUD,
+  ACCESS_TEAM_DOMAIN,
+  GAME_CACHE_MINUTES,
+  IDENTITY,
+  SESSION_MINUTES
+} from '$app/env/private';
 import type { ChampionStore } from '#lib/ports/champions';
 import type { GameCatalog } from '#lib/ports/games';
 import type { GuessStore } from '#lib/ports/guesses';
@@ -29,7 +35,7 @@ export const freshGameCatalog = (): GameCatalog => d1GameCatalog(env.DB, 0);
 
 export const peopleStore = (): PeopleStore => d1PeopleStore(env.DB);
 
-export const sessionStore = (): SessionStore => d1SessionStore(env.DB);
+export const sessionStore = (): SessionStore => d1SessionStore(env.DB, SESSION_MINUTES);
 
 export const voteStore = (): VoteStore => d1VoteStore(env.DB);
 

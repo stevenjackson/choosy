@@ -3,11 +3,12 @@ import type { SessionStore } from '#lib/ports/sessions';
 
 type SessionRow = { id: string; players: number; minutes: number; chosen_game_id: number | null };
 
-// Sessions stay current for this long after they're created. SQLite compares this text with CURRENT_TIMESTAMP's UTC format.
-const CURRENT_WINDOW = "datetime('now', '-3 hours')";
+// Sessions stay current for this many minutes after they're created. SQLite compares this text with CURRENT_TIMESTAMP's UTC format.
+// Number() keeps the value numeric, so nothing but a number reaches the SQL text.
+const currentWindow = (minutes: number) => `datetime('now', '-${Number(minutes)} minutes')`;
 
 // Ids are UUIDs made here, so session links can't be guessed. created_at fills in by default.
-export const d1SessionStore = (db: D1Database): SessionStore => ({
+export const d1SessionStore = (db: D1Database, windowMinutes = 180): SessionStore => ({
   async create(setup: Setup) {
     const id = crypto.randomUUID();
     await db
@@ -26,7 +27,7 @@ export const d1SessionStore = (db: D1Database): SessionStore => ({
          SELECT ?1, ?2, ?3
          WHERE COALESCE(
            (SELECT id FROM sessions
-            WHERE created_at >= ${CURRENT_WINDOW}
+            WHERE created_at >= ${currentWindow(windowMinutes)}
             ORDER BY created_at DESC, id DESC LIMIT 1),
            ?4
          ) IS ?4`
@@ -39,7 +40,7 @@ export const d1SessionStore = (db: D1Database): SessionStore => ({
     const row = await db
       .prepare(
         `SELECT id, players, minutes, chosen_game_id FROM sessions
-         WHERE created_at >= ${CURRENT_WINDOW}
+         WHERE created_at >= ${currentWindow(windowMinutes)}
          ORDER BY created_at DESC, id DESC LIMIT 1`
       )
       .first<SessionRow>();

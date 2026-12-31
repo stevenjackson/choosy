@@ -10,10 +10,17 @@ const cacheMinutes = (value: string | undefined): number => {
   return minutes >= 0 ? minutes : 10;
 };
 
+// Minutes a session stays current after it starts. Unset or not a positive number means 3 hours.
+const sessionMinutes = (value: string | undefined): number => {
+  const minutes = value?.trim() ? Number(value) : NaN;
+  return minutes > 0 ? minutes : 180;
+};
+
 export const variables = defineEnvVars({
   ACCESS_TEAM_DOMAIN: { schema: optional },
   ACCESS_AUD: { schema: optional },
   // 'alias' lets anyone in under a made-up name. Anything else, or nothing, means Cloudflare Access.
   IDENTITY: { schema: optional },
-  GAME_CACHE_MINUTES: { schema: cacheMinutes }
+  GAME_CACHE_MINUTES: { schema: cacheMinutes },
+  SESSION_MINUTES: { schema: sessionMinutes }
 });

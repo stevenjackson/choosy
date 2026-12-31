@@ -17,6 +17,8 @@ export default {
       IDENTITY: { type: 'text', value: demo ? 'alias' : 'access' },
       // Nobody can edit games in the demo, so it never needs to read them again.
       GAME_CACHE_MINUTES: { type: 'text', value: demo ? 'Infinity' : '10' },
+      // The demo is for one group at a time, so a session ends after 15 minutes.
+      SESSION_MINUTES: { type: 'text', value: demo ? '15' : '180' },
       ...(!demo && {
         ACCESS_TEAM_DOMAIN: { type: 'secret' },
         ACCESS_AUD: { type: 'secret' }

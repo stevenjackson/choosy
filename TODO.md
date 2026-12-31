@@ -4,13 +4,6 @@ Build a demo version of choosy with session access
 
 ## Next up
 
-- fix max height anywhere we can
-  - every screen should fit without scrolling at 375×647 (iPhone SE, installed), and stop growing at 932px
-  - each screen picks what gives up the space
-  - Scout: Yes and Nope are cut off on small phones now that the shelf is there. Card art can shrink (`.art` min-height, 220px)
-
-- move intermission up so the deal button stays at the same height that use rope does
-
 - advanced options on new
   - no dice rolling
   - short setup
