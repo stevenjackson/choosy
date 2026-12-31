@@ -67,12 +67,29 @@ const applyTraits = (row: GameRow, own: Map<string, string> | undefined): GameSu
 const traitKey = (field: string): string =>
   field.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
 
+// The game list rarely changes, but every page load needs it and the finale polls twice a second. D1 bills for
+// every row read, so each Worker instance keeps its own copy. After an edit, other instances can be this far behind.
+// Holds the finished list, not a promise, because Workers can't share a request's pending work with another request.
+const TEN_MINUTES = 10 * 60 * 1000;
+let cached: { at: number; games: GameSummary[] } | null = null;
+
+/** Forget the cached game list. For tests. */
+export const resetGameCache = (): void => {
+  cached = null;
+};
+
 // D1 is the real catalog. Local dev and e2e use the same adapter against the local D1 copy.
-export const d1GameCatalog = (db: D1Database): GameCatalog => ({
+// cacheMs is how old a cached list this catalog accepts: 0 always reads D1, Infinity reads once per Worker instance.
+export const d1GameCatalog = (db: D1Database, cacheMs = TEN_MINUTES): GameCatalog => ({
   // Every game as the app uses it: imported rows with our traits applied.
   async listGames() {
-    const [games, traits] = await Promise.all([loadGames(db), loadTraits(db)]);
-    return games.map((row) => applyTraits(row, traits.get(row.id)));
+    if (cached && Date.now() - cached.at < cacheMs) return cached.games;
+
+    const [rows, traits] = await Promise.all([loadGames(db), loadTraits(db)]);
+    const games = rows.map((row) => applyTraits(row, traits.get(row.id)));
+    // An empty list isn't kept, so a freshly seeded database shows up right away.
+    if (games.length > 0) cached = { at: Date.now(), games };
+    return games;
   },
 
   // Upserts each trait in one batch, so either every change lands or none do.
@@ -86,5 +103,6 @@ export const d1GameCatalog = (db: D1Database): GameCatalog => ({
     await db.batch(
       changes.map(({ trait, value }: TraitChange) => upsert.bind(game, traitKey(trait), value))
     );
+    cached = null;
   }
 });
